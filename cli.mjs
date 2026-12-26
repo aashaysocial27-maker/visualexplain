@@ -1,0 +1,7 @@
+// node cli.mjs check|voice|export|stills <project> [--draft] [--fps 60]
+import { serve } from './server.mjs'; import { buildVoice, exportVideo, report, stills, load, timings, dir } from './lib/build.mjs'; import { compile } from './engine/core.js';
+const [cmd, id, ...o] = process.argv.slice(2); let last = -1; const prog = x => { const p = Math.floor(x * 20); if (p !== last) { last = p; console.log(`${p * 5}%`); } };
+if (!id || !['check', 'voice', 'export', 'stills'].includes(cmd)) { console.log('Usage: node cli.mjs check|voice|export|stills <project> [--draft] [--fps 60]'); process.exit(1); }
+if (cmd === 'check') { const r = await report(id); console.log(r); process.exit(r.errors.length ? 1 : 0); }
+if (cmd === 'voice') console.log(await buildVoice(id, prog));
+if (cmd === 'export' || cmd === 'stills') { const { s, base } = await serve(0); try { if (cmd === 'export') console.log(await exportVideo(base, id, { draft: o.includes('--draft'), fps: o.includes('--fps') ? +o[o.indexOf('--fps') + 1] : 30 }, prog)); else { const p = await load(id), c = compile(p, await timings(id, p)); await stills(base, id, c.scenes.flatMap(s => (s.phrases.length > 3 ? [s.phrases[1], s.phrases.at(-1)] : [s.phrases.at(-1)]).map(x => [`${String(s.i).padStart(2, '0')}-${s.id}-${x.id}`, s.start + x.end - .15])), dir(id, 'stills')); console.log('Stills written to', dir(id, 'stills')); } } finally { s.close(); s.closeAllConnections(); } }

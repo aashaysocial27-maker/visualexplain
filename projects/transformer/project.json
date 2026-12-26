@@ -1,0 +1,1735 @@
+{
+ "version": 1,
+ "id": "transformer",
+ "title": "How a Transformer really works",
+ "image": "source.png",
+ "theme": "petrol",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "attention",
+  "query",
+  "key",
+  "value",
+  "keys",
+  "values",
+  "softmax",
+  "embedding",
+  "embeddings",
+  "encoder",
+  "decoder",
+  "cross attention",
+  "dot product",
+  "feed forward",
+  "logit",
+  "positional",
+  "residual",
+  "add and norm",
+  "layer normalization",
+  "token",
+  "tokens",
+  "ReLU"
+ ],
+ "graph": {
+  "width": 1600,
+  "height": 1080,
+  "nodes": [
+   {
+    "id": "in",
+    "label": "Inputs",
+    "x": 360,
+    "y": 1010,
+    "w": 280,
+    "h": 48,
+    "kind": "io"
+   },
+   {
+    "id": "iemb",
+    "label": "Input Embedding",
+    "x": 360,
+    "y": 915,
+    "w": 280,
+    "h": 58,
+    "kind": "embedding"
+   },
+   {
+    "id": "ipos",
+    "label": "+ Positional Encoding",
+    "x": 360,
+    "y": 830,
+    "w": 280,
+    "h": 52,
+    "kind": "embedding"
+   },
+   {
+    "id": "esa",
+    "label": "Multi-Head Attention",
+    "x": 360,
+    "y": 695,
+    "w": 280,
+    "h": 62,
+    "kind": "attention"
+   },
+   {
+    "id": "ean1",
+    "label": "Add & Norm",
+    "x": 360,
+    "y": 625,
+    "w": 280,
+    "h": 44,
+    "kind": "norm"
+   },
+   {
+    "id": "eff",
+    "label": "Feed Forward",
+    "x": 360,
+    "y": 525,
+    "w": 280,
+    "h": 62,
+    "kind": "feedforward"
+   },
+   {
+    "id": "ean2",
+    "label": "Add & Norm",
+    "x": 360,
+    "y": 455,
+    "w": 280,
+    "h": 44,
+    "kind": "norm"
+   },
+   {
+    "id": "oin",
+    "label": "Outputs (shifted right)",
+    "x": 980,
+    "y": 1010,
+    "w": 280,
+    "h": 48,
+    "kind": "io"
+   },
+   {
+    "id": "oemb",
+    "label": "Output Embedding",
+    "x": 980,
+    "y": 915,
+    "w": 280,
+    "h": 58,
+    "kind": "embedding"
+   },
+   {
+    "id": "opos",
+    "label": "+ Positional Encoding",
+    "x": 980,
+    "y": 830,
+    "w": 280,
+    "h": 52,
+    "kind": "embedding"
+   },
+   {
+    "id": "dsa",
+    "label": "Masked Multi-Head Attention",
+    "x": 980,
+    "y": 695,
+    "w": 280,
+    "h": 62,
+    "kind": "attention",
+    "size": 19
+   },
+   {
+    "id": "dan1",
+    "label": "Add & Norm",
+    "x": 980,
+    "y": 625,
+    "w": 280,
+    "h": 44,
+    "kind": "norm"
+   },
+   {
+    "id": "dca",
+    "label": "Multi-Head Attention",
+    "x": 980,
+    "y": 525,
+    "w": 280,
+    "h": 62,
+    "kind": "attention"
+   },
+   {
+    "id": "dan2",
+    "label": "Add & Norm",
+    "x": 980,
+    "y": 455,
+    "w": 280,
+    "h": 44,
+    "kind": "norm"
+   },
+   {
+    "id": "dff",
+    "label": "Feed Forward",
+    "x": 980,
+    "y": 355,
+    "w": 280,
+    "h": 62,
+    "kind": "feedforward"
+   },
+   {
+    "id": "dan3",
+    "label": "Add & Norm",
+    "x": 980,
+    "y": 285,
+    "w": 280,
+    "h": 44,
+    "kind": "norm"
+   },
+   {
+    "id": "lin",
+    "label": "Linear",
+    "x": 980,
+    "y": 175,
+    "w": 280,
+    "h": 48,
+    "kind": "feedforward"
+   },
+   {
+    "id": "soft",
+    "label": "Softmax",
+    "x": 980,
+    "y": 100,
+    "w": 280,
+    "h": 48,
+    "kind": "output"
+   },
+   {
+    "id": "prob",
+    "label": "Output Probabilities",
+    "x": 980,
+    "y": 24,
+    "w": 280,
+    "h": 48,
+    "kind": "io"
+   }
+  ],
+  "edges": [
+   {
+    "id": "in-iemb",
+    "from": "in",
+    "to": "iemb"
+   },
+   {
+    "id": "iemb-ipos",
+    "from": "iemb",
+    "to": "ipos"
+   },
+   {
+    "id": "ipos-esa",
+    "from": "ipos",
+    "to": "esa"
+   },
+   {
+    "id": "esa-ean1",
+    "from": "esa",
+    "to": "ean1"
+   },
+   {
+    "id": "ean1-eff",
+    "from": "ean1",
+    "to": "eff"
+   },
+   {
+    "id": "eff-ean2",
+    "from": "eff",
+    "to": "ean2"
+   },
+   {
+    "id": "skip-e1",
+    "from": "ipos",
+    "to": "ean1",
+    "via": [
+     [
+      500,
+      785
+     ],
+     [
+      318,
+      785
+     ],
+     [
+      318,
+      647
+     ],
+     [
+      355,
+      647
+     ]
+    ]
+   },
+   {
+    "id": "skip-e2",
+    "from": "ean1",
+    "to": "ean2",
+    "via": [
+     [
+      500,
+      606
+     ],
+     [
+      318,
+      606
+     ],
+     [
+      318,
+      477
+     ],
+     [
+      355,
+      477
+     ]
+    ]
+   },
+   {
+    "id": "oin-oemb",
+    "from": "oin",
+    "to": "oemb"
+   },
+   {
+    "id": "oemb-opos",
+    "from": "oemb",
+    "to": "opos"
+   },
+   {
+    "id": "opos-dsa",
+    "from": "opos",
+    "to": "dsa"
+   },
+   {
+    "id": "dsa-dan1",
+    "from": "dsa",
+    "to": "dan1"
+   },
+   {
+    "id": "dan1-dca",
+    "from": "dan1",
+    "to": "dca"
+   },
+   {
+    "id": "dca-dan2",
+    "from": "dca",
+    "to": "dan2"
+   },
+   {
+    "id": "dan2-dff",
+    "from": "dan2",
+    "to": "dff"
+   },
+   {
+    "id": "dff-dan3",
+    "from": "dff",
+    "to": "dan3"
+   },
+   {
+    "id": "dan3-lin",
+    "from": "dan3",
+    "to": "lin"
+   },
+   {
+    "id": "lin-soft",
+    "from": "lin",
+    "to": "soft"
+   },
+   {
+    "id": "soft-prob",
+    "from": "soft",
+    "to": "prob"
+   },
+   {
+    "id": "skip-d1",
+    "from": "opos",
+    "to": "dan1",
+    "via": [
+     [
+      1120,
+      785
+     ],
+     [
+      938,
+      785
+     ],
+     [
+      938,
+      647
+     ],
+     [
+      975,
+      647
+     ]
+    ]
+   },
+   {
+    "id": "skip-d2",
+    "from": "dan1",
+    "to": "dan2",
+    "via": [
+     [
+      1120,
+      606
+     ],
+     [
+      938,
+      606
+     ],
+     [
+      938,
+      477
+     ],
+     [
+      975,
+      477
+     ]
+    ]
+   },
+   {
+    "id": "skip-d3",
+    "from": "dan2",
+    "to": "dan3",
+    "via": [
+     [
+      1120,
+      436
+     ],
+     [
+      938,
+      436
+     ],
+     [
+      938,
+      307
+     ],
+     [
+      975,
+      307
+     ]
+    ]
+   },
+   {
+    "id": "cross",
+    "from": "ean2",
+    "to": "dca",
+    "via": [
+     [
+      500,
+      455
+     ],
+     [
+      500,
+      385
+     ],
+     [
+      800,
+      385
+     ],
+     [
+      800,
+      556
+     ],
+     [
+      975,
+      556
+     ]
+    ]
+   }
+  ],
+  "groups": [
+   {
+    "id": "enc",
+    "label": "Encoder × 6",
+    "x": 290,
+    "y": 420,
+    "w": 390,
+    "h": 388
+   },
+   {
+    "id": "dec",
+    "label": "Decoder × 6",
+    "x": 910,
+    "y": 250,
+    "w": 390,
+    "h": 558
+   }
+  ]
+ },
+ "data": {
+  "tokens": [
+   "the",
+   "cat",
+   "sat"
+  ],
+  "E": [
+   [
+    0.1,
+    0.2,
+    -0.1,
+    0.3
+   ],
+   [
+    0.9,
+    -0.3,
+    0.8,
+    0.1
+   ],
+   [
+    -0.2,
+    0.7,
+    0.4,
+    0.9
+   ]
+  ],
+  "WQ": [
+   [
+    0.2,
+    0.5
+   ],
+   [
+    -0.4,
+    0.3
+   ],
+   [
+    1.2,
+    0.4
+   ],
+   [
+    0.6,
+    0.3
+   ]
+  ],
+  "WK": [
+   [
+    0.9,
+    0.2
+   ],
+   [
+    -0.3,
+    0.1
+   ],
+   [
+    1.1,
+    0.4
+   ],
+   [
+    -0.2,
+    0.3
+   ]
+  ],
+  "WV": [
+   [
+    0.7,
+    -0.2
+   ],
+   [
+    0.1,
+    0.6
+   ],
+   [
+    0.5,
+    0.3
+   ],
+   [
+    -0.3,
+    0.4
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "When you read the word \"it\", you instantly know what it refers to."
+    },
+    {
+     "id": "p2",
+     "say": "Transformers learn to do the same thing, using attention."
+    },
+    {
+     "id": "p3",
+     "say": "By the end of this video, you will be able to read this whole architecture, and follow the actual numbers through it."
+    }
+   ],
+   "params": {
+    "kicker": "Architecture explained",
+    "heading": "How a Transformer\nreally works",
+    "words": [
+     "The",
+     "robot",
+     "dropped",
+     "the",
+     "cup",
+     "because",
+     "it",
+     "was",
+     "slippery"
+    ],
+    "hub": 6,
+    "weights": [
+     -0.6,
+     0.9,
+     0.1,
+     -0.6,
+     2.1,
+     -0.3,
+     0,
+     -0.4,
+     0.6
+    ]
+   },
+   "cues": {
+    "arcs": "p1"
+   }
+  },
+  {
+   "id": "source",
+   "type": "diagram",
+   "title": "The original diagram",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the diagram we are going to decode."
+    },
+    {
+     "id": "p2",
+     "say": "The left side is the encoder. It reads the input sentence and builds an understanding of it."
+    },
+    {
+     "id": "p3",
+     "say": "The right side is the decoder. It writes the output, one token at a time."
+    },
+    {
+     "id": "p4",
+     "say": "And at the very top, the model turns its work into a probability for every possible next word."
+    },
+    {
+     "id": "p5",
+     "say": "Let us rebuild it, piece by piece."
+    }
+   ],
+   "params": {
+    "mode": "morph"
+   },
+   "cues": {
+    "morph": "p5"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "enc"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p2",
+     "ids": [
+      "enc",
+      "in"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "dec"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p3",
+     "ids": [
+      "dec",
+      "oin"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "lin",
+      "soft",
+      "prob"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p4",
+     "ids": [
+      "lin",
+      "soft",
+      "prob"
+     ]
+    },
+    {
+     "do": "clear",
+     "at": "p5"
+    },
+    {
+     "do": "camera",
+     "at": "p5",
+     "ids": [
+      "all"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "type": "diagram",
+   "title": "The big picture",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Our example is translation. We feed in \"the cat sat\", and we want French to come out."
+    },
+    {
+     "id": "p2",
+     "say": "The words enter at the bottom of the encoder, and rise through a stack of layers."
+    },
+    {
+     "id": "p3",
+     "say": "The finished understanding then crosses over to the decoder."
+    },
+    {
+     "id": "p4",
+     "say": "The decoder combines it with the words it has already written, and predicts the next one."
+    },
+    {
+     "id": "p5",
+     "say": "Now, let us follow one sentence through each step."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "in",
+      "oin"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "in",
+      "iemb",
+      "ipos",
+      "esa",
+      "ean1",
+      "eff",
+      "ean2",
+      "enc"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "in-iemb",
+      "iemb-ipos",
+      "ipos-esa",
+      "esa-ean1",
+      "ean1-eff",
+      "eff-ean2"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "ean2",
+      "dca"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "cross"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "oin",
+      "oemb",
+      "opos",
+      "dsa",
+      "dan1",
+      "dca",
+      "dan2",
+      "dff",
+      "dan3",
+      "lin",
+      "soft",
+      "prob",
+      "dec"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p4",
+     "ids": [
+      "oin-oemb",
+      "oemb-opos",
+      "opos-dsa",
+      "dsa-dan1",
+      "dan1-dca",
+      "dca-dan2",
+      "dan2-dff",
+      "dff-dan3",
+      "dan3-lin",
+      "lin-soft",
+      "soft-prob"
+     ]
+    },
+    {
+     "do": "clear",
+     "at": "p5"
+    },
+    {
+     "do": "camera",
+     "at": "p5",
+     "ids": [
+      "iemb",
+      "ipos",
+      "in"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "embed",
+   "type": "tokens",
+   "title": "Input embedding",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "A neural network cannot read words. It needs numbers."
+    },
+    {
+     "id": "p2",
+     "say": "So the sentence is first split into tokens."
+    },
+    {
+     "id": "p3",
+     "say": "Then each token is looked up in a table, and replaced by a list of numbers, called an embedding."
+    },
+    {
+     "id": "p4",
+     "say": "We use just four numbers per token, so you can see them. The original Transformer used five hundred and twelve."
+    }
+   ],
+   "cues": {
+    "split": "p2",
+    "vectors": "p3",
+    "note": "p4"
+   },
+   "params": {
+    "note1": "4 numbers here, 512 in the paper",
+    "note2": "Words with related meanings end up with similar vectors.",
+    "credit": "Small made-up numbers. The arithmetic is real."
+   }
+  },
+  {
+   "id": "pos",
+   "type": "positional",
+   "title": "Positional encoding",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "There is a catch. Attention looks at all the words at once, so on its own it has no idea of their order."
+    },
+    {
+     "id": "p2",
+     "say": "The fix is to give every position its own pattern, built from sine and cosine waves of different speeds."
+    },
+    {
+     "id": "p3",
+     "say": "Reading the waves at positions zero, one and two gives each word a unique set of values."
+    },
+    {
+     "id": "p4",
+     "say": "We simply add those values to the embeddings. Now each vector says what the word is, and where it is."
+    }
+   ],
+   "cues": {
+    "waves": "p2",
+    "values": "p3",
+    "add": "p4"
+   },
+   "params": {
+    "credit": "Small made-up numbers. The arithmetic is real."
+   }
+  },
+  {
+   "id": "where1",
+   "type": "diagram",
+   "title": "Multi-head attention",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Next, the vectors enter the heart of the model: multi-head attention."
+    },
+    {
+     "id": "p2",
+     "say": "This is where every word gets to look at every other word, and decide what matters."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "ipos",
+      "esa",
+      "ean1"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "ipos",
+      "esa"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p1",
+     "ids": [
+      "ipos-esa"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "esa"
+     ]
+    },
+    {
+     "do": "note",
+     "at": "p2",
+     "node": "esa",
+     "text": "Multi-Head Attention\nIn: one vector per token\nOut: same size, now with context"
+    }
+   ]
+  },
+  {
+   "id": "qkv",
+   "type": "qkv",
+   "title": "Query, key and value",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Each input vector is turned into three new vectors, by multiplying it with three learned weight matrices."
+    },
+    {
+     "id": "p2",
+     "say": "The query is a question. What am I looking for?"
+    },
+    {
+     "id": "p3",
+     "say": "The key is a label. What do I have to offer?"
+    },
+    {
+     "id": "p4",
+     "say": "And the value is the content that actually gets passed along."
+    },
+    {
+     "id": "p5",
+     "say": "The weights are learned during training. Nobody writes them by hand."
+    }
+   ],
+   "cues": {
+    "input": "p1",
+    "q": "p2",
+    "k": "p3",
+    "v": "p4"
+   },
+   "params": {
+    "credit": "Small made-up numbers. The arithmetic is real."
+   }
+  },
+  {
+   "id": "attn",
+   "type": "attention",
+   "title": "Attention, with real numbers",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us compute attention for the word \"sat\". We start with its query."
+    },
+    {
+     "id": "p2",
+     "say": "We compare that query with the key of every word, using a dot product. A bigger score means a better match."
+    },
+    {
+     "id": "p3",
+     "say": "Next, we divide by the square root of the key size, which is two here. This keeps the scores from growing too large.",
+     "text": "Next, we divide by √d, where d is the key size, 2 here. This keeps the scores from growing too large."
+    },
+    {
+     "id": "p4",
+     "say": "Softmax turns those scores into percentages that add up to one hundred. \"sat\" pays the most attention to \"cat\". That makes sense. The cat is who sat."
+    },
+    {
+     "id": "p5",
+     "say": "Finally, we use those percentages to blend the values. The result is a new vector for \"sat\", that now carries information about the cat."
+    }
+   ],
+   "params": {
+    "row": 2,
+    "credit": "Small made-up numbers. The arithmetic is real."
+   },
+   "cues": {
+    "query": "p1",
+    "scores": "p2",
+    "scale": "p3",
+    "softmax": "p4",
+    "sum": "p5"
+   }
+  },
+  {
+   "id": "eq",
+   "type": "equation",
+   "title": "The attention formula",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Everything we just did fits in one famous formula."
+    },
+    {
+     "id": "p2",
+     "say": "Q times K transposed gives all the match scores at once, for every pair of words."
+    },
+    {
+     "id": "p3",
+     "say": "Dividing by the square root of the key size keeps training stable."
+    },
+    {
+     "id": "p4",
+     "say": "Softmax turns each row into weights."
+    },
+    {
+     "id": "p5",
+     "say": "And multiplying by V blends the information together."
+    }
+   ],
+   "params": {
+    "foot": "In the original paper the key size is 64, so scores are divided by 8.",
+    "parts": [
+     {
+      "t": "Attention(Q, K, V)",
+      "r": 1
+     },
+     {
+      "t": "=",
+      "r": 1,
+      "pad": 0.25
+     },
+     {
+      "t": "softmax",
+      "r": 1,
+      "c": "out",
+      "at": "p4",
+      "name": "softmax",
+      "why": "Turn each row of scores into weights that add up to 1"
+     },
+     {
+      "t": "(",
+      "r": 1
+     },
+     {
+      "frac": [
+       [
+        {
+         "t": "QK",
+         "sup": "T",
+         "c": "att",
+         "at": "p2",
+         "name": "Match scores",
+         "why": "How well each query fits each key"
+        }
+       ],
+       [
+        {
+         "sqrt": [
+          {
+           "t": "d",
+           "sub": "k"
+          }
+         ]
+        }
+       ]
+      ],
+      "c": "ff",
+      "at": "p3",
+      "name": "Scaling",
+      "why": "Stop large scores from drowning out everything else"
+     },
+     {
+      "t": ")",
+      "r": 1
+     },
+     {
+      "t": "V",
+      "c": "emb",
+      "at": "p5",
+      "name": "Values",
+      "why": "The content that is mixed using the weights",
+      "pad": 0.12
+     }
+    ]
+   }
+  },
+  {
+   "id": "heads",
+   "type": "heads",
+   "title": "Why multiple heads?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "One attention calculation can only focus on one kind of relationship at a time."
+    },
+    {
+     "id": "p2",
+     "say": "So the Transformer runs eight of them in parallel. One head might track the previous word, while another tracks the subject."
+    },
+    {
+     "id": "p3",
+     "say": "Each head produces sixty four numbers. Joined together, that is five hundred and twelve, the same size we started with."
+    },
+    {
+     "id": "p4",
+     "say": "A final weight matrix then mixes the heads together."
+    }
+   ],
+   "params": {
+    "words": [
+     "The",
+     "cat",
+     "sat",
+     "on",
+     "the",
+     "mat"
+    ],
+    "credit": "Patterns are illustrative"
+   },
+   "cues": {
+    "patterns": "p2",
+    "concat": "p3"
+   }
+  },
+  {
+   "id": "addnorm",
+   "type": "diagram",
+   "title": "Add and norm",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "After attention comes a small box that is easy to overlook: add and norm."
+    },
+    {
+     "id": "p2",
+     "say": "Look at this arrow. It carries the original input around the attention block, and adds it back in."
+    },
+    {
+     "id": "p3",
+     "say": "This shortcut means that nothing gets lost, and it lets training signals reach the deepest layers."
+    },
+    {
+     "id": "p4",
+     "say": "Then layer normalization rescales the numbers, so they stay in a healthy range."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "ipos",
+      "esa",
+      "ean1"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "ean1"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "esa",
+      "ean1",
+      "ipos",
+      "skip-e1"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "skip-e1"
+     ]
+    },
+    {
+     "do": "note",
+     "at": "p3",
+     "node": "ean1",
+     "text": "Residual connection\noutput = Norm(x + Attention(x))"
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "ean1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ffn",
+   "type": "network",
+   "title": "Feed-forward network",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Attention moves information between words. The feed forward network then thinks about each word on its own."
+    },
+    {
+     "id": "p2",
+     "say": "It expands each vector to four times its size, and drops the negative values with a function called ReLU."
+    },
+    {
+     "id": "p3",
+     "say": "Then it squeezes the result back down to the original size."
+    }
+   ],
+   "params": {
+    "sizes": [
+     512,
+     2048,
+     512
+    ]
+   },
+   "cues": {
+    "input": "p1",
+    "expand": "p2",
+    "output": "p3"
+   }
+  },
+  {
+   "id": "stack",
+   "type": "stack",
+   "title": "Stacking the layers",
+   "transition": "zoom",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Attention plus feed forward makes one encoder layer. The original model stacks six of them."
+    },
+    {
+     "id": "p2",
+     "say": "The words pass through every layer, and get a richer meaning at each one."
+    },
+    {
+     "id": "p3",
+     "say": "Input and output are always the same size, which is exactly why the layers can be stacked."
+    }
+   ],
+   "params": {
+    "count": 6,
+    "noteTitle": "512 in, 512 out",
+    "note": "All six layers have the same shape, but each one learns its own weights."
+   },
+   "cues": {
+    "build": "p1",
+    "pass": "p2",
+    "note": "p3"
+   }
+  },
+  {
+   "id": "mask",
+   "type": "mask",
+   "title": "Masked attention",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now for the decoder. It starts with its own attention, but with one important rule."
+    },
+    {
+     "id": "p2",
+     "say": "During training, the whole answer is available, so the decoder could cheat by looking ahead."
+    },
+    {
+     "id": "p3",
+     "say": "To stop that, every score for a future word is set to minus infinity."
+    },
+    {
+     "id": "p4",
+     "say": "After softmax, those become exactly zero. Each word can only see itself, and what came before."
+    }
+   ],
+   "params": {
+    "words": [
+     "<start>",
+     "le",
+     "chat",
+     "est"
+    ],
+    "scores": [
+     [
+      1.2,
+      0.4,
+      0.3,
+      0.8
+     ],
+     [
+      0.9,
+      1.4,
+      1.1,
+      0.2
+     ],
+     [
+      0.3,
+      1,
+      1.6,
+      0.7
+     ],
+     [
+      0.5,
+      0.2,
+      1.9,
+      1.1
+     ]
+    ],
+    "credit": "Small made-up numbers. The arithmetic is real."
+   },
+   "cues": {
+    "grid": "p1",
+    "mask": "p3",
+    "softmax": "p4"
+   }
+  },
+  {
+   "id": "cross",
+   "type": "diagram",
+   "title": "Where encoder meets decoder",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The next block is where the two halves meet. It is called cross attention."
+    },
+    {
+     "id": "p2",
+     "say": "The query comes from the decoder. It asks, what do I need from the input sentence right now?"
+    },
+    {
+     "id": "p3",
+     "say": "The keys and values come from the encoder, so the answer comes from the original English."
+    },
+    {
+     "id": "p4",
+     "say": "After that, the decoder has its own feed forward network, and add and norm, just like before."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "enc",
+      "dec"
+     ],
+     "shift": -200
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "dca",
+      "ean2"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "dan1",
+      "dca"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "dan1-dca"
+     ]
+    },
+    {
+     "do": "note",
+     "at": "p2",
+     "node": "dca",
+     "text": "Query from the decoder\n\"What do I need right now?\""
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "ean2",
+      "dca"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "cross"
+     ]
+    },
+    {
+     "do": "note",
+     "at": "p3",
+     "node": "dca",
+     "text": "Key + Value from the encoder\nThe meaning of the English input"
+    },
+    {
+     "do": "camera",
+     "at": "p4",
+     "ids": [
+      "dff",
+      "dan3",
+      "dan2"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "dan2",
+      "dff",
+      "dan3"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p4",
+     "ids": [
+      "dan2-dff",
+      "dff-dan3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "out",
+   "type": "bars",
+   "title": "Choosing the next word",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "At the top, a linear layer gives every word in the vocabulary a raw score, called a logit."
+    },
+    {
+     "id": "p2",
+     "say": "Softmax turns those scores into probabilities."
+    },
+    {
+     "id": "p3",
+     "say": "Here, \"chat\" wins, the French word for cat. So the decoder writes \"chat\"."
+    }
+   ],
+   "params": {
+    "words": [
+     "chat",
+     "chien",
+     "le",
+     "assis",
+     "maison"
+    ],
+    "logits": [
+     4.1,
+     2.3,
+     1.2,
+     0.9,
+     0.4
+    ],
+    "credit": "Example scores after writing \"le\""
+   },
+   "cues": {
+    "logits": "p1",
+    "probs": "p2",
+    "pick": "p3"
+   }
+  },
+  {
+   "id": "loop",
+   "type": "diagram",
+   "title": "The whole system in motion",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now watch the whole system run."
+    },
+    {
+     "id": "p2",
+     "say": "The encoder reads the sentence once."
+    },
+    {
+     "id": "p3",
+     "say": "The decoder then loops. Each new word is fed back in at the bottom, to help predict the next."
+    },
+    {
+     "id": "p4",
+     "say": "It keeps going until it produces a special end token."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "flow",
+     "at": "p1",
+     "ids": [
+      "all"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "enc",
+      "in",
+      "iemb",
+      "ipos",
+      "esa",
+      "ean1",
+      "eff",
+      "ean2"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "in-iemb",
+      "iemb-ipos",
+      "ipos-esa",
+      "esa-ean1",
+      "ean1-eff",
+      "eff-ean2",
+      "skip-e1",
+      "skip-e2"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "cross",
+      "oin-oemb",
+      "oemb-opos",
+      "opos-dsa",
+      "dsa-dan1",
+      "dan1-dca",
+      "dca-dan2",
+      "dan2-dff",
+      "dff-dan3",
+      "dan3-lin",
+      "lin-soft",
+      "soft-prob"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p4",
+     "ids": [
+      "all"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "dec",
+      "oin",
+      "oemb",
+      "opos",
+      "dsa",
+      "dan1",
+      "dca",
+      "dan2",
+      "dff",
+      "dan3",
+      "lin",
+      "soft",
+      "prob"
+     ]
+    },
+    {
+     "do": "note",
+     "at": "p3",
+     "node": "oin",
+     "text": "Feedback loop\nThe new word becomes an input"
+    },
+    {
+     "do": "clear",
+     "at": "p4"
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "type": "list",
+   "title": "In the real world",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Modern systems remix these same parts. Chat models, such as the GPT family, keep only the decoder."
+    },
+    {
+     "id": "p2",
+     "say": "Search and classification models, such as BERT, keep only the encoder."
+    },
+    {
+     "id": "p3",
+     "say": "The biggest limitation is cost. Attention compares every token with every other token, so doubling the text makes four times as many comparisons."
+    },
+    {
+     "id": "p4",
+     "say": "And because the output is just the most likely text, a Transformer can sound confident, and still be wrong."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "Decoder only",
+      "text": "Text generation: GPT-style chat models"
+     },
+     {
+      "at": "p2",
+      "big": "Encoder only",
+      "text": "Search and classification: BERT-style models"
+     },
+     {
+      "at": "p3",
+      "big": "n × n scores",
+      "text": "1,000 tokens need 1,000,000 comparisons. 2,000 tokens need 4,000,000."
+     },
+     {
+      "at": "p4",
+      "big": "Likely ≠ true",
+      "text": "It predicts plausible text and has no built-in fact check."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "list",
+   "title": "Summary",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So, let us put it all together."
+    },
+    {
+     "id": "p2",
+     "say": "Embeddings and positions turn words into numbers, with an order."
+    },
+    {
+     "id": "p3",
+     "say": "Attention lets each word gather what it needs from the others."
+    },
+    {
+     "id": "p4",
+     "say": "Feed forward layers process each word, and shortcuts keep everything stable."
+    },
+    {
+     "id": "p5",
+     "say": "And softmax picks the next word. Repeat that, and you have a Transformer."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Embed",
+      "text": "Words become vectors that know their position"
+     },
+     {
+      "at": "p3",
+      "big": "Attend",
+      "text": "Queries match keys, and values are blended"
+     },
+     {
+      "at": "p4",
+      "big": "Process",
+      "text": "Feed-forward layers, with add & norm around each step"
+     },
+     {
+      "at": "p5",
+      "big": "Predict",
+      "text": "Softmax gives the next word, then the loop repeats"
+     }
+    ]
+   }
+  }
+ ]
+}

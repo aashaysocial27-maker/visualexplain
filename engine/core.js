@@ -1,0 +1,112 @@
+// Shared by the browser preview, the exporter and the tests. No I/O here.
+export const W = 1920, H = 1080, LEAD = 0.6, TAIL = 0.7, PAUSE = 0.35;
+
+export const THEMES = {
+  petrol: { bg: '#0c1a1f', bg2: '#12272e', panel: '#17313a', line: '#48666f', text: '#f4efe4', mute: '#9fb4b8', att: '#ffb454', ff: '#86c5ff', norm: '#d9c9a3', emb: '#7fdcbc', out: '#ff8370', dark: '#0c1a1f' },
+  aubergine: { bg: '#1b1424', bg2: '#271c34', panel: '#332544', line: '#6b5a80', text: '#f6eff8', mute: '#b8a8c6', att: '#ffc857', ff: '#8fb8ff', norm: '#d8c7e6', emb: '#8fe3b0', out: '#ff7f8e', dark: '#1b1424' },
+  paper: { bg: '#f5f1e6', bg2: '#ebe5d4', panel: '#ffffff', line: '#a89f8a', text: '#22282c', mute: '#5f6668', att: '#c06a00', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', dark: '#ffffff' },
+};
+export const TRANSITIONS = ['fade', 'slide', 'zoom', 'cut'];
+
+// ---- maths: every number shown on screen comes from here ----
+export const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+export const matmul = (A, B) => A.map(r => B[0].map((_, j) => dot(r, B.map(b => b[j]))));
+export const add = (A, B) => A.map((r, i) => r.map((x, j) => x + B[i][j]));
+export const softmax = xs => { const m = Math.max(...xs), e = xs.map(x => Math.exp(x - m)), s = e.reduce((a, b) => a + b, 0); return e.map(x => x / s); };
+export const posEnc = (n, d) => Array.from({ length: n }, (_, p) => Array.from({ length: d }, (_, i) => { const a = p / 10000 ** (2 * Math.floor(i / 2) / d); return i % 2 ? Math.cos(a) : Math.sin(a); }));
+export function attention(Q, K, V, row) {
+  const scores = K.map(k => dot(Q[row], k)), scale = Math.sqrt(K[0].length), scaled = scores.map(s => s / scale), weights = softmax(scaled);
+  return { scores, scale, scaled, weights, output: V[0].map((_, j) => dot(weights, V.map(v => v[j]))) };
+}
+/** Derived matrices for the worked example in project.data. */
+export function derive(data) {
+  if (!data?.E) return {};
+  const P = posEnc(data.E.length, data.E[0].length), X = add(data.E, P);
+  return { tokens: data.tokens, E: data.E, P, X, WQ: data.WQ, WK: data.WK, WV: data.WV, ...(data.WQ && { Q: matmul(X, data.WQ), K: matmul(X, data.WK), V: matmul(X, data.WV) }) };
+}
+
+// ---- registry: what a storyboard is allowed to ask for ----
+export const REGISTRY = {
+  title: { about: 'Opening card with attention arcs over a sentence', cues: ['arcs'], need: ['heading', 'words'] },
+  diagram: { about: 'The screenshot and/or its rebuilt version with camera, highlights and flow', cues: ['morph'], need: ['mode'] },
+  tokens: { about: 'Words become tokens, then vectors', cues: ['split', 'vectors', 'note'], need: [], data: ['E'] },
+  positional: { about: 'Sine/cosine position values added to embeddings', cues: ['waves', 'values', 'add'], need: [], data: ['E'] },
+  qkv: { about: 'Input times three weight matrices gives Q, K, V', cues: ['input', 'q', 'k', 'v'], need: [], data: ['E', 'WQ', 'WK', 'WV'] },
+  attention: { about: 'Scores, scaling, softmax and weighted sum for one token', cues: ['query', 'scores', 'scale', 'softmax', 'sum'], need: ['row'], data: ['E', 'WQ', 'WK', 'WV'] },
+  equation: { about: 'Equation built up part by part', cues: [], need: ['parts'] },
+  heads: { about: 'Eight attention heads, then concatenation', cues: ['patterns', 'concat'], need: ['words'] },
+  network: { about: 'Feed-forward network that widens then narrows', cues: ['input', 'expand', 'output'], need: ['sizes'] },
+  stack: { about: '3D stack of identical layers with data rising through it', cues: ['build', 'pass', 'note'], need: ['count'] },
+  mask: { about: 'Causal mask over attention scores', cues: ['grid', 'mask', 'softmax'], need: ['words', 'scores'] },
+  bars: { about: 'Logits turned into probabilities', cues: ['logits', 'probs', 'pick'], need: ['words', 'logits'] },
+  list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
+};
+const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
+
+const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
+export function validate(p) {
+  const errs = [], ids = new Set(), nodes = new Set((p.graph?.nodes || []).map(n => n.id)), edges = new Set((p.graph?.edges || []).map(e => e.id)), groups = new Set((p.graph?.groups || []).map(g => g.id));
+  const e = m => errs.push(m);
+  if (!p.scenes?.length) e('Project has no scenes');
+  if (p.theme && !THEMES[p.theme]) e(`Unknown theme "${p.theme}"`);
+  for (const x of p.graph?.edges || []) for (const k of ['from', 'to']) if (!nodes.has(x[k])) e(`Edge ${x.id}: ${k} "${x[k]}" is not a component`);
+  for (const s of p.scenes || []) {
+    const w = `Scene ${s.id}`;
+    if (ids.has(s.id)) e(`${w}: duplicate id`); ids.add(s.id);
+    const R = Object.hasOwn(REGISTRY, s.type) ? REGISTRY[s.type] : null;
+    if (!R) { e(`${w}: unsupported animation "${s.type}"`); continue; }
+    if (s.transition && !TRANSITIONS.includes(s.transition)) e(`${w}: unknown transition "${s.transition}"`);
+    if (!s.phrases?.length) e(`${w}: no narration`);
+    const ph = new Set((s.phrases || []).map(x => x.id));
+    if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
+    for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`);
+    const cue = (c, what) => { const m = cueRe.exec(c || ''); if (!m || !ph.has(m[1])) e(`${w}: ${what} points to missing phrase "${c}"`); };
+    for (const k of R.need) if (s.params?.[k] === undefined) e(`${w}: missing parameter "${k}"`);
+    for (const k of R.data || []) if (!p.data?.[k]) e(`${w}: project.data.${k} is required`);
+    for (const [k, c] of Object.entries(s.cues || {})) { if (!R.cues.includes(k)) e(`${w}: unknown cue "${k}"`); cue(c, `cue ${k}`); }
+    for (const it of [...(s.params?.items || []), ...(s.params?.parts || []).flatMap(q => [q, ...(q.frac || []).flat()])]) if (it.at) cue(it.at, 'item');
+    for (const a of s.actions || []) {
+      if (!ACTIONS.includes(a.do)) e(`${w}: unknown action "${a.do}"`);
+      cue(a.at, `action ${a.do}`);
+      if (a.do === 'note' && !nodes.has(a.node)) e(`${w}: note on missing component "${a.node}"`);
+      for (const i of a.ids || []) if (i !== 'all' && !nodes.has(i) && !edges.has(i) && !groups.has(i)) e(`${w}: ${a.do} targets missing component "${i}"`);
+    }
+  }
+  return errs;
+}
+/** Components never highlighted, revealed or focused on by any scene. */
+export function uncovered(p) {
+  const used = new Set();
+  for (const s of p.scenes) for (const a of s.actions || []) { (a.ids || []).forEach(i => used.add(i)); if (a.node) used.add(a.node); }
+  return (p.graph?.nodes || []).filter(n => !used.has(n.id)).map(n => n.label);
+}
+
+/** Turn phrases + real audio lengths into exact times. timings: {sceneId:{phraseId:seconds}} */
+export function compile(p, timings = {}) {
+  let t0 = 0, estimated = 0;
+  const scenes = p.scenes.map((s, i) => {
+    let t = LEAD; const at = {};
+    const phrases = s.phrases.map(x => {
+      let d = timings[s.id]?.[x.id];
+      if (!d) { d = Math.max(0.8, x.say.length / 15); estimated++; }
+      const o = { ...x, start: t, end: t + d }; at[x.id] = t; t += d + (x.pause ?? PAUSE); return o;
+    });
+    const dur = Math.max(t - PAUSE + TAIL, s.minDuration || 0);
+    const cue = c => { const m = cueRe.exec(c || ''); return m && at[m[1]] !== undefined ? at[m[1]] + (+m[2] || 0) : Infinity; };
+    const o = { ...s, i, start: t0, dur, end: t0 + dur, phrases, cue }; t0 += dur; return o;
+  });
+  return { p, scenes, dur: t0, estimated, d: derive(p.data) };
+}
+export function captions(c) {
+  const out = [];
+  for (const s of c.scenes) for (const x of s.phrases) {
+    const words = (x.text || x.say).split(/\s+/), chunks = [], full = words.join(' ').length, goal = full / Math.ceil(full / 72); let cur = '';
+    for (const w of words) { if (cur && (cur.length + w.length / 2 > goal || cur.length + w.length > 78)) { chunks.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+    if (cur) chunks.push(cur);
+    const n = chunks.reduce((a, b) => a + b.length, 0); let t = s.start + x.start;
+    for (const k of chunks) { const d = (x.end - x.start) * k.length / n; out.push({ start: t, end: t + d, text: k }); t += d; }
+  }
+  return out;
+}
+const ts = s => { const ms = Math.round(s * 1000); return [ms / 3600000, ms / 60000 % 60, ms / 1000 % 60].map(x => String(Math.floor(x)).padStart(2, '0')).join(':') + ',' + String(ms % 1000).padStart(3, '0'); };
+export const srt = c => captions(c).map((k, i) => `${i + 1}\n${ts(k.start)} --> ${ts(k.end)}\n${k.text}\n`).join('\n');

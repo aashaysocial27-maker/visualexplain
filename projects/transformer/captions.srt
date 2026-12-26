@@ -1,0 +1,499 @@
+1
+00:00:00,600 --> 00:00:03,823
+When you read the word "it", you instantly know what it refers to.
+
+2
+00:00:04,173 --> 00:00:07,277
+Transformers learn to do the same thing, using attention.
+
+3
+00:00:07,627 --> 00:00:10,780
+By the end of this video, you will be able to read this whole
+
+4
+00:00:10,780 --> 00:00:13,623
+architecture, and follow the actual numbers through it.
+
+5
+00:00:14,923 --> 00:00:17,416
+Here is the diagram we are going to decode.
+
+6
+00:00:17,766 --> 00:00:20,555
+The left side is the encoder. It reads the input
+
+7
+00:00:20,555 --> 00:00:23,054
+sentence and builds an understanding of it.
+
+8
+00:00:23,404 --> 00:00:25,831
+The right side is the decoder. It writes
+
+9
+00:00:25,831 --> 00:00:27,773
+the output, one token at a time.
+
+10
+00:00:28,123 --> 00:00:30,982
+And at the very top, the model turns its work into
+
+11
+00:00:30,982 --> 00:00:33,440
+a probability for every possible next word.
+
+12
+00:00:33,790 --> 00:00:35,737
+Let us rebuild it, piece by piece.
+
+13
+00:00:37,037 --> 00:00:39,618
+Our example is translation. We feed in "the
+
+14
+00:00:39,618 --> 00:00:42,078
+cat sat", and we want French to come out.
+
+15
+00:00:42,428 --> 00:00:44,775
+The words enter at the bottom of the encoder,
+
+16
+00:00:44,775 --> 00:00:46,601
+and rise through a stack of layers.
+
+17
+00:00:46,951 --> 00:00:50,273
+The finished understanding then crosses over to the decoder.
+
+18
+00:00:50,623 --> 00:00:52,945
+The decoder combines it with the words it has
+
+19
+00:00:52,945 --> 00:00:55,164
+already written, and predicts the next one.
+
+20
+00:00:55,514 --> 00:00:58,181
+Now, let us follow one sentence through each step.
+
+21
+00:00:59,481 --> 00:01:02,693
+A neural network cannot read words. It needs numbers.
+
+22
+00:01:03,043 --> 00:01:05,292
+So the sentence is first split into tokens.
+
+23
+00:01:05,642 --> 00:01:08,687
+Then each token is looked up in a table, and replaced
+
+24
+00:01:08,687 --> 00:01:11,100
+by a list of numbers, called an embedding.
+
+25
+00:01:11,450 --> 00:01:14,735
+We use just four numbers per token, so you can see them.
+
+26
+00:01:14,735 --> 00:01:17,903
+The original Transformer used five hundred and twelve.
+
+27
+00:01:19,203 --> 00:01:22,324
+There is a catch. Attention looks at all the words at
+
+28
+00:01:22,324 --> 00:01:25,268
+once, so on its own it has no idea of their order.
+
+29
+00:01:25,618 --> 00:01:28,651
+The fix is to give every position its own pattern,
+
+30
+00:01:28,651 --> 00:01:31,866
+built from sine and cosine waves of different speeds.
+
+31
+00:01:32,216 --> 00:01:34,818
+Reading the waves at positions zero, one and
+
+32
+00:01:34,818 --> 00:01:37,361
+two gives each word a unique set of values.
+
+33
+00:01:37,711 --> 00:01:40,609
+We simply add those values to the embeddings. Now
+
+34
+00:01:40,609 --> 00:01:43,625
+each vector says what the word is, and where it is.
+
+35
+00:01:44,925 --> 00:01:48,761
+Next, the vectors enter the heart of the model: multi-head attention.
+
+36
+00:01:49,111 --> 00:01:51,239
+This is where every word gets to look at
+
+37
+00:01:51,239 --> 00:01:53,472
+every other word, and decide what matters.
+
+38
+00:01:54,772 --> 00:01:57,907
+Each input vector is turned into three new vectors, by
+
+39
+00:01:57,907 --> 00:02:00,810
+multiplying it with three learned weight matrices.
+
+40
+00:02:01,160 --> 00:02:03,806
+The query is a question. What am I looking for?
+
+41
+00:02:04,156 --> 00:02:06,522
+The key is a label. What do I have to offer?
+
+42
+00:02:06,872 --> 00:02:10,057
+And the value is the content that actually gets passed along.
+
+43
+00:02:10,407 --> 00:02:14,006
+The weights are learned during training. Nobody writes them by hand.
+
+44
+00:02:15,306 --> 00:02:18,847
+Let us compute attention for the word "sat". We start with its query.
+
+45
+00:02:19,198 --> 00:02:22,434
+We compare that query with the key of every word, using
+
+46
+00:02:22,434 --> 00:02:25,435
+a dot product. A bigger score means a better match.
+
+47
+00:02:25,785 --> 00:02:29,119
+Next, we divide by √d, where d is the key size, 2
+
+48
+00:02:29,119 --> 00:02:32,589
+here. This keeps the scores from growing too large.
+
+49
+00:02:32,939 --> 00:02:36,225
+Softmax turns those scores into percentages that add
+
+50
+00:02:36,225 --> 00:02:39,448
+up to one hundred. "sat" pays the most attention to
+
+51
+00:02:39,448 --> 00:02:42,228
+"cat". That makes sense. The cat is who sat.
+
+52
+00:02:42,578 --> 00:02:46,695
+Finally, we use those percentages to blend the values. The result is
+
+53
+00:02:46,695 --> 00:02:50,751
+a new vector for "sat", that now carries information about the cat.
+
+54
+00:02:52,051 --> 00:02:54,884
+Everything we just did fits in one famous formula.
+
+55
+00:02:55,234 --> 00:02:57,757
+Q times K transposed gives all the match
+
+56
+00:02:57,757 --> 00:03:00,281
+scores at once, for every pair of words.
+
+57
+00:03:00,630 --> 00:03:04,334
+Dividing by the square root of the key size keeps training stable.
+
+58
+00:03:04,684 --> 00:03:07,038
+Softmax turns each row into weights.
+
+59
+00:03:07,388 --> 00:03:10,658
+And multiplying by V blends the information together.
+
+60
+00:03:11,958 --> 00:03:14,628
+One attention calculation can only focus
+
+61
+00:03:14,628 --> 00:03:17,164
+on one kind of relationship at a time.
+
+62
+00:03:17,514 --> 00:03:21,153
+So the Transformer runs eight of them in parallel. One head might
+
+63
+00:03:21,153 --> 00:03:24,400
+track the previous word, while another tracks the subject.
+
+64
+00:03:24,750 --> 00:03:28,428
+Each head produces sixty four numbers. Joined together, that
+
+65
+00:03:28,428 --> 00:03:31,985
+is five hundred and twelve, the same size we started with.
+
+66
+00:03:32,335 --> 00:03:35,335
+A final weight matrix then mixes the heads together.
+
+67
+00:03:36,635 --> 00:03:38,983
+After attention comes a small box that
+
+68
+00:03:38,983 --> 00:03:41,084
+is easy to overlook: add and norm.
+
+69
+00:03:41,434 --> 00:03:44,204
+Look at this arrow. It carries the original input
+
+70
+00:03:44,204 --> 00:03:46,917
+around the attention block, and adds it back in.
+
+71
+00:03:47,267 --> 00:03:50,088
+This shortcut means that nothing gets lost, and it
+
+72
+00:03:50,088 --> 00:03:52,740
+lets training signals reach the deepest layers.
+
+73
+00:03:53,090 --> 00:03:55,250
+Then layer normalization rescales the
+
+74
+00:03:55,250 --> 00:03:57,643
+numbers, so they stay in a healthy range.
+
+75
+00:03:58,943 --> 00:04:02,051
+Attention moves information between words. The feed
+
+76
+00:04:02,051 --> 00:04:05,403
+forward network then thinks about each word on its own.
+
+77
+00:04:05,753 --> 00:04:09,312
+It expands each vector to four times its size, and drops
+
+78
+00:04:09,312 --> 00:04:12,363
+the negative values with a function called ReLU.
+
+79
+00:04:12,713 --> 00:04:15,855
+Then it squeezes the result back down to the original size.
+
+80
+00:04:17,155 --> 00:04:19,873
+Attention plus feed forward makes one encoder
+
+81
+00:04:19,873 --> 00:04:22,590
+layer. The original model stacks six of them.
+
+82
+00:04:22,940 --> 00:04:24,865
+The words pass through every layer, and
+
+83
+00:04:24,865 --> 00:04:26,494
+get a richer meaning at each one.
+
+84
+00:04:26,844 --> 00:04:29,780
+Input and output are always the same size, which
+
+85
+00:04:29,780 --> 00:04:32,289
+is exactly why the layers can be stacked.
+
+86
+00:04:33,589 --> 00:04:36,146
+Now for the decoder. It starts with its own
+
+87
+00:04:36,146 --> 00:04:38,465
+attention, but with one important rule.
+
+88
+00:04:38,815 --> 00:04:41,393
+During training, the whole answer is available,
+
+89
+00:04:41,393 --> 00:04:43,806
+so the decoder could cheat by looking ahead.
+
+90
+00:04:44,156 --> 00:04:48,440
+To stop that, every score for a future word is set to minus infinity.
+
+91
+00:04:48,790 --> 00:04:51,845
+After softmax, those become exactly zero. Each
+
+92
+00:04:51,845 --> 00:04:54,967
+word can only see itself, and what came before.
+
+93
+00:04:56,267 --> 00:04:58,211
+The next block is where the two halves
+
+94
+00:04:58,211 --> 00:05:00,002
+meet. It is called cross attention.
+
+95
+00:05:00,352 --> 00:05:03,107
+The query comes from the decoder. It asks, what
+
+96
+00:05:03,107 --> 00:05:05,686
+do I need from the input sentence right now?
+
+97
+00:05:06,036 --> 00:05:08,564
+The keys and values come from the encoder, so
+
+98
+00:05:08,564 --> 00:05:10,980
+the answer comes from the original English.
+
+99
+00:05:11,330 --> 00:05:14,252
+After that, the decoder has its own feed forward
+
+100
+00:05:14,252 --> 00:05:16,931
+network, and add and norm, just like before.
+
+101
+00:05:18,231 --> 00:05:21,048
+At the top, a linear layer gives every word in
+
+102
+00:05:21,048 --> 00:05:23,682
+the vocabulary a raw score, called a logit.
+
+103
+00:05:24,032 --> 00:05:26,614
+Softmax turns those scores into probabilities.
+
+104
+00:05:26,964 --> 00:05:29,048
+Here, "chat" wins, the French word for
+
+105
+00:05:29,048 --> 00:05:30,913
+cat. So the decoder writes "chat".
+
+106
+00:05:32,213 --> 00:05:33,891
+Now watch the whole system run.
+
+107
+00:05:34,241 --> 00:05:36,186
+The encoder reads the sentence once.
+
+108
+00:05:36,536 --> 00:05:39,455
+The decoder then loops. Each new word is fed back
+
+109
+00:05:39,455 --> 00:05:42,017
+in at the bottom, to help predict the next.
+
+110
+00:05:42,367 --> 00:05:45,417
+It keeps going until it produces a special end token.
+
+111
+00:05:46,717 --> 00:05:50,324
+Modern systems remix these same parts. Chat models,
+
+112
+00:05:50,324 --> 00:05:53,577
+such as the GPT family, keep only the decoder.
+
+113
+00:05:53,927 --> 00:05:58,061
+Search and classification models, such as BERT, keep only the encoder.
+
+114
+00:05:58,411 --> 00:06:01,564
+The biggest limitation is cost. Attention compares
+
+115
+00:06:01,564 --> 00:06:04,528
+every token with every other token, so doubling
+
+116
+00:06:04,528 --> 00:06:07,429
+the text makes four times as many comparisons.
+
+117
+00:06:07,779 --> 00:06:10,923
+And because the output is just the most likely text, a
+
+118
+00:06:10,923 --> 00:06:13,950
+Transformer can sound confident, and still be wrong.
+
+119
+00:06:15,250 --> 00:06:17,022
+So, let us put it all together.
+
+120
+00:06:17,372 --> 00:06:21,100
+Embeddings and positions turn words into numbers, with an order.
+
+121
+00:06:21,450 --> 00:06:24,920
+Attention lets each word gather what it needs from the others.
+
+122
+00:06:25,270 --> 00:06:27,442
+Feed forward layers process each word,
+
+123
+00:06:27,442 --> 00:06:29,555
+and shortcuts keep everything stable.
+
+124
+00:06:29,905 --> 00:06:32,198
+And softmax picks the next word. Repeat
+
+125
+00:06:32,198 --> 00:06:34,139
+that, and you have a Transformer.
