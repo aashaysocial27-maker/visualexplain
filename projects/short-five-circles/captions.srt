@@ -1,0 +1,63 @@
+1
+00:00:00,600 --> 00:00:03,343
+Is AI the same as ChatGPT? No. It is
+
+2
+00:00:03,343 --> 00:00:05,781
+only one small part of it. Look.
+
+3
+00:00:06,131 --> 00:00:08,339
+AI is the biggest circle. A computer
+
+4
+00:00:08,339 --> 00:00:10,546
+does something we would call clever.
+
+5
+00:00:10,546 --> 00:00:12,691
+Even a simple chess program counts.
+
+6
+00:00:13,041 --> 00:00:14,898
+Inside it is machine learning.
+
+7
+00:00:14,898 --> 00:00:16,570
+The computer finds the rule
+
+8
+00:00:16,570 --> 00:00:17,932
+itself, from examples.
+
+9
+00:00:18,282 --> 00:00:20,023
+Then deep learning, with many
+
+10
+00:00:20,023 --> 00:00:21,643
+layers. Then generative AI,
+
+11
+00:00:21,643 --> 00:00:23,204
+which makes something new.
+
+12
+00:00:23,554 --> 00:00:26,109
+And right in the middle, large language
+
+13
+00:00:26,109 --> 00:00:28,533
+models. They do it with text. This is
+
+14
+00:00:28,533 --> 00:00:30,498
+where ChatGPT and Claude live.
+
+15
+00:00:30,848 --> 00:00:33,157
+So every language model is AI. But
+
+16
+00:00:33,157 --> 00:00:35,331
+most AI is not a language model.

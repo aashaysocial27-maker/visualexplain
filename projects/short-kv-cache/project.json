@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "id": "short-kv-cache",
+ "format": "tall",
+ "title": "Short: The trick that makes AI answers fast",
+ "from": "llm-loop",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "KV cache"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "main",
+   "type": "cache",
+   "title": "The trick that makes | AI answers fast",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "An AI writes one small piece at a time. And for every new piece, it needs the whole text again."
+    },
+    {
+     "id": "p2",
+     "say": "Without a trick, it would process everything from the start, every single time. Here, that is twenty five pieces of work."
+    },
+    {
+     "id": "p3",
+     "say": "The trick is called the K V cache. It saves the work it has already done. Now only the newest piece is processed. Seven, instead of twenty five.",
+     "text": "The trick is called the KV cache. It saves the work it has already done. Now only the newest piece is processed. Seven, instead of twenty five."
+    },
+    {
+     "id": "p4",
+     "say": "And the longer the answer, the more it saves. In a long chat, it can be hundreds of times less work."
+    }
+   ],
+   "params": {
+    "prompt": [
+     "Pay",
+     " the",
+     " invoice"
+    ],
+    "answer": [
+     " by",
+     " Friday",
+     " at",
+     " noon",
+     "."
+    ],
+    "big": [
+     1000,
+     500
+    ],
+    "credit": "Counts are calculated"
+   },
+   "cues": {
+    "without": "p1+1.5",
+    "with": "p3"
+   },
+   "tall": [
+    {
+     "box": [
+      100,
+      145,
+      730,
+      505
+     ],
+     "y": 330,
+     "w": 740,
+     "x": 134
+    },
+    {
+     "box": [
+      1030,
+      145,
+      800,
+      505
+     ],
+     "y": 860,
+     "w": 811,
+     "x": 134
+    }
+   ]
+  }
+ ]
+}

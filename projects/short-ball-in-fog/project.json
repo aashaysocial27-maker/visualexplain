@@ -1,0 +1,121 @@
+{
+ "version": 1,
+ "id": "short-ball-in-fog",
+ "format": "tall",
+ "title": "Short: How does an AI actually learn?",
+ "from": "john-pays-twice",
+ "theme": "aubergine",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "gradient descent",
+  "down",
+  "fog"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "main",
+   "type": "descent",
+   "title": "How does an AI | actually learn?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "An AI starts out knowing nothing. Its numbers are just guesses, and it is very wrong."
+    },
+    {
+     "id": "p2",
+     "say": "Now imagine a ball on a hill, in thick fog. It cannot see the valley. But it can feel which way is down."
+    },
+    {
+     "id": "p3",
+     "say": "So it takes one small step down. Then it feels again. And again. This is called gradient descent."
+    },
+    {
+     "id": "p4",
+     "say": "At the bottom, it makes the fewest mistakes. Even the giant models learn this way, only with billions of numbers at once."
+    }
+   ],
+   "params": {
+    "start": -8.6,
+    "best": 0,
+    "rate": 0.42,
+    "count": 6,
+    "credit": "Calculated on a simple example curve",
+    "steps": [
+     {
+      "at": "p1",
+      "title": "Loss: how wrong?",
+      "text": "High up means very wrong. Low down means nearly right.",
+      "c": "out"
+     },
+     {
+      "at": "p2",
+      "title": "A ball in the fog",
+      "text": "It only feels the slope under it."
+     },
+     {
+      "at": "p3",
+      "title": "Gradient descent",
+      "text": "One small step down. Then feel again.",
+      "c": "att"
+     },
+     {
+      "at": "p4",
+      "title": "The valley",
+      "text": "The error is as small as it gets.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {
+    "ball": "p1+2",
+    "slope": "p2+3.5",
+    "roll": "p3",
+    "bottom": "p4"
+   },
+   "tall": [
+    {
+     "box": [
+      85,
+      125,
+      1130,
+      780
+     ],
+     "y": 330,
+     "w": 1000
+    },
+    {
+     "box": [
+      1270,
+      530,
+      560,
+      335
+     ],
+     "y": 1055,
+     "w": 450,
+     "x": 40
+    },
+    {
+     "box": [
+      1280,
+      180,
+      560,
+      205
+     ],
+     "y": 1075,
+     "w": 540,
+     "x": 510
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+1
+00:00:00,600 --> 00:00:02,244
+Bank. Do you mean the river, or
+
+2
+00:00:02,244 --> 00:00:03,888
+the money? You knew it from the
+
+3
+00:00:03,888 --> 00:00:05,320
+other words. So does an AI.
+
+4
+00:00:05,670 --> 00:00:07,653
+It looks from bank to every other
+
+5
+00:00:07,653 --> 00:00:09,516
+word, and asks: which one helps
+
+6
+00:00:09,516 --> 00:00:11,319
+me? Here, it is river. So this
+
+7
+00:00:11,319 --> 00:00:12,701
+is the side of a river.
+
+8
+00:00:13,051 --> 00:00:14,664
+And here, it is loan. So this
+
+9
+00:00:14,664 --> 00:00:16,221
+is the place with the money.
+
+10
+00:00:16,571 --> 00:00:18,770
+This is called attention. It is
+
+11
+00:00:18,770 --> 00:00:21,465
+the key idea inside every transformer,
+
+12
+00:00:21,465 --> 00:00:23,238
+and that is the T in GPT.

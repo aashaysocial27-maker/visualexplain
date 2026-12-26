@@ -1,0 +1,55 @@
+1
+00:00:00,600 --> 00:00:02,502
+Ask an AI the same thing twice,
+
+2
+00:00:02,502 --> 00:00:04,281
+and you can get two different
+
+3
+00:00:04,281 --> 00:00:05,569
+answers. Here is why.
+
+4
+00:00:05,919 --> 00:00:08,127
+It does not know one answer. It has a
+
+5
+00:00:08,127 --> 00:00:10,514
+chance for every possible next word, and
+
+6
+00:00:10,514 --> 00:00:12,543
+then it draws one, like a lottery.
+
+7
+00:00:12,893 --> 00:00:15,039
+A setting called temperature changes
+
+8
+00:00:15,039 --> 00:00:17,065
+the chances. Turn it down, and the
+
+9
+00:00:17,065 --> 00:00:18,793
+favourite nearly always wins.
+
+10
+00:00:19,143 --> 00:00:20,739
+Turn it up, and even strange
+
+11
+00:00:20,739 --> 00:00:21,822
+words get a chance.
+
+12
+00:00:22,172 --> 00:00:23,904
+Many tools also cut off the
+
+13
+00:00:23,904 --> 00:00:25,765
+least likely words, so nobody
+
+14
+00:00:25,765 --> 00:00:27,304
+pays the invoice banana.

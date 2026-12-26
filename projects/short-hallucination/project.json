@@ -1,0 +1,131 @@
+{
+ "version": 1,
+ "id": "short-hallucination",
+ "format": "tall",
+ "title": "Short: Why does AI make things up?",
+ "from": "john-pays-twice",
+ "theme": "aubergine",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "hallucination",
+  "sent",
+  "likely",
+  "true"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "main",
+   "type": "temperature",
+   "title": "Why does AI | make things up?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Your refund was sent today. A chatbot wrote that. But nobody had sent anything. Why?"
+    },
+    {
+     "id": "p2",
+     "say": "Because it only does one thing. It guesses which word usually comes next."
+    },
+    {
+     "id": "p3",
+     "say": "Your refund was... In all the text it has read, sent fits best. So it writes sent. It never looked in the bank’s records."
+    },
+    {
+     "id": "p4",
+     "say": "Likely is not the same as true. When it makes something up like this, it is called a hallucination."
+    },
+    {
+     "id": "p5",
+     "say": "So let it write nicely. But get the facts from a real source, and check them."
+    }
+   ],
+   "params": {
+    "words": [
+     "sent",
+     "approved",
+     "received",
+     "opened",
+     "eaten"
+    ],
+    "logits": [
+     3.1,
+     2.3,
+     1.7,
+     1,
+     -2
+    ],
+    "head": "“Your refund was …”",
+    "credit": "Invented example numbers; the arithmetic is real",
+    "temps": [
+     {
+      "at": "p1",
+      "T": 0.7,
+      "title": "“Sent today”",
+      "text": "Sounds lovely. Not true.",
+      "c": "out"
+     },
+     {
+      "at": "p2",
+      "T": 0.7,
+      "title": "It guesses words",
+      "text": "Which one usually comes next?"
+     },
+     {
+      "at": "p3",
+      "T": 0.7,
+      "title": "Best fit: “sent”",
+      "text": "It never checked the records.",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "T": 0.7,
+      "title": "Likely is not true",
+      "text": "That is a hallucination.",
+      "c": "out"
+     },
+     {
+      "at": "p5",
+      "T": 0.7,
+      "title": "Check the facts",
+      "text": "Use a real source.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {},
+   "tall": [
+    {
+     "box": [
+      60,
+      150,
+      1080,
+      720
+     ],
+     "y": 345,
+     "w": 930
+    },
+    {
+     "box": [
+      1220,
+      470,
+      610,
+      170
+     ],
+     "y": 1060,
+     "w": 900
+    }
+   ]
+  }
+ ]
+}

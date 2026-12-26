@@ -1,8 +1,8 @@
 <!doctype html><meta charset="utf-8"><script type="module">
-import { compile, W, H } from '/engine/core.js'; import { drawFrame, loadFonts } from '/engine/draw.js';
+import { compile, size } from '/engine/core.js'; import { drawFrame, loadFonts } from '/engine/draw.js';
 try { const q = new URLSearchParams(location.search), id = q.get('id'), z = +q.get('scale') || 1; await loadFonts(); const { project, timings } = await (await fetch('/api/projects/' + id)).json(), c = compile(project, timings);
   let img; if (project.image) { img = new Image(); img.src = `/projects/${id}/${project.image}`; await img.decode(); }
-  const cv = document.createElement('canvas'); cv.width = W * z; cv.height = H * z; const g = cv.getContext('2d', { willReadFrequently: true, alpha: false }); g.scale(z, z);
+  const cv = document.createElement('canvas'); const [W, H] = size(project); cv.width = W * z; cv.height = H * z; const g = cv.getContext('2d', { willReadFrequently: true, alpha: false }); g.scale(z, z);
   window.grab = t => { drawFrame(g, c, t, img); return cv.toDataURL('image/jpeg', .94).slice(23); }; window.ready = true;
 } catch (e) { window.failed = String(e.stack || e); }
 </script>

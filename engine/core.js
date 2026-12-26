@@ -1,4 +1,6 @@
 // Shared by the browser preview, the exporter and the tests. No I/O here.
+/** Finished size of a project: wide video, or a tall short. */
+export const size = p => p.format === 'tall' ? [1080, 1920] : [1920, 1080];
 export const W = 1920, H = 1080, LEAD = 0.6, TAIL = 0.7, PAUSE = 0.35;
 
 export const THEMES = {
@@ -99,6 +101,8 @@ export function validate(p) {
   const errs = [], ids = new Set(), nodes = new Set((p.graph?.nodes || []).map(n => n.id)), edges = new Set((p.graph?.edges || []).map(e => e.id)), groups = new Set((p.graph?.groups || []).map(g => g.id));
   const e = m => errs.push(m);
   if (!p.scenes?.length) e('Project has no scenes');
+  if (p.format && !['wide', 'tall'].includes(p.format)) e(`Unknown format "${p.format}"`);
+  if (p.format === 'tall') for (const s of p.scenes || []) if (!s.tall?.length || s.tall.some(q => q.box?.length !== 4 || !(q.w > 0) || !(q.y >= 0))) e(`Scene ${s.id}: a tall video needs "tall" areas with box, y and w`);
   if (p.theme && !THEMES[p.theme]) e(`Unknown theme "${p.theme}"`);
   for (const x of p.graph?.edges || []) for (const k of ['from', 'to']) if (!nodes.has(x[k])) e(`Edge ${x.id}: ${k} "${x[k]}" is not a component`);
   for (const s of p.scenes || []) {
@@ -157,8 +161,8 @@ export function compile(p, timings = {}) {
 export function captions(c) {
   const out = [];
   for (const s of c.scenes) for (const x of s.phrases) {
-    const words = (x.text || x.say).split(/\s+/), chunks = [], full = words.join(' ').length, goal = full / Math.ceil(full / 72); let cur = '';
-    for (const w of words) { if (cur && (cur.length + w.length / 2 > goal || cur.length + w.length > 78)) { chunks.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+    const words = (x.text || x.say).split(/\s+/), chunks = [], full = words.join(' ').length, tall = c.p.format === 'tall', goal = full / Math.ceil(full / (tall ? 38 : 72)); let cur = '';
+    for (const w of words) { if (cur && (cur.length + w.length / 2 > goal || cur.length + w.length > (tall ? 46 : 78))) { chunks.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
     if (cur) chunks.push(cur);
     const n = chunks.reduce((a, b) => a + b.length, 0); let t = s.start + x.start;
     for (const k of chunks) { const d = (x.end - x.start) * k.length / n; out.push({ start: t, end: t + d, text: k }); t += d; }
