@@ -27,6 +27,17 @@ export function derive(data) {
 
 /** Probabilities at a temperature; keep = only the k best stay in the draw (top-k). */
 export function heat(logits, T, keep = logits.length) { const cut = [...logits].sort((a, b) => b - a)[Math.min(keep, logits.length) - 1]; return softmax(logits.map(x => x < cut ? -1e9 : x / T)); }
+/** Guess, measure the error, correct part of it: n guesses that close in on target. */
+export const improve = (start, target, rate, n) => { const L = [start]; while (L.length < n) L.push(L.at(-1) + rate * (target - L.at(-1))); return L; };
+/** Share of real cases found, and share of alarms that were right. */
+export const rates = (found, total, alarms) => ({ recall: found / total, precision: found / (found + alarms) });
+export const sigmoid = x => 1 / (1 + Math.exp(-x));
+/** Least-squares line through [x, y] points. */
+export function lsq(pts) { const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n, b = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0); return x => my + b * (x - mx); }
+/** Smooth curve that goes through every point exactly (learned by heart). */
+export function through(pts) { const S = [...pts].sort((a, b) => a[0] - b[0]), m = S.map((p, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); }); return x => { let i = S.findIndex(p => p[0] >= x); i = Math.max(1, i < 0 ? S.length - 1 : i); const [a, b] = [S[i - 1], S[i]], h = b[0] - a[0], u = (x - a[0]) / h; return (2 * u ** 3 - 3 * u ** 2 + 1) * a[1] + (u ** 3 - 2 * u ** 2 + u) * h * m[i - 1] + (3 * u ** 2 - 2 * u ** 3) * b[1] + (u ** 3 - u ** 2) * h * m[i]; }; }
+export const missBy = (f, pts) => pts.reduce((s, p) => s + Math.abs(f(p[0]) - p[1]), 0) / pts.length;
+
 /** Tokens the network must process to write `answer` tokens after a prompt, without and with a KV cache. */
 export const work = (prompt, answer) => ({ without: answer * prompt + answer * (answer - 1) / 2, cached: prompt + answer - 1 });
 
@@ -68,11 +79,19 @@ export const REGISTRY = {
   context: { about: 'One word drawing meaning from the words around it', cues: [], need: ['rows'] },
   temperature: { about: 'Probabilities recomputed as the temperature changes, with optional top-k cut', cues: ['cut'], need: ['words', 'logits', 'temps'] },
   cache: { about: 'Tokens processed per step without and with a KV cache', cues: ['without', 'with', 'scale'], need: ['prompt', 'answer', 'big'] },
+  pay: { about: 'A phone payment pressed twice, with the account statement beside it', cues: ['first', 'hang', 'second', 'gone', 'want'], need: ['amount', 'payee'] },
+  verdicts: { about: 'Who said what, each marked right, wrong or neutral', cues: [], need: ['rows'] },
+  throws: { about: 'Learning by throwing: each ball lands closer to the target', cues: ['first', 'wrong', 'better', 'repeat'], need: ['start', 'target', 'rate'] },
+  weigh: { about: 'Clues with weights add up to a chance, compared with a threshold', cues: ['sum', 'chance', 'threshold'], need: ['features', 'bias'] },
+  descent: { about: 'A ball rolls down the error curve in fog, step by step', cues: ['ball', 'slope', 'roll', 'bottom'], need: ['start', 'best', 'rate'] },
+  fit: { about: 'A simple line against a curve that learned the points by heart', cues: ['line', 'heart', 'fresh'], need: ['old', 'fresh'] },
+  catch: { about: 'Every case as a dot: found, missed and false alarms, with rates', cues: ['rates'], need: ['total', 'rows'] },
+  boundary: { about: 'One straight line against several lines that close in on a group', cues: ['line', 'four'], need: ['points', 'before', 'after'] },
   lanes: { about: 'Who handles what: streams of different volume into different handlers', cues: [], need: ['lanes'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
-export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'features'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -99,6 +118,7 @@ export function validate(p) {
     for (const it of timed(s.params)) { if (it.at) cue(it.at, 'item'); if (it.settle) cue(it.settle, 'item'); if (s.type === 'rings' && it.ring !== undefined && !(it.ring >= -1 && it.ring < s.params.rings?.length)) e(`${w}: ring ${it.ring} does not exist`); }
     if (s.type === 'routes' && p.data?.map) { const M = p.data.map, has = i => M.nodes?.some(n => n.id === i); if (!has(M.from) || !has(M.to) || M.roads.some(r => !has(r.a) || !has(r.b) || !(r.min > 0))) e(`${w}: the road map has a missing place or time`); else if (!fastest(M)) e(`${w}: no allowed route reaches the destination`); for (const r of s.params?.rows || []) if (!r.path || r.path.some((x, i) => i && !road(M, r.path[i - 1], x))) e(`${w}: route ${r.path} uses a road that does not exist`); }
     if (s.type === 'temperature' && s.params?.temps && (!s.params.temps.length || s.params.temps.some(x => !(x.T > 0)) || s.params.words?.length !== s.params.logits?.length)) e(`${w}: temperatures must be above 0, with one score per word`);
+    if (s.type === 'catch') for (const r of s.params?.rows || []) if (!(r.found <= s.params.total && r.found >= 0 && r.alarms >= 0)) e(`${w}: ${r.name} cannot find more than ${s.params.total}`);
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
     if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);
     if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);

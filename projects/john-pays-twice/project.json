@@ -1,0 +1,2477 @@
+{
+ "version": 1,
+ "id": "john-pays-twice",
+ "title": "John pays twice",
+ "image": "source.png",
+ "theme": "aubergine",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "rule",
+  "model",
+  "language model",
+  "machine learning",
+  "deep learning",
+  "loss",
+  "gradient descent",
+  "overfitting",
+  "tokens",
+  "embeddings",
+  "temperature",
+  "Attention",
+  "hallucination",
+  "threshold",
+  "recall",
+  "precision",
+  "neurons",
+  "label",
+  "data"
+ ],
+ "graph": {
+  "width": 1048,
+  "height": 564,
+  "nodes": [
+   {
+    "id": "c1_1",
+    "label": "Five circles",
+    "x": 29,
+    "y": 210,
+    "w": 115,
+    "h": 41,
+    "kind": "data"
+   },
+   {
+    "id": "c1_2",
+    "label": "History",
+    "x": 29,
+    "y": 280,
+    "w": 115,
+    "h": 41,
+    "kind": "data"
+   },
+   {
+    "id": "c1_3",
+    "label": "Myths",
+    "x": 29,
+    "y": 350,
+    "w": 115,
+    "h": 41,
+    "kind": "data"
+   },
+   {
+    "id": "c2_1",
+    "label": "Data, labels",
+    "x": 175,
+    "y": 174,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c2_2",
+    "label": "Train, test",
+    "x": 175,
+    "y": 244,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c2_3",
+    "label": "A rule",
+    "x": 175,
+    "y": 315,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c2_4",
+    "label": "Precision",
+    "x": 175,
+    "y": 385,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c3_1",
+    "label": "Examples",
+    "x": 321,
+    "y": 68,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c3_2",
+    "label": "Three ways",
+    "x": 321,
+    "y": 139,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c3_3",
+    "label": "Features",
+    "x": 321,
+    "y": 210,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c3_4",
+    "label": "Threshold",
+    "x": 321,
+    "y": 280,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c3_5",
+    "label": "Loss",
+    "x": 321,
+    "y": 350,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c3_6",
+    "label": "Gradient",
+    "x": 321,
+    "y": 421,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c3_7",
+    "label": "Overfitting",
+    "x": 321,
+    "y": 491,
+    "w": 115,
+    "h": 41,
+    "kind": "attention"
+   },
+   {
+    "id": "c4_1",
+    "label": "Neuron",
+    "x": 467,
+    "y": 210,
+    "w": 115,
+    "h": 41,
+    "kind": "norm"
+   },
+   {
+    "id": "c4_2",
+    "label": "Layers",
+    "x": 467,
+    "y": 280,
+    "w": 115,
+    "h": 41,
+    "kind": "norm"
+   },
+   {
+    "id": "c4_3",
+    "label": "Why 2012",
+    "x": 467,
+    "y": 350,
+    "w": 115,
+    "h": 41,
+    "kind": "norm"
+   },
+   {
+    "id": "c5_1",
+    "label": "Generative",
+    "x": 613,
+    "y": 210,
+    "w": 115,
+    "h": 41,
+    "kind": "service"
+   },
+   {
+    "id": "c5_2",
+    "label": "Tokens",
+    "x": 613,
+    "y": 280,
+    "w": 115,
+    "h": 41,
+    "kind": "service"
+   },
+   {
+    "id": "c5_3",
+    "label": "Embeddings",
+    "x": 613,
+    "y": 350,
+    "w": 115,
+    "h": 41,
+    "kind": "service"
+   },
+   {
+    "id": "c6_1",
+    "label": "Next token",
+    "x": 759,
+    "y": 139,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c6_2",
+    "label": "Temperature",
+    "x": 759,
+    "y": 210,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c6_3",
+    "label": "Attention",
+    "x": 759,
+    "y": 280,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c6_4",
+    "label": "Hallucination",
+    "x": 759,
+    "y": 350,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c6_5",
+    "label": "Good at",
+    "x": 759,
+    "y": 421,
+    "w": 115,
+    "h": 41,
+    "kind": "output"
+   },
+   {
+    "id": "c7_1",
+    "label": "Loop",
+    "x": 905,
+    "y": 210,
+    "w": 115,
+    "h": 41,
+    "kind": "data"
+   },
+   {
+    "id": "c7_2",
+    "label": "Sticking",
+    "x": 905,
+    "y": 280,
+    "w": 115,
+    "h": 41,
+    "kind": "data"
+   },
+   {
+    "id": "c7_3",
+    "label": "Your plan",
+    "x": 905,
+    "y": 350,
+    "w": 115,
+    "h": 41,
+    "kind": "data"
+   }
+  ],
+  "edges": [
+   {
+    "id": "e1_1",
+    "from": "c1_1",
+    "to": "c1_2"
+   },
+   {
+    "id": "e1_2",
+    "from": "c1_2",
+    "to": "c1_3"
+   },
+   {
+    "id": "e2_1",
+    "from": "c2_1",
+    "to": "c2_2"
+   },
+   {
+    "id": "e2_2",
+    "from": "c2_2",
+    "to": "c2_3"
+   },
+   {
+    "id": "e2_3",
+    "from": "c2_3",
+    "to": "c2_4"
+   },
+   {
+    "id": "e3_1",
+    "from": "c3_1",
+    "to": "c3_2"
+   },
+   {
+    "id": "e3_2",
+    "from": "c3_2",
+    "to": "c3_3"
+   },
+   {
+    "id": "e3_3",
+    "from": "c3_3",
+    "to": "c3_4"
+   },
+   {
+    "id": "e3_4",
+    "from": "c3_4",
+    "to": "c3_5"
+   },
+   {
+    "id": "e3_5",
+    "from": "c3_5",
+    "to": "c3_6"
+   },
+   {
+    "id": "e3_6",
+    "from": "c3_6",
+    "to": "c3_7"
+   },
+   {
+    "id": "e4_1",
+    "from": "c4_1",
+    "to": "c4_2"
+   },
+   {
+    "id": "e4_2",
+    "from": "c4_2",
+    "to": "c4_3"
+   },
+   {
+    "id": "e5_1",
+    "from": "c5_1",
+    "to": "c5_2"
+   },
+   {
+    "id": "e5_2",
+    "from": "c5_2",
+    "to": "c5_3"
+   },
+   {
+    "id": "e6_1",
+    "from": "c6_1",
+    "to": "c6_2"
+   },
+   {
+    "id": "e6_2",
+    "from": "c6_2",
+    "to": "c6_3"
+   },
+   {
+    "id": "e6_3",
+    "from": "c6_3",
+    "to": "c6_4"
+   },
+   {
+    "id": "e6_4",
+    "from": "c6_4",
+    "to": "c6_5"
+   },
+   {
+    "id": "e7_1",
+    "from": "c7_1",
+    "to": "c7_2"
+   },
+   {
+    "id": "e7_2",
+    "from": "c7_2",
+    "to": "c7_3"
+   }
+  ],
+  "groups": []
+ },
+ "data": {},
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This is John. He wanted to pay his electricity bill once. He paid it twice."
+    },
+    {
+     "id": "p2",
+     "say": "It is a tiny annoyance. But to fix it well, a bank can use almost every kind of AI there is."
+    },
+    {
+     "id": "p3",
+     "say": "So let us follow John’s money, and find out what AI, machine learning and language models really do. No maths, and no code."
+    }
+   ],
+   "cues": {
+    "arcs": "p2"
+   },
+   "params": {
+    "kicker": "AI from the very beginning",
+    "heading": "John pays twice",
+    "words": [
+     "Same",
+     "bill,",
+     "same",
+     "amount,",
+     "four",
+     "minutes",
+     "apart"
+    ],
+    "hub": 6,
+    "gap": 26,
+    "weights": [
+     0.6,
+     0.2,
+     0.6,
+     1.4,
+     0.8,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "pay",
+   "type": "pay",
+   "title": "What happened",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "It is the third of December. John opens his electricity bill, twelve hundred rupees, and presses pay."
+    },
+    {
+     "id": "p2",
+     "say": "The page hangs. Nothing seems to happen."
+    },
+    {
+     "id": "p3",
+     "say": "So, four minutes later, he presses again."
+    },
+    {
+     "id": "p4",
+     "say": "Now the money is gone twice."
+    },
+    {
+     "id": "p5",
+     "say": "He did not mean it. The bank wants to notice that, and give one payment back."
+    }
+   ],
+   "params": {
+    "amount": 1200,
+    "currency": "₹",
+    "payee": "Electricity",
+    "bill": "Monthly bill",
+    "when": "3 December",
+    "gap": "4 minutes later",
+    "want": "One of these should come back"
+   },
+   "cues": {
+    "first": "p1+4.5",
+    "hang": "p2",
+    "second": "p3+1.5",
+    "gone": "p4",
+    "want": "p5"
+   }
+  },
+  {
+   "id": "who",
+   "type": "verdicts",
+   "title": "Who understands John?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us send John’s payment through the bank. First, a rule that a person wrote by hand. Same amount, four minutes apart: a mistake. Right."
+    },
+    {
+     "id": "p2",
+     "say": "Next, a small model that learned from past payments. It says: ninety nine point nine percent a mistake. Also right."
+    },
+    {
+     "id": "p3",
+     "say": "Now a language model, all on its own. It writes: your refund was sent today. It sounds lovely. But it is not true. Nobody has sent anything."
+    },
+    {
+     "id": "p4",
+     "say": "And finally, all of them together, each doing the job it is good at. That works."
+    }
+   ],
+   "params": {
+    "rows": [
+     {
+      "at": "p1+4",
+      "who": "A hand-written rule",
+      "says": "“Same amount, 4 minutes: a mistake!”",
+      "ok": true,
+      "tag": "right"
+     },
+     {
+      "at": "p2",
+      "who": "A small learned model",
+      "says": "“99.9% a mistake”",
+      "ok": true,
+      "tag": "right",
+      "wait": 2.5
+     },
+     {
+      "at": "p3",
+      "who": "An LLM on its own",
+      "says": "“Your refund was sent today.”",
+      "ok": false,
+      "tag": "lovely, not true",
+      "wait": 2.5
+     },
+     {
+      "at": "p4",
+      "who": "All of them together",
+      "says": "Each does what it is good at",
+      "ok": true,
+      "tag": "works",
+      "wait": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "team",
+   "type": "pipeline",
+   "title": "How the team works",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The learned model goes first. It finds the double payment."
+    },
+    {
+     "id": "p2",
+     "say": "Then a plain rule counts the days. Five working days from the third of December is the tenth."
+    },
+    {
+     "id": "p3",
+     "say": "Then the language model writes a friendly letter."
+    },
+    {
+     "id": "p4",
+     "say": "And before it is sent, a check compares every number in the letter with the real records."
+    },
+    {
+     "id": "p5",
+     "say": "Three kinds of AI, and one ordinary rule, for one good answer."
+    }
+   ],
+   "params": {
+    "credit": "Invented bank, invented case",
+    "stages": [
+     {
+      "at": "p1",
+      "who": "Model",
+      "does": "finds it",
+      "c": "emb",
+      "title": "Spot the mistake",
+      "why": "It has seen many payments, and knows what a double payment looks like.",
+      "out": [
+       "₹1,200, twice, 4 min apart",
+       "mistake: 99.9%"
+      ]
+     },
+     {
+      "at": "p2",
+      "who": "Rule",
+      "does": "counts the days",
+      "c": "att",
+      "title": "Count exactly",
+      "why": "Counting needs no AI. A simple rule does it exactly.",
+      "out": [
+       "3 December",
+       "+ 5 working days",
+       "= 10 December"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "LLM",
+      "does": "writes",
+      "c": "ff",
+      "title": "Say it kindly",
+      "why": "This is what a language model is really good at.",
+      "out": [
+       "\"You’ll have the money",
+       " within 5 working days\""
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Check",
+      "does": "compares",
+      "c": "out",
+      "title": "Trust nothing, compare everything",
+      "why": "If a number is not in the records, the letter is not sent.",
+      "out": [
+       "amount   ok",
+       "days     ok",
+       "date     ok"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "letter",
+   "type": "extract",
+   "title": "The letter to John",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the letter. Notice that every fact in it comes from somewhere."
+    },
+    {
+     "id": "p2",
+     "say": "The amount comes from the payment record."
+    },
+    {
+     "id": "p3",
+     "say": "Five working days is in the bank’s policy."
+    },
+    {
+     "id": "p4",
+     "say": "And the date was counted by the rule. The language model only chose the words."
+    }
+   ],
+   "params": {
+    "sentence": "“I’ve opened dispute DR-4471 for your ₹1,200, John. You’ll have the money within 5 working days (POL-12 §3), so by 10 December.”",
+    "heads": [
+     "In the letter",
+     "Where it comes from",
+     "Who checked"
+    ],
+    "fields": [
+     {
+      "at": "p2",
+      "span": "₹1,200",
+      "key": "₹1,200",
+      "value": "the payment record",
+      "tag": "compared",
+      "c": "emb"
+     },
+     {
+      "at": "p3",
+      "span": "5 working days",
+      "key": "5 working days",
+      "value": "bank policy POL-12, section 3",
+      "tag": "compared",
+      "c": "att"
+     },
+     {
+      "at": "p4",
+      "span": "10 December",
+      "key": "10 December",
+      "value": "3 December plus 5 working days",
+      "tag": "counted by a rule",
+      "c": "ff"
+     }
+    ],
+    "credit": "Invented bank, invented case"
+   }
+  },
+  {
+   "id": "thread",
+   "type": "throws",
+   "title": "The one idea behind it all",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Before we go on, here is the one idea behind all of this. Think of a child learning to throw a ball. The first throw is just a guess."
+    },
+    {
+     "id": "p2",
+     "say": "Then comes the important part: how wrong was it?"
+    },
+    {
+     "id": "p3",
+     "say": "So the next throw is a little better."
+    },
+    {
+     "id": "p4",
+     "say": "And again. Guess, see how wrong it was, get a little better. That is how the bank’s small model learns, with only six numbers. And it is how the giant models learn, with hundreds of billions. If you get lost later, come back to this."
+    }
+   ],
+   "params": {
+    "start": 4,
+    "target": 10,
+    "rate": 0.5,
+    "count": 5,
+    "head": "How far off?",
+    "credit": "Distances are calculated; the throws are invented"
+   },
+   "cues": {
+    "first": "p1+6",
+    "wrong": "p2+1.5",
+    "better": "p3",
+    "repeat": "p4+1"
+   }
+  },
+  {
+   "id": "map",
+   "type": "diagram",
+   "title": "28 ideas, seven steps",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the course map from your screen. Twenty eight ideas, in seven chains. The dashed lines are extra links between them."
+    },
+    {
+     "id": "p2",
+     "say": "Let us redraw it, and look at the seven steps. First, the map: what do all these words mean?"
+    },
+    {
+     "id": "p3",
+     "say": "Second, data and rules. Third, machine learning, the longest chain."
+    },
+    {
+     "id": "p4",
+     "say": "Fourth, deep learning. Fifth, language."
+    },
+    {
+     "id": "p5",
+     "say": "Sixth, how a language model writes an answer. And seventh, how to learn all this. We will visit each one."
+    }
+   ],
+   "params": {
+    "mode": "morph"
+   },
+   "cues": {
+    "morph": "p2"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p2+3",
+     "ids": [
+      "c1_1",
+      "c1_2",
+      "c1_3"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "c2_1",
+      "c2_2",
+      "c2_3",
+      "c2_4"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3+2.5",
+     "ids": [
+      "c3_1",
+      "c3_2",
+      "c3_3",
+      "c3_4",
+      "c3_5",
+      "c3_6",
+      "c3_7"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "c4_1",
+      "c4_2",
+      "c4_3"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4+2.5",
+     "ids": [
+      "c5_1",
+      "c5_2",
+      "c5_3"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p5",
+     "ids": [
+      "c6_1",
+      "c6_2",
+      "c6_3",
+      "c6_4",
+      "c6_5"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p5+4.5",
+     "ids": [
+      "c7_1",
+      "c7_2",
+      "c7_3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "type": "rings",
+   "title": "1. The map: what the words mean",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step one. The words fit inside each other, like circles. AI is the biggest one: a computer does something we would call clever."
+    },
+    {
+     "id": "p2",
+     "say": "Machine learning finds its own rule from examples. Deep learning does it with many layers."
+    },
+    {
+     "id": "p3",
+     "say": "Generative AI makes something new. And a large language model does that with text."
+    },
+    {
+     "id": "p4",
+     "say": "None of this is brand new. The name artificial intelligence is from the nineteen fifties."
+    },
+    {
+     "id": "p5",
+     "say": "And one myth to drop right away: an AI does not understand John the way a friend would. It finds patterns."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "steps": [
+     {
+      "at": "p1",
+      "ring": 0,
+      "title": "AI",
+      "text": "A computer does something we would call clever.",
+      "over": "Step 1 of 7"
+     },
+     {
+      "at": "p2",
+      "ring": 1,
+      "title": "Machine learning",
+      "text": "It finds the rule itself, from examples.",
+      "over": "Step 1 of 7"
+     },
+     {
+      "at": "p2+3.5",
+      "ring": 2,
+      "title": "Deep learning",
+      "text": "The same, with many layers.",
+      "over": "Step 1 of 7"
+     },
+     {
+      "at": "p3",
+      "ring": 3,
+      "title": "Generative AI",
+      "text": "It makes something new.",
+      "over": "Step 1 of 7"
+     },
+     {
+      "at": "p3+2.3",
+      "ring": 4,
+      "title": "LLM",
+      "text": "It does that with text.",
+      "over": "Step 1 of 7"
+     },
+     {
+      "at": "p4",
+      "ring": -1,
+      "title": "Older than you think",
+      "text": "The name “artificial intelligence” is from the 1950s.",
+      "over": "History"
+     },
+     {
+      "at": "p5",
+      "ring": -1,
+      "title": "Patterns, not a friend",
+      "text": "It finds patterns. It does not understand John as a person would.",
+      "over": "A myth to drop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "type": "list",
+   "title": "2. Data and rules",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step two: what does a computer learn from? From examples, called data. Here, two thousand past payments."
+    },
+    {
+     "id": "p2",
+     "say": "Each one has a label: a mistake, or meant that way."
+    },
+    {
+     "id": "p3",
+     "say": "Then you need a second pile, one the computer has never seen. A thousand payments, only for testing. Otherwise it could just remember the answers."
+    },
+    {
+     "id": "p4",
+     "say": "And you always start with something simple: a rule written by hand. Then you have something to beat."
+    }
+   ],
+   "params": {
+    "credit": "Invented payments",
+    "items": [
+     {
+      "at": "p1+4",
+      "big": "Data",
+      "text": "2,000 past payments to learn from"
+     },
+     {
+      "at": "p2",
+      "big": "Labels",
+      "text": "“a mistake” or “meant that way”"
+     },
+     {
+      "at": "p3",
+      "big": "Test pile",
+      "text": "1,000 other payments, kept secret until the end"
+     },
+     {
+      "at": "p4",
+      "big": "A simple rule",
+      "text": "Written by hand. This is the mark to beat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "type": "catch",
+   "title": "2. How good is the rule?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So, how good is the hand-written rule? In the test pile, two hundred and seventy eight payments are mistakes. Each dot is one of them. The rule finds a hundred and thirty seven. Less than half."
+    },
+    {
+     "id": "p2",
+     "say": "And it raises a hundred and twenty one false alarms: people who really meant to pay twice."
+    },
+    {
+     "id": "p3",
+     "say": "That gives two marks. How many of the mistakes does it find? And when it warns, how often is it right? They are called recall and precision."
+    }
+   ],
+   "params": {
+    "total": 278,
+    "rows": [
+     {
+      "at": "p1+6",
+      "name": "The hand-written rule",
+      "found": 137,
+      "alarms": 121,
+      "c": "att"
+     }
+    ],
+    "credit": "Results from the course page; percentages calculated"
+   },
+   "cues": {
+    "rates": "p3"
+   }
+  },
+  {
+   "id": "ways",
+   "type": "list",
+   "title": "3. Three ways to learn",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step three is machine learning. There are three ways to learn from examples."
+    },
+    {
+     "id": "p2",
+     "say": "With answers: somebody marks each example, mistake or not. That is what our bank does."
+    },
+    {
+     "id": "p3",
+     "say": "Without answers: the computer sorts similar things into groups by itself."
+    },
+    {
+     "id": "p4",
+     "say": "And by reward: it tries something, and gets points when it goes well, like a player in a game."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "With answers",
+      "text": "Every example has a label. Our bank does this."
+     },
+     {
+      "at": "p3",
+      "big": "Without answers",
+      "text": "It finds groups of similar things by itself"
+     },
+     {
+      "at": "p4",
+      "big": "By reward",
+      "text": "Try, collect points, do more of what works"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "type": "weigh",
+   "title": "3. Machine learning: weighing the clues",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So how can a computer find a better rule by itself? It weighs clues, just as you do when you decide about an umbrella."
+    },
+    {
+     "id": "p2",
+     "say": "Same amount? That speaks for a mistake. Same company? That too. Only minutes apart? A strong clue. The page had hung? Another one."
+    },
+    {
+     "id": "p3",
+     "say": "But this customer has paid twice on purpose before. That speaks a little against it."
+    },
+    {
+     "id": "p4",
+     "say": "All the weights are added up, and the total becomes a chance."
+    },
+    {
+     "id": "p5",
+     "say": "Then you choose a threshold. Above the line, the bank acts. Below it, nothing happens. Where to draw it is a decision for people."
+    }
+   ],
+   "params": {
+    "bias": -3,
+    "biasLabel": "Most payments are fine",
+    "biasAt": "p1+3",
+    "threshold": 0.8,
+    "features": [
+     {
+      "at": "p2",
+      "label": "Same amount",
+      "w": 3.1
+     },
+     {
+      "at": "p2+3.5",
+      "label": "Same company",
+      "w": 2.2
+     },
+     {
+      "at": "p2+5.5",
+      "label": "Only minutes apart",
+      "w": 3
+     },
+     {
+      "at": "p2+8.5",
+      "label": "The page had hung",
+      "w": 2.4
+     },
+     {
+      "at": "p3",
+      "label": "Meant it last time",
+      "w": -0.7
+     }
+    ],
+    "credit": "Invented weights; the arithmetic is real"
+   },
+   "cues": {
+    "sum": "p4",
+    "chance": "p4+1.8",
+    "threshold": "p5"
+   }
+  },
+  {
+   "id": "fog",
+   "type": "descent",
+   "title": "3. How it finds the weights",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "But who sets those weights? Nobody. At the start, they are just guesses, and the model is very wrong. How wrong is called the loss."
+    },
+    {
+     "id": "p2",
+     "say": "Imagine a ball on a hill in thick fog. It cannot see the valley. But it can feel which way is down."
+    },
+    {
+     "id": "p3",
+     "say": "So it takes a small step down. Then it feels again, and takes the next one. This is called gradient descent."
+    },
+    {
+     "id": "p4",
+     "say": "At the bottom, the error is as small as it gets. Guess, how wrong, a little better. It is the ball throwing again."
+    }
+   ],
+   "params": {
+    "start": -8.6,
+    "best": 0,
+    "rate": 0.42,
+    "count": 6,
+    "credit": "Calculated on a simple example curve",
+    "steps": [
+     {
+      "at": "p1",
+      "title": "Loss: how wrong?",
+      "text": "High up means very wrong. Low down means nearly right.",
+      "c": "out"
+     },
+     {
+      "at": "p2",
+      "title": "A ball in the fog",
+      "text": "It only feels the slope under it."
+     },
+     {
+      "at": "p3",
+      "title": "Gradient descent",
+      "text": "One small step down. Then feel again.",
+      "c": "att"
+     },
+     {
+      "at": "p4",
+      "title": "The valley",
+      "text": "The error is as small as it gets.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {
+    "ball": "p1+3",
+    "slope": "p2+4",
+    "roll": "p3",
+    "bottom": "p4"
+   }
+  },
+  {
+   "id": "heart",
+   "type": "fit",
+   "title": "3. Do not learn by heart",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "There is one trap. Here are twelve months of electricity bills. The colder the month, the higher the bill."
+    },
+    {
+     "id": "p2",
+     "say": "A simple line gets close to all of them, but hits none exactly."
+    },
+    {
+     "id": "p3",
+     "say": "A wild curve can hit every single one. Zero error! It has learned the months by heart."
+    },
+    {
+     "id": "p4",
+     "say": "But now come sixty new months. And suddenly, the simple line is the better one. Learning by heart is called overfitting. That is why the secret test pile matters so much."
+    }
+   ],
+   "params": {
+    "old": [
+     [
+      0.4,
+      719
+     ],
+     [
+      1.313,
+      671
+     ],
+     [
+      2.199,
+      904
+     ],
+     [
+      3.113,
+      872
+     ],
+     [
+      4.045,
+      836
+     ],
+     [
+      4.862,
+      1294
+     ],
+     [
+      5.705,
+      1429
+     ],
+     [
+      6.592,
+      915
+     ],
+     [
+      7.477,
+      1282
+     ],
+     [
+      8.223,
+      1533
+     ],
+     [
+      9.012,
+      1692
+     ],
+     [
+      9.85,
+      1518
+     ]
+    ],
+    "fresh": [
+     [
+      4.399,
+      1392
+     ],
+     [
+      5.572,
+      1338
+     ],
+     [
+      1.033,
+      514
+     ],
+     [
+      5.13,
+      1275
+     ],
+     [
+      8.772,
+      1230
+     ],
+     [
+      3.632,
+      1198
+     ],
+     [
+      5.185,
+      894
+     ],
+     [
+      3.081,
+      753
+     ],
+     [
+      3.526,
+      874
+     ],
+     [
+      2.622,
+      868
+     ],
+     [
+      8.353,
+      1373
+     ],
+     [
+      5.198,
+      1111
+     ],
+     [
+      9.05,
+      1493
+     ],
+     [
+      2.785,
+      849
+     ],
+     [
+      3.508,
+      1105
+     ],
+     [
+      8.486,
+      1674
+     ],
+     [
+      1.207,
+      960
+     ],
+     [
+      1.209,
+      818
+     ],
+     [
+      6.255,
+      934
+     ],
+     [
+      5.896,
+      1594
+     ],
+     [
+      8.55,
+      1581
+     ],
+     [
+      8.761,
+      1510
+     ],
+     [
+      0.595,
+      1038
+     ],
+     [
+      0.514,
+      771
+     ],
+     [
+      7.244,
+      1301
+     ],
+     [
+      2.666,
+      962
+     ],
+     [
+      3.903,
+      1137
+     ],
+     [
+      4.952,
+      1724
+     ],
+     [
+      6.296,
+      1374
+     ],
+     [
+      8.69,
+      1866
+     ],
+     [
+      5.644,
+      1219
+     ],
+     [
+      2.527,
+      631
+     ],
+     [
+      0.976,
+      751
+     ],
+     [
+      6.998,
+      1584
+     ],
+     [
+      1.504,
+      896
+     ],
+     [
+      6.76,
+      1430
+     ],
+     [
+      8.537,
+      1615
+     ],
+     [
+      9.184,
+      1451
+     ],
+     [
+      2.759,
+      1074
+     ],
+     [
+      4.125,
+      824
+     ],
+     [
+      8.572,
+      1392
+     ],
+     [
+      6.156,
+      1209
+     ],
+     [
+      7.099,
+      1453
+     ],
+     [
+      3.337,
+      1049
+     ],
+     [
+      6.255,
+      1381
+     ],
+     [
+      2.316,
+      1037
+     ],
+     [
+      5.027,
+      1205
+     ],
+     [
+      9.106,
+      1653
+     ],
+     [
+      4.565,
+      946
+     ],
+     [
+      5.248,
+      995
+     ],
+     [
+      7.39,
+      1404
+     ],
+     [
+      0.737,
+      485
+     ],
+     [
+      2.345,
+      884
+     ],
+     [
+      2.645,
+      795
+     ],
+     [
+      1.185,
+      873
+     ],
+     [
+      8.831,
+      1504
+     ],
+     [
+      9.226,
+      1615
+     ],
+     [
+      5.969,
+      1390
+     ],
+     [
+      0.837,
+      1112
+     ],
+     [
+      1.485,
+      1262
+     ]
+    ],
+    "currency": "₹",
+    "x": "colder month",
+    "y": "bill",
+    "credit": "Invented bills; the errors are calculated"
+   },
+   "cues": {
+    "line": "p2",
+    "heart": "p3",
+    "fresh": "p4"
+   }
+  },
+  {
+   "id": "model",
+   "type": "catch",
+   "title": "3. The rule against the model",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So did learning pay off? Here is the rule again, with a hundred and thirty seven found."
+    },
+    {
+     "id": "p2",
+     "say": "And here is the small learned model, on the same payments. It finds two hundred and sixty two of the two hundred and seventy eight. With only fourteen false alarms."
+    },
+    {
+     "id": "p3",
+     "say": "It finds ninety four percent, and when it warns, it is nearly always right. And it has only six numbers inside."
+    }
+   ],
+   "params": {
+    "total": 278,
+    "rows": [
+     {
+      "at": "p1",
+      "built": true,
+      "name": "The hand-written rule",
+      "found": 137,
+      "alarms": 121,
+      "c": "att"
+     },
+     {
+      "at": "p2",
+      "name": "The small learned model",
+      "found": 262,
+      "alarms": 14,
+      "c": "emb"
+     }
+    ],
+    "credit": "Results from the course page; percentages calculated"
+   },
+   "cues": {
+    "rates": "p3"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "boundary",
+   "title": "4. Deep learning: when one line is not enough",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step four. Sometimes adding up clues is not enough. Think of strange card payments that sit in the middle of all the normal ones."
+    },
+    {
+     "id": "p2",
+     "say": "A single straight line cannot fence them in. In the course, it sorts only sixty three of a hundred correctly."
+    },
+    {
+     "id": "p3",
+     "say": "Now take four tiny calculators, called neurons. Each one draws its own line. Together, they close the fence. That gives ninety two of a hundred."
+    },
+    {
+     "id": "p4",
+     "say": "Stack many such layers, and you have deep learning. It took off around twenty twelve, when there were finally enough examples, and fast enough chips."
+    }
+   ],
+   "params": {
+    "points": [
+     [
+      0.595,
+      0.901,
+      0
+     ],
+     [
+      0.223,
+      0.17,
+      0
+     ],
+     [
+      0.232,
+      0.657,
+      0
+     ],
+     [
+      0.269,
+      0.461,
+      1
+     ],
+     [
+      0.945,
+      0.43,
+      0
+     ],
+     [
+      0.407,
+      0.425,
+      1
+     ],
+     [
+      0.105,
+      0.257,
+      0
+     ],
+     [
+      0.777,
+      0.927,
+      0
+     ],
+     [
+      0.187,
+      0.883,
+      0
+     ],
+     [
+      0.203,
+      0.12,
+      0
+     ],
+     [
+      0.55,
+      0.483,
+      1
+     ],
+     [
+      0.944,
+      0.118,
+      0
+     ],
+     [
+      0.422,
+      0.333,
+      1
+     ],
+     [
+      0.054,
+      0.056,
+      0
+     ],
+     [
+      0.422,
+      0.132,
+      0
+     ],
+     [
+      0.261,
+      0.882,
+      0
+     ],
+     [
+      0.75,
+      0.738,
+      0
+     ],
+     [
+      0.916,
+      0.771,
+      0
+     ],
+     [
+      0.646,
+      0.565,
+      1
+     ],
+     [
+      0.363,
+      0.416,
+      1
+     ],
+     [
+      0.497,
+      0.495,
+      1
+     ],
+     [
+      0.561,
+      0.7,
+      1
+     ],
+     [
+      0.649,
+      0.62,
+      1
+     ],
+     [
+      0.706,
+      0.846,
+      0
+     ],
+     [
+      0.811,
+      0.939,
+      0
+     ],
+     [
+      0.444,
+      0.488,
+      1
+     ],
+     [
+      0.911,
+      0.928,
+      0
+     ],
+     [
+      0.372,
+      0.121,
+      0
+     ],
+     [
+      0.358,
+      0.844,
+      0
+     ],
+     [
+      0.236,
+      0.264,
+      0
+     ],
+     [
+      0.769,
+      0.144,
+      0
+     ],
+     [
+      0.874,
+      0.77,
+      0
+     ],
+     [
+      0.622,
+      0.69,
+      1
+     ],
+     [
+      0.836,
+      0.294,
+      0
+     ],
+     [
+      0.668,
+      0.441,
+      1
+     ],
+     [
+      0.58,
+      0.258,
+      1
+     ],
+     [
+      0.354,
+      0.665,
+      1
+     ],
+     [
+      0.84,
+      0.154,
+      0
+     ],
+     [
+      0.327,
+      0.879,
+      0
+     ],
+     [
+      0.051,
+      0.169,
+      0
+     ],
+     [
+      0.408,
+      0.069,
+      0
+     ],
+     [
+      0.674,
+      0.858,
+      0
+     ],
+     [
+      0.206,
+      0.241,
+      0
+     ],
+     [
+      0.903,
+      0.68,
+      0
+     ],
+     [
+      0.614,
+      0.064,
+      0
+     ],
+     [
+      0.726,
+      0.165,
+      0
+     ],
+     [
+      0.91,
+      0.543,
+      0
+     ],
+     [
+      0.579,
+      0.75,
+      1
+     ],
+     [
+      0.588,
+      0.14,
+      0
+     ],
+     [
+      0.091,
+      0.602,
+      0
+     ],
+     [
+      0.252,
+      0.573,
+      1
+     ],
+     [
+      0.276,
+      0.251,
+      0
+     ],
+     [
+      0.608,
+      0.617,
+      1
+     ],
+     [
+      0.782,
+      0.266,
+      0
+     ],
+     [
+      0.865,
+      0.097,
+      0
+     ],
+     [
+      0.763,
+      0.644,
+      0
+     ],
+     [
+      0.83,
+      0.762,
+      0
+     ],
+     [
+      0.822,
+      0.221,
+      0
+     ],
+     [
+      0.698,
+      0.189,
+      0
+     ],
+     [
+      0.909,
+      0.101,
+      0
+     ],
+     [
+      0.897,
+      0.833,
+      0
+     ],
+     [
+      0.911,
+      0.299,
+      0
+     ],
+     [
+      0.228,
+      0.077,
+      0
+     ],
+     [
+      0.473,
+      0.553,
+      1
+     ],
+     [
+      0.177,
+      0.341,
+      0
+     ],
+     [
+      0.483,
+      0.254,
+      1
+     ],
+     [
+      0.099,
+      0.09,
+      0
+     ],
+     [
+      0.134,
+      0.616,
+      0
+     ],
+     [
+      0.471,
+      0.777,
+      1
+     ],
+     [
+      0.705,
+      0.51,
+      1
+     ],
+     [
+      0.68,
+      0.399,
+      1
+     ],
+     [
+      0.744,
+      0.916,
+      0
+     ],
+     [
+      0.69,
+      0.593,
+      1
+     ],
+     [
+      0.772,
+      0.204,
+      0
+     ],
+     [
+      0.109,
+      0.704,
+      0
+     ],
+     [
+      0.632,
+      0.438,
+      1
+     ],
+     [
+      0.54,
+      0.398,
+      1
+     ],
+     [
+      0.369,
+      0.36,
+      1
+     ],
+     [
+      0.163,
+      0.097,
+      0
+     ],
+     [
+      0.051,
+      0.802,
+      0
+     ],
+     [
+      0.833,
+      0.09,
+      0
+     ],
+     [
+      0.741,
+      0.336,
+      0
+     ],
+     [
+      0.412,
+      0.867,
+      0
+     ],
+     [
+      0.767,
+      0.06,
+      0
+     ],
+     [
+      0.944,
+      0.235,
+      0
+     ],
+     [
+      0.08,
+      0.205,
+      0
+     ],
+     [
+      0.274,
+      0.822,
+      0
+     ],
+     [
+      0.782,
+      0.336,
+      0
+     ],
+     [
+      0.463,
+      0.319,
+      1
+     ],
+     [
+      0.833,
+      0.66,
+      0
+     ],
+     [
+      0.499,
+      0.83,
+      1
+     ],
+     [
+      0.788,
+      0.782,
+      0
+     ],
+     [
+      0.784,
+      0.47,
+      1
+     ],
+     [
+      0.614,
+      0.818,
+      0
+     ],
+     [
+      0.464,
+      0.397,
+      1
+     ],
+     [
+      0.534,
+      0.726,
+      1
+     ],
+     [
+      0.683,
+      0.744,
+      0
+     ],
+     [
+      0.603,
+      0.547,
+      1
+     ],
+     [
+      0.335,
+      0.59,
+      1
+     ],
+     [
+      0.566,
+      0.622,
+      1
+     ]
+    ],
+    "before": 63,
+    "after": 92,
+    "names": [
+     "strange payment",
+     "normal payment"
+    ],
+    "credit": "Dots are illustrative; scores from the course page"
+   },
+   "cues": {
+    "line": "p2",
+    "four": "p3"
+   }
+  },
+  {
+   "id": "s5",
+   "type": "space",
+   "title": "5. Language: words become numbers",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step five. John also writes to the bank. But a computer can only calculate. So how does text become numbers?"
+    },
+    {
+     "id": "p2",
+     "say": "First, the text is cut into small pieces, called tokens."
+    },
+    {
+     "id": "p3",
+     "say": "Then each piece gets a list of numbers, like a place on a map. These are called embeddings."
+    },
+    {
+     "id": "p4",
+     "say": "Refund lands near money back. So the bank understands both."
+    },
+    {
+     "id": "p5",
+     "say": "And electricity lands somewhere else."
+    }
+   ],
+   "params": {
+    "hub": "refund",
+    "credit": "Invented positions",
+    "points": [
+     {
+      "t": "refund",
+      "x": 0.28,
+      "y": 0.36
+     },
+     {
+      "t": "money back",
+      "x": 0.2,
+      "y": 0.18,
+      "up": 1
+     },
+     {
+      "t": "return",
+      "x": 0.46,
+      "y": 0.24,
+      "up": 1
+     },
+     {
+      "t": "payment",
+      "x": 0.22,
+      "y": 0.62
+     },
+     {
+      "t": "electricity",
+      "x": 0.8,
+      "y": 0.72
+     },
+     {
+      "t": "power",
+      "x": 0.66,
+      "y": 0.86
+     },
+     {
+      "t": "hello",
+      "x": 0.82,
+      "y": 0.2
+     },
+     {
+      "t": "thanks",
+      "x": 0.88,
+      "y": 0.36
+     }
+    ],
+    "links": [
+     {
+      "at": "p4",
+      "to": "money back",
+      "c": "emb"
+     },
+     {
+      "at": "p5",
+      "to": "electricity",
+      "c": "out",
+      "far": true
+     }
+    ],
+    "steps": [
+     {
+      "at": "p1",
+      "title": "Text to numbers",
+      "text": "A computer can only calculate."
+     },
+     {
+      "at": "p2",
+      "title": "Tokens",
+      "text": "Small pieces of text.",
+      "c": "att"
+     },
+     {
+      "at": "p3",
+      "title": "Embeddings",
+      "text": "Each piece gets its place on a map.",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "title": "Near",
+      "text": "“refund” and “money back” mean nearly the same.",
+      "c": "emb"
+     },
+     {
+      "at": "p5",
+      "title": "Far",
+      "text": "“electricity” is about something else.",
+      "c": "out"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "type": "temperature",
+   "title": "6. How an LLM writes",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step six. A language model does only one thing: it guesses the next piece of text. It learned from huge amounts of text what usually comes next."
+    },
+    {
+     "id": "p2",
+     "say": "So, your refund was... what? Sent is the most likely word. Attention helps here: the model looks back at the important words before it."
+    },
+    {
+     "id": "p3",
+     "say": "A setting called temperature decides how daring the choice is. Turn it up, and rarer words get a chance."
+    },
+    {
+     "id": "p4",
+     "say": "But look what happened. Sent is likely. That does not make it true. When a model makes something up like this, it is called a hallucination."
+    },
+    {
+     "id": "p5",
+     "say": "So use it for what it is good at: reading, sorting, and writing nicely. The facts must come from somewhere else."
+    }
+   ],
+   "params": {
+    "words": [
+     "sent",
+     "approved",
+     "received",
+     "opened",
+     "eaten"
+    ],
+    "logits": [
+     3.1,
+     2.3,
+     1.7,
+     1,
+     -2
+    ],
+    "head": "“Your refund was …”",
+    "credit": "Invented example numbers; the arithmetic is real",
+    "temps": [
+     {
+      "at": "p1",
+      "T": 0.7,
+      "title": "Guess the next piece",
+      "text": "Again and again, until the answer is done."
+     },
+     {
+      "at": "p2",
+      "T": 0.7,
+      "title": "Attention",
+      "text": "It looks back at the words that matter: “refund”.",
+      "c": "ff"
+     },
+     {
+      "at": "p3",
+      "T": 1.8,
+      "title": "Temperature",
+      "text": "Higher means more daring.",
+      "c": "att"
+     },
+     {
+      "at": "p4",
+      "T": 0.7,
+      "title": "Likely is not true",
+      "text": "Nobody sent the money. That is a hallucination.",
+      "c": "out"
+     },
+     {
+      "at": "p5",
+      "T": 0.7,
+      "title": "Good at words",
+      "text": "Reading, sorting, writing. Facts come from the records.",
+      "c": "emb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "type": "list",
+   "title": "7. How to learn this",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Step seven is about you. You learn in the same loop as the machine."
+    },
+    {
+     "id": "p2",
+     "say": "Guess first, before you look at the answer. Then see how wrong you were."
+    },
+    {
+     "id": "p3",
+     "say": "To make it stick, come back to it after a few days, and explain it in your own words."
+    },
+    {
+     "id": "p4",
+     "say": "And make a small plan. One idea at a time, in order. There are only twenty eight."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "The loop",
+      "text": "Guess first. Then check how wrong you were."
+     },
+     {
+      "at": "p3",
+      "big": "Make it stick",
+      "text": "Come back after a few days. Explain it yourself."
+     },
+     {
+      "at": "p4",
+      "big": "Your plan",
+      "text": "One idea at a time, in order"
+     }
+    ]
+   }
+  },
+  {
+   "id": "real",
+   "type": "verdicts",
+   "title": "What is real here, and what is not",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now, cards on the table. The bank and John do not exist. The payments were made up too."
+    },
+    {
+     "id": "p2",
+     "say": "But the small models are real. The two hundred and sixty two was calculated, not typed in because it looks nice."
+    },
+    {
+     "id": "p3",
+     "say": "Prices and times in the course are assumptions. Put in your own."
+    },
+    {
+     "id": "p4",
+     "say": "And the history and the research are real, with sources in the course."
+    }
+   ],
+   "params": {
+    "rows": [
+     {
+      "at": "p1",
+      "who": "Bank, people, payments",
+      "says": "Made up, with patterns like in real life",
+      "tag": "invented",
+      "ok": null
+     },
+     {
+      "at": "p2",
+      "who": "The models’ results",
+      "says": "137, 262, 63, 92: really calculated",
+      "tag": "real",
+      "ok": true
+     },
+     {
+      "at": "p3",
+      "who": "Prices and times",
+      "says": "Assumptions. Put in your own",
+      "tag": "assumed",
+      "ok": null
+     },
+     {
+      "at": "p4",
+      "who": "History, research",
+      "says": "Sources are in the course",
+      "tag": "real",
+      "ok": true
+     }
+    ],
+    "credit": "As stated on the course page"
+   }
+  },
+  {
+   "id": "take",
+   "type": "pipeline",
+   "title": "What to take with you",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So please do not take the ninety four percent into your next meeting. It belongs to a bank that does not exist. Take the order of things instead."
+    },
+    {
+     "id": "p2",
+     "say": "First, do the simple thing. Then measure it."
+    },
+    {
+     "id": "p3",
+     "say": "Then try something cleverer. And measure again."
+    },
+    {
+     "id": "p4",
+     "say": "The numbers, you have to find for yourself. And John? He has his twelve hundred rupees back by the tenth of December.",
+     "pause": 1.5
+    }
+   ],
+   "params": {
+    "stages": [
+     {
+      "at": "p1+8",
+      "who": "Simple",
+      "does": "a rule",
+      "c": "att",
+      "title": "Start simple",
+      "why": "A rule by hand is quick, cheap, and easy to explain.",
+      "out": [
+       "John’s bank: a hand-written rule"
+      ]
+     },
+     {
+      "at": "p2+2",
+      "who": "Measure",
+      "does": "test pile",
+      "c": "ff",
+      "title": "Measure it",
+      "why": "On cases it has never seen.",
+      "out": [
+       "137 of 278 found",
+       "121 false alarms"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "Cleverer",
+      "does": "a model",
+      "c": "emb",
+      "title": "Try something cleverer",
+      "why": "Only if it is worth it.",
+      "out": [
+       "a model with six numbers"
+      ]
+     },
+     {
+      "at": "p3+2.3",
+      "who": "Measure",
+      "does": "again",
+      "c": "out",
+      "title": "Measure again",
+      "why": "The same test, so that you can compare.",
+      "out": [
+       "262 of 278 found",
+       " 14 false alarms"
+      ]
+     }
+    ],
+    "credit": "Results from the course page"
+   }
+  }
+ ]
+}
