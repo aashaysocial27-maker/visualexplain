@@ -1,0 +1,865 @@
+{
+ "version": 1,
+ "id": "llm-loop",
+ "title": "What is an LLM?",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "token",
+  "tokens",
+  "token ID",
+  "vector",
+  "vectors",
+  "transformer",
+  "attention",
+  "temperature",
+  "prompt",
+  "top-k",
+  "KV cache",
+  "embedding table",
+  "parameters"
+ ],
+ "data": {
+  "text": [
+   "Pay",
+   " the",
+   " invoice"
+  ],
+  "vocab": [
+   {
+    "id": 279,
+    "t": " the",
+    "v": [
+     0.05,
+     0.41,
+     -0.22,
+     0.1
+    ]
+   },
+   {
+    "id": 280,
+    "t": "(another token)",
+    "v": [
+     -0.63,
+     0.08,
+     0.57,
+     -0.91
+    ]
+   },
+   {
+    "id": 15577,
+    "t": "Pay",
+    "v": [
+     0.38,
+     -0.54,
+     0.71,
+     0.26
+    ]
+   },
+   {
+    "id": 25971,
+    "t": " invoice",
+    "v": [
+     0.12,
+     -0.87,
+     0.33,
+     0.64
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Type a question to an AI assistant, and a whole answer appears."
+    },
+    {
+     "id": "p2",
+     "say": "But underneath, it is doing one small thing, again and again. It predicts the next piece of text."
+    },
+    {
+     "id": "p3",
+     "say": "In the next few minutes, we will follow one short sentence through the machine, and see how all the parts connect."
+    }
+   ],
+   "cues": {
+    "arcs": "p2"
+   },
+   "params": {
+    "kicker": "How language models work",
+    "heading": "What is\nan LLM?",
+    "words": [
+     "Pay",
+     "the",
+     "invoice",
+     "by",
+     "…?"
+    ],
+    "hub": 4,
+    "weights": [
+     0.9,
+     -0.4,
+     1.6,
+     0.5,
+     0
+    ],
+    "gap": 44
+   }
+  },
+  {
+   "id": "name",
+   "type": "list",
+   "title": "What the name means",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "L L M stands for large language model.",
+     "text": "LLM stands for large language model."
+    },
+    {
+     "id": "p2",
+     "say": "Large means billions of learned numbers, called parameters, trained on trillions of pieces of text."
+    },
+    {
+     "id": "p3",
+     "say": "Language means it works with text."
+    },
+    {
+     "id": "p4",
+     "say": "And model means a deep neural network. Its learned numbers hold patterns of language, and knowledge."
+    },
+    {
+     "id": "p5",
+     "say": "Claude, GPT, Gemini and Llama are all examples."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "LLM",
+      "text": "Large language model"
+     },
+     {
+      "at": "p2",
+      "big": "Large",
+      "text": "Billions of parameters, trained on trillions of tokens"
+     },
+     {
+      "at": "p3",
+      "big": "Language",
+      "text": "It reads and writes text, as tokens"
+     },
+     {
+      "at": "p4",
+      "big": "Model",
+      "text": "A deep neural network, called a transformer"
+     },
+     {
+      "at": "p5",
+      "big": "Examples",
+      "text": "Claude, GPT, Gemini, Llama"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop",
+   "type": "loop",
+   "title": "The core loop",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the whole trick. It starts with your prompt: pay the invoice."
+    },
+    {
+     "id": "p2",
+     "say": "The transformer reads it, and gives a score to every token that could come next."
+    },
+    {
+     "id": "p3",
+     "say": "Then one token is picked. Temperature controls how adventurous that pick is."
+    },
+    {
+     "id": "p4",
+     "say": "The new token is added to the end of the text."
+    },
+    {
+     "id": "p5",
+     "say": "And then it all happens again, with the longer text. One token per lap, until the answer is done."
+    }
+   ],
+   "params": {
+    "start": [
+     "Pay",
+     " the",
+     " invoice"
+    ],
+    "words": [
+     " by",
+     " Friday",
+     "."
+    ],
+    "lap": 2.7
+   },
+   "cues": {
+    "prompt": "p1",
+    "score": "p2",
+    "pick": "p3",
+    "add": "p4",
+    "repeat": "p5"
+   }
+  },
+  {
+   "id": "tok",
+   "type": "lookup",
+   "title": "Step 1: cut the text into tokens",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now let us open up one lap. First, a tokenizer cuts the text into common pieces, called tokens."
+    },
+    {
+     "id": "p2",
+     "say": "The model never sees words or letters. It only sees these pieces."
+    },
+    {
+     "id": "p3",
+     "say": "Common words are usually one token. Rare words are split into several parts."
+    },
+    {
+     "id": "p4",
+     "say": "Spaces and punctuation belong to tokens too. As a rule of thumb, one token is about three quarters of an English word."
+    }
+   ],
+   "params": {
+    "rare": [
+     "Ic",
+     "ert",
+     "is"
+    ],
+    "rareText": "A rare name is split into parts",
+    "credit": "Example split; every model cuts differently"
+   },
+   "cues": {
+    "split": "p1+3",
+    "rare": "p3+2"
+   }
+  },
+  {
+   "id": "ids",
+   "type": "lookup",
+   "title": "Steps 2 and 3: numbers, then meaning",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Every model has a fixed list of tokens, often fifty thousand to two hundred thousand. Each token has a number, its token ID."
+    },
+    {
+     "id": "p2",
+     "say": "An ID is only a row number, like a product code. Token 279 has nothing in common with token 280."
+    },
+    {
+     "id": "p3",
+     "say": "The model uses the ID to find a row in a big table, called the embedding table."
+    },
+    {
+     "id": "p4",
+     "say": "Each row is a list of learned numbers, called a vector. We show four here. Real models use thousands."
+    }
+   ],
+   "params": {
+    "start": [
+     "split"
+    ],
+    "rare": [],
+    "credit": "Illustrative IDs and numbers"
+   },
+   "cues": {
+    "ids": "p1+3",
+    "table": "p2",
+    "vectors": "p4"
+   }
+  },
+  {
+   "id": "space",
+   "type": "space",
+   "title": "Where meaning enters",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This is where meaning enters. Think of each vector as a place on a map."
+    },
+    {
+     "id": "p2",
+     "say": "In training, words that are used in similar ways end up close together."
+    },
+    {
+     "id": "p3",
+     "say": "So invoice sits near bill, and near receipt."
+    },
+    {
+     "id": "p4",
+     "say": "And it is far away from banana."
+    }
+   ],
+   "params": {
+    "credit": "Invented positions; real maps have thousands of directions",
+    "hub": "invoice",
+    "points": [
+     {
+      "t": "invoice",
+      "x": 0.27,
+      "y": 0.35
+     },
+     {
+      "t": "bill",
+      "x": 0.14,
+      "y": 0.21,
+      "up": 1
+     },
+     {
+      "t": "receipt",
+      "x": 0.41,
+      "y": 0.2,
+      "up": 1
+     },
+     {
+      "t": "payment",
+      "x": 0.2,
+      "y": 0.56
+     },
+     {
+      "t": "banana",
+      "x": 0.82,
+      "y": 0.8
+     },
+     {
+      "t": "apple",
+      "x": 0.67,
+      "y": 0.88
+     },
+     {
+      "t": "dog",
+      "x": 0.82,
+      "y": 0.24
+     },
+     {
+      "t": "cat",
+      "x": 0.91,
+      "y": 0.36
+     }
+    ],
+    "links": [
+     {
+      "at": "p3",
+      "to": "bill",
+      "c": "emb"
+     },
+     {
+      "at": "p3+1",
+      "to": "receipt",
+      "c": "emb"
+     },
+     {
+      "at": "p4",
+      "to": "banana",
+      "c": "out",
+      "far": true
+     }
+    ],
+    "steps": [
+     {
+      "at": "p1",
+      "title": "A vector is a place",
+      "text": "Every token gets its own spot."
+     },
+     {
+      "at": "p2",
+      "title": "Learned, not typed in",
+      "text": "Used in similar ways means close together."
+     },
+     {
+      "at": "p3",
+      "title": "Near",
+      "text": "invoice, bill, receipt",
+      "c": "emb"
+     },
+     {
+      "at": "p4",
+      "title": "Far",
+      "text": "invoice and banana",
+      "c": "out"
+     }
+    ]
+   }
+  },
+  {
+   "id": "order",
+   "type": "order",
+   "title": "Step 4: add the position",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "One thing is still missing: the order. Dog bites man is not the same as man bites dog."
+    },
+    {
+     "id": "p2",
+     "say": "But both use exactly the same three vectors."
+    },
+    {
+     "id": "p3",
+     "say": "So the model mixes in where each token stands. Now it can tell the two apart."
+    }
+   ],
+   "params": {
+    "a": [
+     "dog",
+     "bites",
+     "man"
+    ],
+    "b": [
+     "man",
+     "bites",
+     "dog"
+    ]
+   },
+   "cues": {
+    "same": "p2",
+    "position": "p3"
+   }
+  },
+  {
+   "id": "context",
+   "type": "context",
+   "title": "Step 5: attention adds context",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the vectors enter the transformer. Its key idea is attention: each token looks at the others, to pick up context."
+    },
+    {
+     "id": "p2",
+     "say": "Here, invoice looks at supplier. So it is a bill that we have to pay."
+    },
+    {
+     "id": "p3",
+     "say": "And here, it looks at tax. So it is a document for the tax records."
+    }
+   ],
+   "params": {
+    "credit": "Arc strengths are illustrative",
+    "rows": [
+     {
+      "at": "p2",
+      "words": [
+       "The",
+       "supplier",
+       "sent",
+       "an",
+       "invoice"
+      ],
+      "hub": 4,
+      "weights": [
+       -1,
+       2.4,
+       0.6,
+       -1,
+       0
+      ],
+      "title": "Supplier invoice",
+      "text": "a bill we have to pay",
+      "c": "att"
+     },
+     {
+      "at": "p3",
+      "words": [
+       "Keep",
+       "the",
+       "tax",
+       "invoice"
+      ],
+      "hub": 3,
+      "weights": [
+       0.5,
+       -1,
+       2.4,
+       0
+      ],
+      "title": "Tax invoice",
+      "text": "a document for the tax records",
+      "c": "ff"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stack",
+   "type": "stack",
+   "title": "Layer after layer",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This happens in many layers, stacked on top of each other."
+    },
+    {
+     "id": "p2",
+     "say": "Each layer passes slightly richer vectors up to the next one. All the learned knowledge acts here."
+    },
+    {
+     "id": "p3",
+     "say": "At the top, the last vector is compared with every token in the list. That gives one score for each possible next token."
+    }
+   ],
+   "params": {
+    "count": 6,
+    "noteTitle": "Out come the scores",
+    "note": "One score for every token in the vocabulary. Real models often have dozens of layers."
+   },
+   "cues": {
+    "build": "p1",
+    "pass": "p2",
+    "note": "p3"
+   }
+  },
+  {
+   "id": "temp",
+   "type": "temperature",
+   "title": "Step 6: temperature and the pick",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The scores become chances, and one token is drawn, a bit like a lottery. At temperature one, the chances stay as the model learned them."
+    },
+    {
+     "id": "p2",
+     "say": "Turn the temperature down, and the favourite wins almost every time. That is good for precise work."
+    },
+    {
+     "id": "p3",
+     "say": "Turn it up, and unlikely words get a real chance. That is good for ideas, but riskier."
+    },
+    {
+     "id": "p4",
+     "say": "There is also a safety net, called top k. Only the best few may take part. Everything else is cut.",
+     "text": "There is also a safety net, called top-k. Only the best few may take part. Everything else is cut."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "words": [
+     "by",
+     "now",
+     "today",
+     "before",
+     "banana"
+    ],
+    "logits": [
+     3.2,
+     2.4,
+     2.1,
+     1.4,
+     -1.2
+    ],
+    "topK": 3,
+    "head": "Chance of being next after “Pay the invoice”",
+    "temps": [
+     {
+      "at": "p1",
+      "T": 1,
+      "title": "A weighted lottery",
+      "text": "Scores become chances. One token is drawn."
+     },
+     {
+      "at": "p2",
+      "T": 0.2,
+      "title": "Low: safe",
+      "text": "The favourite nearly always wins.",
+      "c": "ff"
+     },
+     {
+      "at": "p3",
+      "T": 2,
+      "title": "High: adventurous",
+      "text": "Unlikely words get a real chance.",
+      "c": "out"
+     },
+     {
+      "at": "p4",
+      "T": 1,
+      "title": "Top-k: a safety net",
+      "text": "Only the 3 best stay in the draw.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {
+    "cut": "p4+2"
+   }
+  },
+  {
+   "id": "back",
+   "type": "pipeline",
+   "title": "Back to text",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So the way out is the way in, in reverse."
+    },
+    {
+     "id": "p2",
+     "say": "The last vector is turned into scores."
+    },
+    {
+     "id": "p3",
+     "say": "Temperature helps to pick one token ID."
+    },
+    {
+     "id": "p4",
+     "say": "And that ID is looked up, and becomes text again."
+    }
+   ],
+   "params": {
+    "credit": "Illustrative IDs and numbers",
+    "stages": [
+     {
+      "at": "p1",
+      "who": "Vector",
+      "does": "from the last layer",
+      "c": "emb",
+      "title": "The final vector",
+      "why": "Everything the model worked out about what should come next.",
+      "out": [
+       "[0.44, −0.19, 0.80, …]"
+      ]
+     },
+     {
+      "at": "p2",
+      "who": "Scores",
+      "does": "one per token",
+      "c": "ff",
+      "title": "Compare with every token",
+      "why": "A good match gets a high score.",
+      "out": [
+       "by      3.2",
+       "now     2.4",
+       "banana −1.2"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "Pick",
+      "does": "temperature",
+      "c": "out",
+      "title": "Draw one token ID",
+      "why": "Still only a number.",
+      "out": [
+       "ID 555"
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Text",
+      "does": "look it up",
+      "c": "att",
+      "title": "Turn the ID into text",
+      "why": "Then it is added, and the loop goes round again.",
+      "out": [
+       "555 → \" by\"",
+       "Pay the invoice by"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "cache",
+   "type": "cache",
+   "title": "The KV cache: do not redo the work",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "There is one problem. Every lap needs the whole text so far. Without help, the model would process all of it again, every single time."
+    },
+    {
+     "id": "p2",
+     "say": "The K V cache fixes that. K and V are keys and values: what attention worked out for each earlier token. They are saved, so each new step only processes the newest token.",
+     "text": "The KV cache fixes that. K and V are keys and values: what attention worked out for each earlier token. They are saved, so each new step only processes the newest token."
+    },
+    {
+     "id": "p3",
+     "say": "For long answers, the difference is huge. With a thousand token prompt and a five hundred token answer, it is over six hundred thousand tokens processed, against about fifteen hundred.",
+     "text": "For long answers, the difference is huge. With a thousand-token prompt and a five-hundred-token answer, it is over six hundred thousand tokens processed, against about fifteen hundred."
+    },
+    {
+     "id": "p4",
+     "say": "The answer is the same. It just arrives faster, and costs less."
+    }
+   ],
+   "params": {
+    "prompt": [
+     "Pay",
+     " the",
+     " invoice"
+    ],
+    "answer": [
+     " by",
+     " Friday",
+     " at",
+     " noon",
+     "."
+    ],
+    "big": [
+     1000,
+     500
+    ],
+    "credit": "Counts are calculated"
+   },
+   "cues": {
+    "without": "p1+3",
+    "with": "p2",
+    "scale": "p3"
+   }
+  },
+  {
+   "id": "prompt",
+   "type": "list",
+   "title": "The prompt: your part",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So where do you come in? With the prompt. That is everything the model reads before it starts to write."
+    },
+    {
+     "id": "p2",
+     "say": "It can hold system instructions, which set the role and the rules."
+    },
+    {
+     "id": "p3",
+     "say": "It can hold examples, and documents."
+    },
+    {
+     "id": "p4",
+     "say": "And of course, your question."
+    },
+    {
+     "id": "p5",
+     "say": "The learned numbers are fixed while you chat. The prompt is what you control most directly. That is why a clear prompt matters so much."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "System prompt",
+      "text": "The role and the rules"
+     },
+     {
+      "at": "p3",
+      "big": "Examples",
+      "text": "Show what a good answer looks like"
+     },
+     {
+      "at": "p3+1",
+      "big": "Documents",
+      "text": "Facts the answer should be based on"
+     },
+     {
+      "at": "p4",
+      "big": "Question",
+      "text": "What you want to know right now"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "loop",
+   "title": "The whole picture",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us put it all together. Your prompt is cut into tokens. Each token ID picks a vector."
+    },
+    {
+     "id": "p2",
+     "say": "The transformer turns those vectors into scores."
+    },
+    {
+     "id": "p3",
+     "say": "Temperature shapes the pick."
+    },
+    {
+     "id": "p4",
+     "say": "The new token is added to the text."
+    },
+    {
+     "id": "p5",
+     "say": "The K V cache keeps it fast, by saving finished work.",
+     "text": "The KV cache keeps it fast, by saving finished work."
+    },
+    {
+     "id": "p6",
+     "say": "And the loop repeats, until the answer is done. That is an LLM.",
+     "pause": 2.5
+    }
+   ],
+   "params": {
+    "start": [
+     "Pay",
+     " the",
+     " invoice"
+    ],
+    "words": [
+     " by",
+     " Friday",
+     "."
+    ],
+    "notes": [
+     "prompt: tokens, IDs, vectors",
+     "attention in many layers, then scores",
+     "shapes the pick of one token",
+     "ID becomes text again"
+    ],
+    "lap": 2.2
+   },
+   "cues": {
+    "prompt": "p1",
+    "score": "p2",
+    "pick": "p3",
+    "add": "p4",
+    "cache": "p5",
+    "repeat": "p6"
+   }
+  }
+ ]
+}

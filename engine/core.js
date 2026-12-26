@@ -25,6 +25,11 @@ export function derive(data) {
   return { tokens: data.tokens, E: data.E, P, X, WQ: data.WQ, WK: data.WK, WV: data.WV, ...(data.WQ && { Q: matmul(X, data.WQ), K: matmul(X, data.WK), V: matmul(X, data.WV) }) };
 }
 
+/** Probabilities at a temperature; keep = only the k best stay in the draw (top-k). */
+export function heat(logits, T, keep = logits.length) { const cut = [...logits].sort((a, b) => b - a)[Math.min(keep, logits.length) - 1]; return softmax(logits.map(x => x < cut ? -1e9 : x / T)); }
+/** Tokens the network must process to write `answer` tokens after a prompt, without and with a KV cache. */
+export const work = (prompt, answer) => ({ without: answer * prompt + answer * (answer - 1) / 2, cached: prompt + answer - 1 });
+
 // ---- route maps: project.data.map = {start:'6:18', from, to, nodes:[{id,label,x,y}], roads:[{a,b,min,now?,toll?}]} ----
 export const clock = (start, m) => { const [h, q] = start.split(':').map(Number), t = h * 60 + q + Math.round(m); return `${Math.floor(t / 60) % 24}:${String(t % 60).padStart(2, '0')}`; };
 export const road = (M, a, b) => M.roads.find(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
@@ -56,11 +61,18 @@ export const REGISTRY = {
   routes: { about: 'Road map: remove forbidden roads, forecast traffic, run a real search, compare routes', cues: ['remove', 'forecast', 'explore', 'best'], need: [], data: ['map'] },
   pipeline: { about: 'Stages in a row; each hands its output to the next', cues: [], need: ['stages'] },
   extract: { about: 'Phrases in a sentence linked to fields, sources or checks', cues: [], need: ['sentence', 'fields'] },
+  loop: { about: 'The generate loop: score, pick, add, repeat, with the text growing', cues: ['prompt', 'score', 'pick', 'add', 'repeat', 'cache'], need: ['start', 'words'] },
+  lookup: { about: 'Text cut into tokens, then token IDs, then rows of the embedding table', cues: ['split', 'rare', 'ids', 'table', 'vectors'], need: [], data: ['vocab', 'text'] },
+  space: { about: 'Words as points; similar words sit close together', cues: [], need: ['points', 'hub', 'links'] },
+  order: { about: 'Two sentences with the same words, told apart by position', cues: ['same', 'position'], need: ['a', 'b'] },
+  context: { about: 'One word drawing meaning from the words around it', cues: [], need: ['rows'] },
+  temperature: { about: 'Probabilities recomputed as the temperature changes, with optional top-k cut', cues: ['cut'], need: ['words', 'logits', 'temps'] },
+  cache: { about: 'Tokens processed per step without and with a KV cache', cues: ['without', 'with', 'scale'], need: ['prompt', 'answer', 'big'] },
   lanes: { about: 'Who handles what: streams of different volume into different handlers', cues: [], need: ['lanes'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
-export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -86,6 +98,9 @@ export function validate(p) {
     for (const [k, c] of Object.entries(s.cues || {})) { if (!R.cues.includes(k)) e(`${w}: unknown cue "${k}"`); cue(c, `cue ${k}`); }
     for (const it of timed(s.params)) { if (it.at) cue(it.at, 'item'); if (it.settle) cue(it.settle, 'item'); if (s.type === 'rings' && it.ring !== undefined && !(it.ring >= -1 && it.ring < s.params.rings?.length)) e(`${w}: ring ${it.ring} does not exist`); }
     if (s.type === 'routes' && p.data?.map) { const M = p.data.map, has = i => M.nodes?.some(n => n.id === i); if (!has(M.from) || !has(M.to) || M.roads.some(r => !has(r.a) || !has(r.b) || !(r.min > 0))) e(`${w}: the road map has a missing place or time`); else if (!fastest(M)) e(`${w}: no allowed route reaches the destination`); for (const r of s.params?.rows || []) if (!r.path || r.path.some((x, i) => i && !road(M, r.path[i - 1], x))) e(`${w}: route ${r.path} uses a road that does not exist`); }
+    if (s.type === 'temperature' && s.params?.temps && (!s.params.temps.length || s.params.temps.some(x => !(x.T > 0)) || s.params.words?.length !== s.params.logits?.length)) e(`${w}: temperatures must be above 0, with one score per word`);
+    if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
+    if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);
     if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);
     for (const a of s.actions || []) {
       if (!ACTIONS.includes(a.do)) e(`${w}: unknown action "${a.do}"`);
