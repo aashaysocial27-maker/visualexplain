@@ -1,0 +1,379 @@
+1
+00:00:00,600 --> 00:00:03,757
+People say AI, machine learning, deep learning,
+
+2
+00:00:03,757 --> 00:00:07,249
+generative AI and LLM, as if they were all one word.
+
+3
+00:00:07,599 --> 00:00:10,332
+They are not. Each one is a smaller, more exact
+
+4
+00:00:10,332 --> 00:00:12,832
+part of the one before, like Russian dolls.
+
+5
+00:00:13,182 --> 00:00:15,738
+In the next few minutes you will learn to tell them
+
+6
+00:00:15,738 --> 00:00:18,094
+apart, and to pick the right one for a problem.
+
+7
+00:00:19,394 --> 00:00:21,845
+This is the picture we are going to explain.
+
+8
+00:00:22,195 --> 00:00:24,960
+At its heart are five circles, one inside the other.
+
+9
+00:00:25,310 --> 00:00:26,688
+The biggest one is AI.
+
+10
+00:00:27,038 --> 00:00:29,762
+The smallest one, deep inside, is the LLM.
+
+11
+00:00:30,112 --> 00:00:32,624
+Below that, the same five ideas at work in
+
+12
+00:00:32,624 --> 00:00:34,896
+one bank, and what each of them costs.
+
+13
+00:00:36,196 --> 00:00:39,167
+Artificial intelligence is the goal: a computer does
+
+14
+00:00:39,167 --> 00:00:41,966
+something we would call clever. It might follow a
+
+15
+00:00:41,966 --> 00:00:44,480
+rule that a person wrote, or it might learn.
+
+16
+00:00:44,830 --> 00:00:48,484
+Machine learning is one way to get there. Nobody writes the
+
+17
+00:00:48,484 --> 00:00:51,767
+rule. The computer finds it by itself, from examples.
+
+18
+00:00:52,117 --> 00:00:55,583
+Deep learning is machine learning with many layers of tiny
+
+19
+00:00:55,583 --> 00:00:59,048
+calculators. It also works out for itself what to look at.
+
+20
+00:00:59,398 --> 00:01:03,636
+Generative AI makes something new, such as a picture, a voice or a
+
+21
+00:01:03,636 --> 00:01:07,682
+text. The circles outside it can simply choose between answers.
+
+22
+00:01:08,032 --> 00:01:10,136
+And a large language model does that
+
+23
+00:01:10,136 --> 00:01:12,241
+for text, one small piece at a time.
+
+24
+00:01:12,591 --> 00:01:17,118
+So every LLM is also generative AI, deep learning, machine
+
+25
+00:01:17,118 --> 00:01:21,489
+learning and AI. But most AI in the world is not an LLM.
+
+26
+00:01:22,789 --> 00:01:26,047
+Let us look inside deep learning. Facts about a payment
+
+27
+00:01:26,047 --> 00:01:28,950
+go in, such as the hour, the amount and the shop.
+
+28
+00:01:29,300 --> 00:01:31,971
+Every line has a strength. The layers combine
+
+29
+00:01:31,971 --> 00:01:34,167
+the facts, and pass the result along.
+
+30
+00:01:34,517 --> 00:01:38,901
+At the end comes an answer: how unusual is this payment? During training,
+
+31
+00:01:38,901 --> 00:01:42,745
+the strengths are adjusted until the answers match the examples.
+
+32
+00:01:44,045 --> 00:01:47,451
+Now the smallest circle. Suppose an LLM is writing a
+
+33
+00:01:47,451 --> 00:01:51,055
+letter, and has got as far as: "Dear customer, we are".
+
+34
+00:01:51,405 --> 00:01:53,874
+It gives every possible next piece of text a
+
+35
+00:01:53,874 --> 00:01:56,512
+score, and turns the scores into probabilities.
+
+36
+00:01:56,862 --> 00:02:00,283
+It picks a likely one, here "sorry". Then it does it all again
+
+37
+00:02:00,283 --> 00:02:03,317
+for the next piece. That is how a whole answer appears.
+
+38
+00:02:04,617 --> 00:02:08,836
+One bank can use all five. The AI circle starts with a plain rule.
+
+39
+00:02:08,836 --> 00:02:12,736
+Same shop, same amount, within ten minutes? Stop the payment.
+
+40
+00:02:13,086 --> 00:02:15,347
+The machine learning model learned from two
+
+41
+00:02:15,347 --> 00:02:17,924
+thousand past payments which ones were a mistake.
+
+42
+00:02:18,274 --> 00:02:20,728
+The deep learning network notices unusual
+
+43
+00:02:20,728 --> 00:02:23,242
+card payments, by the hour and the amount.
+
+44
+00:02:23,592 --> 00:02:26,418
+Generative AI drafts a reply to a complaint.
+
+45
+00:02:26,768 --> 00:02:30,485
+And the LLM assistant reads what a customer wrote, and answers.
+
+46
+00:02:31,785 --> 00:02:34,287
+Your turn. What is the smallest circle each
+
+47
+00:02:34,287 --> 00:02:36,672
+of these fits into? Start with a sat nav.
+
+48
+00:02:37,022 --> 00:02:41,918
+It finds a route by following clear steps. So it is AI, but not an LLM.
+
+49
+00:02:42,268 --> 00:02:43,312
+A spam filter?
+
+50
+00:02:43,662 --> 00:02:46,535
+It learned from examples of spam. Machine learning.
+
+51
+00:02:46,885 --> 00:02:48,421
+Face unlock on your phone?
+
+52
+00:02:48,771 --> 00:02:51,522
+Many layers, looking at an image. Deep learning.
+
+53
+00:02:51,872 --> 00:02:53,785
+A made-up picture of a cat in a hat?
+
+54
+00:02:54,135 --> 00:02:58,537
+That is something new, so generative AI. But it is a picture, not text.
+
+55
+00:02:58,887 --> 00:03:02,525
+And a chat assistant? That one is an LLM, right in the middle.
+
+56
+00:03:03,825 --> 00:03:07,485
+Why not use an LLM for everything? Look at a single decision.
+
+57
+00:03:07,835 --> 00:03:10,281
+A rule takes about a millionth of a second,
+
+58
+00:03:10,281 --> 00:03:12,556
+and you can read exactly why it decided.
+
+59
+00:03:12,906 --> 00:03:15,252
+A small model takes about a thousandth of a
+
+60
+00:03:15,252 --> 00:03:17,652
+second, and you can see which facts counted.
+
+61
+00:03:18,002 --> 00:03:21,238
+A network takes a few thousandths, but is hard to explain.
+
+62
+00:03:21,588 --> 00:03:25,464
+An LLM takes one to three seconds. It can explain itself,
+
+63
+00:03:25,464 --> 00:03:28,932
+but that explanation is not always the real reason.
+
+64
+00:03:30,232 --> 00:03:34,041
+Now the money. With a thousand decisions a day, the difference
+
+65
+00:03:34,041 --> 00:03:37,851
+hardly matters. A rule and a small model cost next to nothing.
+
+66
+00:03:38,201 --> 00:03:41,792
+An LLM, at a fifth of a cent per answer, costs two dollars.
+
+67
+00:03:42,142 --> 00:03:46,191
+But a large bank makes a million decisions a day. Watch what happens.
+
+68
+00:03:46,541 --> 00:03:50,815
+The rule is still under one dollar. The small model costs about one
+
+69
+00:03:50,815 --> 00:03:54,706
+dollar. The LLM costs two thousand dollars. Every single day.
+
+70
+00:03:56,006 --> 00:03:58,783
+So good systems do not pick one. They mix them.
+
+71
+00:03:59,133 --> 00:04:01,011
+The rule looks at all one million
+
+72
+00:04:01,011 --> 00:04:03,287
+payments, and sorts out the clear cases.
+
+73
+00:04:03,637 --> 00:04:05,910
+About forty thousand look odd. The small
+
+74
+00:04:05,910 --> 00:04:08,240
+model gives each of those a chance score.
+
+75
+00:04:08,590 --> 00:04:11,780
+And three hundred customers write to the bank. That
+
+76
+00:04:11,780 --> 00:04:14,783
+is language, so the LLM reads and answers those.
+
+77
+00:04:15,133 --> 00:04:17,565
+Each tool does only the work that it is good at.
+
+78
+00:04:18,865 --> 00:04:22,808
+Next time someone at work uses these words, ask one question back.
+
+79
+00:04:23,158 --> 00:04:26,074
+If they say, "we have got AI", ask: which circle?
+
+80
+00:04:26,424 --> 00:04:28,661
+If they say, "the AI decided it", ask:
+
+81
+00:04:28,661 --> 00:04:30,958
+was it a rule, or something it learned?
+
+82
+00:04:31,308 --> 00:04:34,098
+If they say, "we need an LLM for that", ask:
+
+83
+00:04:34,098 --> 00:04:36,507
+is there text going in, or coming out?
+
+84
+00:04:36,857 --> 00:04:40,162
+For example, checking whether two amounts are equal
+
+85
+00:04:40,162 --> 00:04:43,142
+needs a rule, not an LLM. The rule is instant,
+
+86
+00:04:43,142 --> 00:04:46,123
+almost free, and always gives the same answer.
+
+87
+00:04:47,423 --> 00:04:51,733
+One last thing. The borders are not perfectly sharp. Some networks
+
+88
+00:04:51,733 --> 00:04:56,499
+generate, some only choose, and an LLM can also be used just for sorting.
+
+89
+00:04:56,849 --> 00:04:58,836
+The circles tell you where something comes
+
+90
+00:04:58,836 --> 00:05:00,965
+from, not what you are allowed to do with it.
+
+91
+00:05:01,315 --> 00:05:03,833
+So remember the dolls. AI is the goal.
+
+92
+00:05:04,183 --> 00:05:06,135
+Machine learning learns from examples.
+
+93
+00:05:06,485 --> 00:05:07,920
+Deep learning adds layers.
+
+94
+00:05:08,270 --> 00:05:10,269
+Generative AI makes something new.
+
+95
+00:05:10,619 --> 00:05:12,362
+And an LLM does it with text.

@@ -1,0 +1,919 @@
+{
+ "version": 1,
+ "id": "ai-circles",
+ "title": "AI, machine learning or LLM?",
+ "image": "source.png",
+ "theme": "aubergine",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "AI",
+  "machine learning",
+  "deep learning",
+  "generative AI",
+  "LLM",
+  "large language model",
+  "rule",
+  "examples",
+  "layers"
+ ],
+ "graph": {
+  "width": 1010,
+  "height": 830,
+  "edges": [],
+  "groups": [],
+  "nodes": [
+   {
+    "id": "ai",
+    "label": "AI",
+    "x": 65,
+    "y": 98,
+    "w": 256,
+    "h": 256,
+    "kind": "model",
+    "shape": "circle"
+   },
+   {
+    "id": "ml",
+    "label": "Machine learning",
+    "x": 88,
+    "y": 145,
+    "w": 210,
+    "h": 210,
+    "kind": "model",
+    "shape": "circle"
+   },
+   {
+    "id": "dl",
+    "label": "Deep learning",
+    "x": 113,
+    "y": 195,
+    "w": 160,
+    "h": 160,
+    "kind": "model",
+    "shape": "circle"
+   },
+   {
+    "id": "gen",
+    "label": "Generative",
+    "x": 137,
+    "y": 243,
+    "w": 112,
+    "h": 112,
+    "kind": "model",
+    "shape": "circle"
+   },
+   {
+    "id": "llm",
+    "label": "LLM",
+    "x": 161,
+    "y": 291,
+    "w": 64,
+    "h": 64,
+    "kind": "model",
+    "shape": "circle"
+   },
+   {
+    "id": "quiz",
+    "label": "Find the smallest circle",
+    "x": 33,
+    "y": 24,
+    "w": 482,
+    "h": 58,
+    "kind": "data"
+   },
+   {
+    "id": "bank",
+    "label": "All five at one bank",
+    "x": 33,
+    "y": 388,
+    "w": 873,
+    "h": 192,
+    "kind": "data"
+   },
+   {
+    "id": "cost",
+    "label": "What does a day cost?",
+    "x": 33,
+    "y": 606,
+    "w": 873,
+    "h": 208,
+    "kind": "data"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "People say AI, machine learning, deep learning, generative AI and LLM, as if they were all one word."
+    },
+    {
+     "id": "p2",
+     "say": "They are not. Each one is a smaller, more exact part of the one before, like Russian dolls."
+    },
+    {
+     "id": "p3",
+     "say": "In the next few minutes you will learn to tell them apart, and to pick the right one for a problem."
+    }
+   ],
+   "params": {
+    "kicker": "Five words people mix up",
+    "heading": "AI, machine learning\nor LLM?",
+    "words": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "hub": 4,
+    "weights": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "cues": {
+    "arcs": "p2"
+   }
+  },
+  {
+   "id": "source",
+   "type": "diagram",
+   "title": "Your screenshot",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This is the picture we are going to explain."
+    },
+    {
+     "id": "p2",
+     "say": "At its heart are five circles, one inside the other."
+    },
+    {
+     "id": "p3",
+     "say": "The biggest one is AI."
+    },
+    {
+     "id": "p4",
+     "say": "The smallest one, deep inside, is the LLM."
+    },
+    {
+     "id": "p5",
+     "say": "Below that, the same five ideas at work in one bank, and what each of them costs."
+    }
+   ],
+   "params": {
+    "mode": "source"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "quiz"
+     ]
+    },
+    {
+     "do": "clear",
+     "at": "p1+1.2"
+    },
+    {
+     "do": "camera",
+     "at": "p2",
+     "ids": [
+      "ai"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "ai"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+1.2",
+     "ids": [
+      "ml"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+1.9",
+     "ids": [
+      "dl"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+2.6",
+     "ids": [
+      "gen"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "ai"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "llm"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p5",
+     "ids": [
+      "bank",
+      "cost"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p5",
+     "ids": [
+      "bank",
+      "cost"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "def",
+   "type": "rings",
+   "title": "What each circle adds",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Artificial intelligence is the goal: a computer does something we would call clever. It might follow a rule that a person wrote, or it might learn."
+    },
+    {
+     "id": "p2",
+     "say": "Machine learning is one way to get there. Nobody writes the rule. The computer finds it by itself, from examples."
+    },
+    {
+     "id": "p3",
+     "say": "Deep learning is machine learning with many layers of tiny calculators. It also works out for itself what to look at."
+    },
+    {
+     "id": "p4",
+     "say": "Generative AI makes something new, such as a picture, a voice or a text. The circles outside it can simply choose between answers."
+    },
+    {
+     "id": "p5",
+     "say": "And a large language model does that for text, one small piece at a time."
+    },
+    {
+     "id": "p6",
+     "say": "So every LLM is also generative AI, deep learning, machine learning and AI. But most AI in the world is not an LLM."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "steps": [
+     {
+      "at": "p1",
+      "ring": 0,
+      "title": "Artificial intelligence",
+      "text": "The goal: behave cleverly, by a rule or by learning.",
+      "eg": "A chess program, a route planner"
+     },
+     {
+      "at": "p2",
+      "ring": 1,
+      "over": "adds one idea",
+      "title": "Machine learning",
+      "text": "It finds the rule itself, from examples.",
+      "eg": "Your bank noticing an odd payment"
+     },
+     {
+      "at": "p3",
+      "ring": 2,
+      "over": "adds one idea",
+      "title": "Deep learning",
+      "text": "Many layers, and it finds out what to look at.",
+      "eg": "Face unlock, speech to text"
+     },
+     {
+      "at": "p4",
+      "ring": 3,
+      "over": "adds one idea",
+      "title": "Generative AI",
+      "text": "It makes something new, instead of only choosing.",
+      "eg": "A picture, a voice, a text"
+     },
+     {
+      "at": "p5",
+      "ring": 4,
+      "over": "adds one idea",
+      "title": "Large language model",
+      "text": "The same for text, one piece after another.",
+      "eg": "A chat assistant"
+     },
+     {
+      "at": "p6",
+      "ring": -1,
+      "title": "Every LLM is AI. Most AI is not an LLM.",
+      "text": "Moving outwards is always true. Moving inwards is not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "layers",
+   "type": "network",
+   "title": "What are those layers?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us look inside deep learning. Facts about a payment go in, such as the hour, the amount and the shop."
+    },
+    {
+     "id": "p2",
+     "say": "Every line has a strength. The layers combine the facts, and pass the result along."
+    },
+    {
+     "id": "p3",
+     "say": "At the end comes an answer: how unusual is this payment? During training, the strengths are adjusted until the answers match the examples."
+    }
+   ],
+   "params": {
+    "sizes": [
+     3,
+     13,
+     1
+    ],
+    "nodes": [
+     3,
+     13,
+     1
+    ],
+    "labels": [
+     "Facts go in",
+     "Layers combine them",
+     "An answer comes out"
+    ],
+    "notes": [
+     "hour, amount, shop",
+     "strengths are learned",
+     "how unusual is it?"
+    ],
+    "credit": "Simplified network"
+   },
+   "cues": {
+    "input": "p1",
+    "expand": "p2",
+    "output": "p3"
+   }
+  },
+  {
+   "id": "next",
+   "type": "bars",
+   "title": "How an LLM writes",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the smallest circle. Suppose an LLM is writing a letter, and has got as far as: \"Dear customer, we are\"."
+    },
+    {
+     "id": "p2",
+     "say": "It gives every possible next piece of text a score, and turns the scores into probabilities."
+    },
+    {
+     "id": "p3",
+     "say": "It picks a likely one, here \"sorry\". Then it does it all again for the next piece. That is how a whole answer appears."
+    }
+   ],
+   "params": {
+    "heads": [
+     "Score",
+     "Probability"
+    ],
+    "words": [
+     "sorry",
+     "writing",
+     "happy",
+     "unable",
+     "blue"
+    ],
+    "logits": [
+     3.4,
+     2.2,
+     1.6,
+     1.1,
+     0.1
+    ],
+    "credit": "Example scores after \"Dear customer, we are\""
+   },
+   "cues": {
+    "logits": "p1+3",
+    "probs": "p2+2",
+    "pick": "p3"
+   }
+  },
+  {
+   "id": "bank",
+   "type": "rings",
+   "title": "All five at one bank",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "One bank can use all five. The AI circle starts with a plain rule. Same shop, same amount, within ten minutes? Stop the payment."
+    },
+    {
+     "id": "p2",
+     "say": "The machine learning model learned from two thousand past payments which ones were a mistake."
+    },
+    {
+     "id": "p3",
+     "say": "The deep learning network notices unusual card payments, by the hour and the amount."
+    },
+    {
+     "id": "p4",
+     "say": "Generative AI drafts a reply to a complaint."
+    },
+    {
+     "id": "p5",
+     "say": "And the LLM assistant reads what a customer wrote, and answers."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "built": true,
+    "steps": [
+     {
+      "at": "p1",
+      "ring": 0,
+      "over": "AI at the bank",
+      "title": "A written rule",
+      "text": "Same shop, same amount, within 10 minutes? Stop.",
+      "eg": "Somebody wrote that down"
+     },
+     {
+      "at": "p2",
+      "ring": 1,
+      "over": "Machine learning at the bank",
+      "title": "A learned model",
+      "text": "It learned from 2,000 payments which ones were a mistake."
+     },
+     {
+      "at": "p3",
+      "ring": 2,
+      "over": "Deep learning at the bank",
+      "title": "A small network",
+      "text": "It notices unusual card payments, by the hour and the amount."
+     },
+     {
+      "at": "p4",
+      "ring": 3,
+      "over": "Generative AI at the bank",
+      "title": "A draft writer",
+      "text": "It drafts a reply to a complaint."
+     },
+     {
+      "at": "p5",
+      "ring": 4,
+      "over": "LLM at the bank",
+      "title": "An assistant",
+      "text": "It reads a customer's message and answers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "quiz",
+   "type": "rings",
+   "title": "Find the smallest circle",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Your turn. What is the smallest circle each of these fits into? Start with a sat nav."
+    },
+    {
+     "id": "p2",
+     "say": "It finds a route by following clear steps. So it is AI, but not an LLM."
+    },
+    {
+     "id": "p3",
+     "say": "A spam filter?"
+    },
+    {
+     "id": "p4",
+     "say": "It learned from examples of spam. Machine learning."
+    },
+    {
+     "id": "p5",
+     "say": "Face unlock on your phone?"
+    },
+    {
+     "id": "p6",
+     "say": "Many layers, looking at an image. Deep learning."
+    },
+    {
+     "id": "p7",
+     "say": "A made-up picture of a cat in a hat?"
+    },
+    {
+     "id": "p8",
+     "say": "That is something new, so generative AI. But it is a picture, not text."
+    },
+    {
+     "id": "p9",
+     "say": "And a chat assistant? That one is an LLM, right in the middle."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "built": true,
+    "drops": [
+     {
+      "at": "p1+4",
+      "settle": "p2",
+      "label": "Sat nav",
+      "ring": 0
+     },
+     {
+      "at": "p3",
+      "settle": "p4",
+      "label": "Spam filter",
+      "ring": 1
+     },
+     {
+      "at": "p5",
+      "settle": "p6",
+      "label": "Face unlock",
+      "ring": 2
+     },
+     {
+      "at": "p7",
+      "settle": "p8",
+      "label": "Picture of a cat in a hat",
+      "ring": 3
+     },
+     {
+      "at": "p9",
+      "settle": "p9+1.2",
+      "label": "Chat assistant",
+      "ring": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "speed",
+   "type": "list",
+   "title": "What does one decision take?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Why not use an LLM for everything? Look at a single decision."
+    },
+    {
+     "id": "p2",
+     "say": "A rule takes about a millionth of a second, and you can read exactly why it decided."
+    },
+    {
+     "id": "p3",
+     "say": "A small model takes about a thousandth of a second, and you can see which facts counted."
+    },
+    {
+     "id": "p4",
+     "say": "A network takes a few thousandths, but is hard to explain."
+    },
+    {
+     "id": "p5",
+     "say": "An LLM takes one to three seconds. It can explain itself, but that explanation is not always the real reason."
+    }
+   ],
+   "params": {
+    "credit": "Rough figures from the screenshot",
+    "items": [
+     {
+      "at": "p2",
+      "big": "A rule",
+      "text": "About 0.000001 seconds. You can read why."
+     },
+     {
+      "at": "p3",
+      "big": "A small model",
+      "text": "About 0.001 seconds. You can see which facts counted."
+     },
+     {
+      "at": "p4",
+      "big": "A network",
+      "text": "A few thousandths of a second. Hard to explain."
+     },
+     {
+      "at": "p5",
+      "big": "An LLM",
+      "text": "1 to 3 seconds. Its explanation is not always the real reason."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cost",
+   "type": "compare",
+   "title": "What does a day cost?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the money. With a thousand decisions a day, the difference hardly matters. A rule and a small model cost next to nothing."
+    },
+    {
+     "id": "p2",
+     "say": "An LLM, at a fifth of a cent per answer, costs two dollars."
+    },
+    {
+     "id": "p3",
+     "say": "But a large bank makes a million decisions a day. Watch what happens."
+    },
+    {
+     "id": "p4",
+     "say": "The rule is still under one dollar. The small model costs about one dollar. The LLM costs two thousand dollars. Every single day."
+    }
+   ],
+   "params": {
+    "unit": "decisions a day",
+    "credit": "Invented prices, but the gap is real",
+    "counts": [
+     {
+      "at": "p1",
+      "n": 1000
+     },
+     {
+      "at": "p3+2",
+      "n": 1000000
+     }
+    ],
+    "rows": [
+     {
+      "at": "p1+4",
+      "label": "A rule",
+      "rate": 1e-7
+     },
+     {
+      "at": "p1+4.6",
+      "label": "A small model",
+      "rate": 0.000001
+     },
+     {
+      "at": "p2",
+      "label": "An LLM",
+      "rate": 0.002
+     }
+    ],
+    "note": "LLM: 1,000,000 answers at $0.002 each"
+   },
+   "cues": {
+    "note": "p4"
+   }
+  },
+  {
+   "id": "mix",
+   "type": "lanes",
+   "title": "Good systems mix them",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So good systems do not pick one. They mix them."
+    },
+    {
+     "id": "p2",
+     "say": "The rule looks at all one million payments, and sorts out the clear cases."
+    },
+    {
+     "id": "p3",
+     "say": "About forty thousand look odd. The small model gives each of those a chance score."
+    },
+    {
+     "id": "p4",
+     "say": "And three hundred customers write to the bank. That is language, so the LLM reads and answers those."
+    },
+    {
+     "id": "p5",
+     "say": "Each tool does only the work that it is good at."
+    }
+   ],
+   "params": {
+    "credit": "Dots are not to scale",
+    "lanes": [
+     {
+      "at": "p2",
+      "n": 1000000,
+      "what": "payments a day",
+      "who": "A rule",
+      "does": "Checks every one and settles the clear cases"
+     },
+     {
+      "at": "p3",
+      "n": 40000,
+      "what": "look odd",
+      "who": "Small model",
+      "does": "Scores how likely each is to be a problem"
+     },
+     {
+      "at": "p4",
+      "n": 300,
+      "what": "customers write",
+      "who": "LLM",
+      "does": "Reads the message and answers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ask",
+   "type": "list",
+   "title": "Three questions to ask back",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Next time someone at work uses these words, ask one question back."
+    },
+    {
+     "id": "p2",
+     "say": "If they say, \"we have got AI\", ask: which circle?"
+    },
+    {
+     "id": "p3",
+     "say": "If they say, \"the AI decided it\", ask: was it a rule, or something it learned?"
+    },
+    {
+     "id": "p4",
+     "say": "If they say, \"we need an LLM for that\", ask: is there text going in, or coming out?"
+    },
+    {
+     "id": "p5",
+     "say": "For example, checking whether two amounts are equal needs a rule, not an LLM. The rule is instant, almost free, and always gives the same answer."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "“We’ve got AI”",
+      "text": "Which circle?"
+     },
+     {
+      "at": "p3",
+      "big": "“The AI decided it”",
+      "text": "A rule, or something learned?"
+     },
+     {
+      "at": "p4",
+      "big": "“We need an LLM”",
+      "text": "Is there text going in or coming out?"
+     },
+     {
+      "at": "p5",
+      "big": "Are they equal?",
+      "text": "Comparing two amounts: use a rule, not an LLM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "rings",
+   "title": "Summary",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "One last thing. The borders are not perfectly sharp. Some networks generate, some only choose, and an LLM can also be used just for sorting."
+    },
+    {
+     "id": "p2",
+     "say": "The circles tell you where something comes from, not what you are allowed to do with it."
+    },
+    {
+     "id": "p3",
+     "say": "So remember the dolls. AI is the goal."
+    },
+    {
+     "id": "p4",
+     "say": "Machine learning learns from examples."
+    },
+    {
+     "id": "p5",
+     "say": "Deep learning adds layers."
+    },
+    {
+     "id": "p6",
+     "say": "Generative AI makes something new."
+    },
+    {
+     "id": "p7",
+     "say": "And an LLM does it with text."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "built": true,
+    "steps": [
+     {
+      "at": "p1",
+      "ring": -1,
+      "title": "The borders are not sharp",
+      "text": "Some networks generate, some only choose. An LLM can also just sort."
+     },
+     {
+      "at": "p2",
+      "ring": -1,
+      "title": "Where it comes from",
+      "text": "Not what you are allowed to do with it."
+     },
+     {
+      "at": "p3",
+      "ring": 0,
+      "title": "AI",
+      "text": "The goal"
+     },
+     {
+      "at": "p4",
+      "ring": 1,
+      "title": "Machine learning",
+      "text": "Learns from examples"
+     },
+     {
+      "at": "p5",
+      "ring": 2,
+      "title": "Deep learning",
+      "text": "Adds many layers"
+     },
+     {
+      "at": "p6",
+      "ring": 3,
+      "title": "Generative AI",
+      "text": "Makes something new"
+     },
+     {
+      "at": "p7",
+      "ring": 4,
+      "title": "LLM",
+      "text": "Does it with text"
+     }
+    ]
+   }
+  }
+ ]
+}

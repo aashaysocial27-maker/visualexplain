@@ -39,8 +39,13 @@ export const REGISTRY = {
   stack: { about: '3D stack of identical layers with data rising through it', cues: ['build', 'pass', 'note'], need: ['count'] },
   mask: { about: 'Causal mask over attention scores', cues: ['grid', 'mask', 'softmax'], need: ['words', 'scores'] },
   bars: { about: 'Logits turned into probabilities', cues: ['logits', 'probs', 'pick'], need: ['words', 'logits'] },
+  rings: { about: 'Nested circles: explain each one, or drop examples into them', cues: [], need: ['rings'] },
+  compare: { about: 'Totals computed from a price per item as the volume grows', cues: ['note'], need: ['rows', 'counts', 'unit'] },
+  lanes: { about: 'Who handles what: streams of different volume into different handlers', cues: [], need: ['lanes'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
+/** Everything inside params that starts on a narration phrase. */
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -64,7 +69,7 @@ export function validate(p) {
     for (const k of R.need) if (s.params?.[k] === undefined) e(`${w}: missing parameter "${k}"`);
     for (const k of R.data || []) if (!p.data?.[k]) e(`${w}: project.data.${k} is required`);
     for (const [k, c] of Object.entries(s.cues || {})) { if (!R.cues.includes(k)) e(`${w}: unknown cue "${k}"`); cue(c, `cue ${k}`); }
-    for (const it of [...(s.params?.items || []), ...(s.params?.parts || []).flatMap(q => [q, ...(q.frac || []).flat()])]) if (it.at) cue(it.at, 'item');
+    for (const it of timed(s.params)) { if (it.at) cue(it.at, 'item'); if (it.settle) cue(it.settle, 'item'); if (s.type === 'rings' && it.ring !== undefined && !(it.ring >= -1 && it.ring < s.params.rings?.length)) e(`${w}: ring ${it.ring} does not exist`); }
     for (const a of s.actions || []) {
       if (!ACTIONS.includes(a.do)) e(`${w}: unknown action "${a.do}"`);
       cue(a.at, `action ${a.do}`);
