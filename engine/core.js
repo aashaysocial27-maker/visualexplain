@@ -25,6 +25,18 @@ export function derive(data) {
   return { tokens: data.tokens, E: data.E, P, X, WQ: data.WQ, WK: data.WK, WV: data.WV, ...(data.WQ && { Q: matmul(X, data.WQ), K: matmul(X, data.WK), V: matmul(X, data.WV) }) };
 }
 
+// ---- route maps: project.data.map = {start:'6:18', from, to, nodes:[{id,label,x,y}], roads:[{a,b,min,now?,toll?}]} ----
+export const clock = (start, m) => { const [h, q] = start.split(':').map(Number), t = h * 60 + q + Math.round(m); return `${Math.floor(t / 60) % 24}:${String(t % 60).padStart(2, '0')}`; };
+export const road = (M, a, b) => M.roads.find(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
+/** Total minutes and toll of a path. now = use current traffic instead of the forecast. */
+export function drive(M, path, now = false) { let minutes = 0, toll = 0; const stops = [0]; for (let i = 1; i < path.length; i++) { const r = road(M, path[i - 1], path[i]); minutes += now ? r.now ?? r.min : r.min; toll += r.toll || 0; stops.push(minutes); } return { minutes, toll, stops }; }
+/** Fastest way from M.from to M.to, never using toll roads unless allowed. */
+export function fastest(M, { tolls = false, now = false } = {}) {
+  const at = { [M.from]: 0 }, prev = {}, done = new Set();
+  for (;;) { const u = Object.keys(at).filter(k => !done.has(k)).sort((a, b) => at[a] - at[b])[0]; if (!u) break; done.add(u); for (const r of M.roads) if ((r.a === u || r.b === u) && (tolls || !r.toll)) { const v = r.a === u ? r.b : r.a, d = at[u] + (now ? r.now ?? r.min : r.min); if (!(v in at) || d < at[v]) { at[v] = d; prev[v] = u; } } }
+  if (!(M.to in at)) return null; const path = [M.to]; while (path[0] !== M.from) path.unshift(prev[path[0]]); return { path, at, minutes: at[M.to] };
+}
+
 // ---- registry: what a storyboard is allowed to ask for ----
 export const REGISTRY = {
   title: { about: 'Opening card with attention arcs over a sentence', cues: ['arcs'], need: ['heading', 'words'] },
@@ -41,11 +53,14 @@ export const REGISTRY = {
   bars: { about: 'Logits turned into probabilities', cues: ['logits', 'probs', 'pick'], need: ['words', 'logits'] },
   rings: { about: 'Nested circles: explain each one, or drop examples into them', cues: [], need: ['rings'] },
   compare: { about: 'Totals computed from a price per item as the volume grows', cues: ['note'], need: ['rows', 'counts', 'unit'] },
+  routes: { about: 'Road map: remove forbidden roads, forecast traffic, run a real search, compare routes', cues: ['remove', 'forecast', 'explore', 'best'], need: [], data: ['map'] },
+  pipeline: { about: 'Stages in a row; each hands its output to the next', cues: [], need: ['stages'] },
+  extract: { about: 'Phrases in a sentence linked to fields, sources or checks', cues: [], need: ['sentence', 'fields'] },
   lanes: { about: 'Who handles what: streams of different volume into different handlers', cues: [], need: ['lanes'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
-export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -70,6 +85,8 @@ export function validate(p) {
     for (const k of R.data || []) if (!p.data?.[k]) e(`${w}: project.data.${k} is required`);
     for (const [k, c] of Object.entries(s.cues || {})) { if (!R.cues.includes(k)) e(`${w}: unknown cue "${k}"`); cue(c, `cue ${k}`); }
     for (const it of timed(s.params)) { if (it.at) cue(it.at, 'item'); if (it.settle) cue(it.settle, 'item'); if (s.type === 'rings' && it.ring !== undefined && !(it.ring >= -1 && it.ring < s.params.rings?.length)) e(`${w}: ring ${it.ring} does not exist`); }
+    if (s.type === 'routes' && p.data?.map) { const M = p.data.map, has = i => M.nodes?.some(n => n.id === i); if (!has(M.from) || !has(M.to) || M.roads.some(r => !has(r.a) || !has(r.b) || !(r.min > 0))) e(`${w}: the road map has a missing place or time`); else if (!fastest(M)) e(`${w}: no allowed route reaches the destination`); for (const r of s.params?.rows || []) if (!r.path || r.path.some((x, i) => i && !road(M, r.path[i - 1], x))) e(`${w}: route ${r.path} uses a road that does not exist`); }
+    if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);
     for (const a of s.actions || []) {
       if (!ACTIONS.includes(a.do)) e(`${w}: unknown action "${a.do}"`);
       cue(a.at, `action ${a.do}`);

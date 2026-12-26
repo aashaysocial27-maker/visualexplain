@@ -1,0 +1,1060 @@
+{
+ "version": 1,
+ "id": "route-planner",
+ "title": "Who should pick the route?",
+ "image": "source.png",
+ "theme": "petrol",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "language model",
+  "rule",
+  "hard rule",
+  "rules",
+  "forecast",
+  "search",
+  "A star",
+  "toll",
+  "tolls",
+  "goal",
+  "deadline",
+  "pipeline"
+ ],
+ "graph": {
+  "width": 1063,
+  "height": 746,
+  "edges": [],
+  "groups": [],
+  "nodes": [
+   {
+    "id": "q",
+    "label": "The question",
+    "x": 84,
+    "y": 8,
+    "w": 850,
+    "h": 46,
+    "kind": "data"
+   },
+   {
+    "id": "pipe",
+    "label": "The pipeline",
+    "x": 193,
+    "y": 98,
+    "w": 848,
+    "h": 34,
+    "kind": "data"
+   },
+   {
+    "id": "map",
+    "label": "The road map",
+    "x": 250,
+    "y": 143,
+    "w": 360,
+    "h": 143,
+    "kind": "data"
+   },
+   {
+    "id": "table",
+    "label": "Route table",
+    "x": 738,
+    "y": 136,
+    "w": 234,
+    "h": 84,
+    "kind": "data"
+   },
+   {
+    "id": "form",
+    "label": "The form",
+    "x": 195,
+    "y": 290,
+    "w": 410,
+    "h": 50,
+    "kind": "data"
+   },
+   {
+    "id": "answer",
+    "label": "The answer",
+    "x": 609,
+    "y": 290,
+    "w": 431,
+    "h": 66,
+    "kind": "data"
+   },
+   {
+    "id": "whatif",
+    "label": "What if",
+    "x": 438,
+    "y": 362,
+    "w": 362,
+    "h": 64,
+    "kind": "data"
+   },
+   {
+    "id": "steps",
+    "label": "Step by step",
+    "x": 22,
+    "y": 439,
+    "w": 1022,
+    "h": 98,
+    "kind": "data"
+   },
+   {
+    "id": "why",
+    "label": "Keep asking why",
+    "x": 22,
+    "y": 541,
+    "w": 293,
+    "h": 112,
+    "kind": "data"
+   },
+   {
+    "id": "wrong",
+    "label": "When it goes wrong",
+    "x": 320,
+    "y": 541,
+    "w": 238,
+    "h": 112,
+    "kind": "data"
+   },
+   {
+    "id": "who",
+    "label": "Which part does what",
+    "x": 563,
+    "y": 541,
+    "w": 240,
+    "h": 112,
+    "kind": "data"
+   },
+   {
+    "id": "late",
+    "label": "No toll-free route in time",
+    "x": 808,
+    "y": 541,
+    "w": 238,
+    "h": 112,
+    "kind": "data"
+   },
+   {
+    "id": "say",
+    "label": "Say it in 30 seconds",
+    "x": 22,
+    "y": 658,
+    "w": 408,
+    "h": 76,
+    "kind": "data"
+   },
+   {
+    "id": "follow",
+    "label": "Likely follow-up",
+    "x": 436,
+    "y": 658,
+    "w": 323,
+    "h": 76,
+    "kind": "data"
+   },
+   {
+    "id": "mistake",
+    "label": "Mistake to avoid",
+    "x": 765,
+    "y": 658,
+    "w": 281,
+    "h": 76,
+    "kind": "data"
+   }
+  ]
+ },
+ "data": {
+  "map": {
+   "start": "6:18",
+   "from": "H",
+   "to": "F",
+   "currency": "₹",
+   "nodes": [
+    {
+     "id": "H",
+     "label": "home",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "A",
+     "label": "bridge",
+     "x": 0.32,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "market",
+     "x": 0.32,
+     "y": 1
+    },
+    {
+     "id": "C",
+     "label": "ring road",
+     "x": 0.7,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "label": "park",
+     "x": 0.7,
+     "y": 1
+    },
+    {
+     "id": "F",
+     "label": "airport",
+     "x": 1,
+     "y": 0.5
+    }
+   ],
+   "roads": [
+    {
+     "a": "H",
+     "b": "A",
+     "min": 10
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "min": 33,
+     "now": 8
+    },
+    {
+     "a": "C",
+     "b": "F",
+     "min": 9
+    },
+    {
+     "a": "H",
+     "b": "B",
+     "min": 12
+    },
+    {
+     "a": "B",
+     "b": "D",
+     "min": 18
+    },
+    {
+     "a": "D",
+     "b": "F",
+     "min": 16
+    },
+    {
+     "a": "A",
+     "b": "D",
+     "min": 23,
+     "dx": 55,
+     "dy": 80
+    },
+    {
+     "a": "H",
+     "b": "F",
+     "min": 37,
+     "toll": 110,
+     "name": "motorway",
+     "dx": -150
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Imagine a traveller types this into an app: find me the fastest route to the airport, but avoid tolls and heavy traffic."
+    },
+    {
+     "id": "p2",
+     "say": "It is tempting to just ask a language model. But it would happily invent a road, or a time."
+    },
+    {
+     "id": "p3",
+     "say": "So how do you build a system that understands the wish, finds the right route, and explains it truthfully?"
+    }
+   ],
+   "params": {
+    "kicker": "AI system design",
+    "heading": "Who should\npick the route?",
+    "words": [
+     "“Fastest",
+     "route",
+     "to",
+     "the",
+     "airport,",
+     "but",
+     "avoid",
+     "tolls",
+     "and",
+     "traffic.”"
+    ],
+    "hub": 4,
+    "gap": 18
+   }
+  },
+  {
+   "id": "source",
+   "type": "diagram",
+   "title": "Your screenshot",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the full design on one page."
+    },
+    {
+     "id": "p2",
+     "say": "Along the top is a pipeline, from the sentence to the answer."
+    },
+    {
+     "id": "p3",
+     "say": "In the middle is a small road map, and the routes it offers."
+    },
+    {
+     "id": "p4",
+     "say": "Below are the form the computer works with, the answer it gives, and what to do when things change."
+    },
+    {
+     "id": "p5",
+     "say": "And at the bottom are the reasons, and the mistakes to avoid. Let us walk through it."
+    }
+   ],
+   "params": {
+    "mode": "source"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "q"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "pipe"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p2",
+     "ids": [
+      "pipe",
+      "map"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "map",
+      "table"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p3",
+     "ids": [
+      "map",
+      "table"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "form",
+      "answer",
+      "whatif"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p4",
+     "ids": [
+      "form",
+      "answer",
+      "whatif"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p5",
+     "ids": [
+      "steps",
+      "why",
+      "wrong",
+      "who",
+      "late",
+      "say",
+      "follow",
+      "mistake"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p5",
+     "ids": [
+      "steps",
+      "say",
+      "mistake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pipe",
+   "type": "pipeline",
+   "title": "The whole system",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The language model goes first. It turns the sentence into a form with fixed fields."
+    },
+    {
+     "id": "p2",
+     "say": "Then plain rules delete every road that is forbidden."
+    },
+    {
+     "id": "p3",
+     "say": "A forecast works out how long each road will take when you actually get there."
+    },
+    {
+     "id": "p4",
+     "say": "A search finds the three best routes. It is exact, and takes milliseconds."
+    },
+    {
+     "id": "p5",
+     "say": "Ordinary code then checks them. Is the flight still reachable? Is there really no toll?"
+    },
+    {
+     "id": "p6",
+     "say": "Finally the language model comes back, and explains the result in friendly words."
+    },
+    {
+     "id": "p7",
+     "say": "Notice the pattern. The language model works at both ends. Everything in between is calculated."
+    }
+   ],
+   "params": {
+    "stages": [
+     {
+      "at": "p1",
+      "who": "LLM",
+      "does": "sentence to form",
+      "c": "att",
+      "title": "Understand the wish",
+      "why": "People speak freely. After this step, nobody has to interpret language any more.",
+      "out": [
+       "goal: shortest time",
+       "toll: not allowed",
+       "traffic: avoid"
+      ]
+     },
+     {
+      "at": "p2",
+      "who": "Rules",
+      "does": "delete toll roads",
+      "c": "emb",
+      "title": "Remove what is forbidden",
+      "why": "What is not on the map cannot be suggested by mistake.",
+      "out": [
+       "motorway: removed"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "Forecast",
+      "does": "time per road",
+      "c": "ff",
+      "title": "Predict, do not just measure",
+      "why": "Now's traffic is no use to you if you arrive later.",
+      "out": [
+       "ring road now: 8 min",
+       "ring road at 6:28: 33 min"
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Search",
+      "does": "3 best routes",
+      "c": "ff",
+      "title": "Find the shortest way",
+      "why": "Exact and fast. A language model would be guessing.",
+      "out": [
+       "1. market, park",
+       "2. bridge, park",
+       "3. bridge, ring road"
+      ]
+     },
+     {
+      "at": "p5",
+      "who": "Check",
+      "does": "flight? toll?",
+      "c": "out",
+      "title": "Check with ordinary code",
+      "why": "Rules and deadlines are tested, not trusted.",
+      "out": [
+       "arrives before 7:15?  yes",
+       "toll paid?            no"
+      ]
+     },
+     {
+      "at": "p6",
+      "who": "LLM",
+      "does": "explain",
+      "c": "att",
+      "title": "Say it nicely",
+      "why": "It may only use numbers it was given.",
+      "out": [
+       "\"Via market and park:",
+       " 46 minutes, no tolls.\""
+      ]
+     }
+    ],
+    "credit": "Invented example numbers"
+   }
+  },
+  {
+   "id": "form",
+   "type": "extract",
+   "title": "From a sentence to a form",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us look at the first step more closely. What did the traveller really ask for?"
+    },
+    {
+     "id": "p2",
+     "say": "Fastest is the goal. It is what we want to make as small as possible."
+    },
+    {
+     "id": "p3",
+     "say": "Avoid tolls is a hard rule. It must never be broken."
+    },
+    {
+     "id": "p4",
+     "say": "Heavy traffic is softer. Avoid it as far as possible."
+    },
+    {
+     "id": "p5",
+     "say": "And there is a hidden wish. Airport usually means a flight. Here boarding ends at a quarter past seven, and being late costs far more than any toll."
+    }
+   ],
+   "params": {
+    "sentence": "“Find me the fastest route to the airport, but avoid tolls and roads with heavy traffic.”",
+    "heads": [
+     "What it is",
+     "What the form says",
+     "How strict"
+    ],
+    "credit": "Invented example numbers",
+    "fields": [
+     {
+      "at": "p2",
+      "span": "fastest",
+      "key": "Goal",
+      "value": "shortest travel time",
+      "tag": "make it small",
+      "c": "emb"
+     },
+     {
+      "at": "p3",
+      "span": "avoid tolls",
+      "key": "Hard rule",
+      "value": "toll = not allowed",
+      "tag": "never break it",
+      "c": "out"
+     },
+     {
+      "at": "p4",
+      "span": "heavy traffic",
+      "key": "Soft wish",
+      "value": "traffic = avoid",
+      "tag": "as far as possible",
+      "c": "ff"
+     },
+     {
+      "at": "p5",
+      "span": "airport",
+      "key": "Hidden deadline",
+      "value": "boarding ends at 7:15",
+      "tag": "not said, so worth checking",
+      "c": "att"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prep",
+   "type": "routes",
+   "title": "Prepare the map",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is a tiny map. The dots are places, and the lines are roads, with their driving times. It is 6:18 in the morning."
+    },
+    {
+     "id": "p2",
+     "say": "First, the rule. The motorway costs a toll, so it is taken off the map before the search even starts."
+    },
+    {
+     "id": "p3",
+     "say": "Why not just give tolls a big penalty? Because if every other road were bad enough, the toll road would win after all. A rule is not a preference."
+    },
+    {
+     "id": "p4",
+     "say": "Next, the forecast. Right now the ring road takes only eight minutes. It looks perfect."
+    },
+    {
+     "id": "p5",
+     "say": "But you only reach it at 6:28, and by then it is predicted to take thirty three minutes."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers",
+    "steps": [
+     {
+      "at": "p1",
+      "title": "It is 6:18",
+      "text": "Every line is a road with its driving time."
+     },
+     {
+      "at": "p2",
+      "title": "Rule: no tolls",
+      "text": "The motorway leaves the map.",
+      "c": "att"
+     },
+     {
+      "at": "p3",
+      "title": "A rule, not a penalty",
+      "text": "A penalty can be outweighed. A deleted road cannot.",
+      "c": "att"
+     },
+     {
+      "at": "p4",
+      "title": "The ring road now",
+      "text": "Only 8 minutes. Tempting."
+     },
+     {
+      "at": "p5",
+      "title": "The ring road on arrival",
+      "text": "You are there at 6:28. By then it is full.",
+      "c": "out"
+     }
+    ]
+   },
+   "cues": {
+    "remove": "p2",
+    "forecast": "p5+1"
+   }
+  },
+  {
+   "id": "search",
+   "type": "routes",
+   "title": "Search the map",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the search. Imagine setting off along every allowed road at the same time, and watching the clock."
+    },
+    {
+     "id": "p2",
+     "say": "The first time anyone reaches the airport, we have found the fastest way."
+    },
+    {
+     "id": "p3",
+     "say": "It goes through the market and the park. Forty six minutes, arriving at 7:04."
+    },
+    {
+     "id": "p4",
+     "say": "Real systems use a method called A star. It gives the same answer, but tries the roads that lead towards the goal first, so it has less to explore."
+    }
+   ],
+   "params": {
+    "seconds": 9,
+    "credit": "Invented example numbers",
+    "start": [
+     "remove",
+     "forecast"
+    ],
+    "steps": [
+     {
+      "at": "p1",
+      "title": "Try every allowed road",
+      "text": "The blue lines grow at real driving speed.",
+      "c": "ff"
+     },
+     {
+      "at": "p3",
+      "title": "Fastest: 46 minutes",
+      "text": "Home, market, park, airport.",
+      "c": "emb"
+     },
+     {
+      "at": "p4",
+      "title": "A* search",
+      "text": "Same answer, less exploring, because it heads for the goal.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {
+    "explore": "p1+1.5",
+    "best": "p3"
+   }
+  },
+  {
+   "id": "table",
+   "type": "routes",
+   "title": "Compare the routes",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So these are the options. Market and park takes forty six minutes, with no toll. This is the best allowed route."
+    },
+    {
+     "id": "p2",
+     "say": "Bridge and park is close behind, with forty nine."
+    },
+    {
+     "id": "p3",
+     "say": "The ring road would be twenty seven minutes with traffic as it is now. With the forecast, it is fifty two."
+    },
+    {
+     "id": "p4",
+     "say": "And the motorway? Thirty seven minutes, for a hundred and ten rupees. It is not allowed, but we still mention it."
+    },
+    {
+     "id": "p5",
+     "say": "The wish to avoid tolls costs nine minutes. The traveller should know that, and decide, instead of finding out too late."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers",
+    "start": [
+     "remove",
+     "forecast"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "path": [
+       "H",
+       "B",
+       "D",
+       "F"
+      ],
+      "tag": "best allowed route"
+     },
+     {
+      "at": "p2",
+      "path": [
+       "H",
+       "A",
+       "D",
+       "F"
+      ],
+      "tag": "second"
+     },
+     {
+      "at": "p3",
+      "path": [
+       "H",
+       "A",
+       "C",
+       "F"
+      ],
+      "tag": "only looks good now"
+     },
+     {
+      "at": "p4",
+      "path": [
+       "H",
+       "F"
+      ],
+      "label": "motorway",
+      "tag": "not allowed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "verify",
+   "type": "extract",
+   "title": "Explain, then check",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the language model writes the answer. But before it is sent, code checks every number in it."
+    },
+    {
+     "id": "p2",
+     "say": "Forty six minutes? Yes, that came from the search."
+    },
+    {
+     "id": "p3",
+     "say": "Four minutes past seven? Six eighteen, plus forty six minutes. Correct."
+    },
+    {
+     "id": "p4",
+     "say": "A hundred and ten rupees? That is stored with the motorway."
+    },
+    {
+     "id": "p5",
+     "say": "Nine minutes quicker? Forty six minus thirty seven. Correct."
+    },
+    {
+     "id": "p6",
+     "say": "If any number were not in the results, the text would be written again."
+    }
+   ],
+   "params": {
+    "sentence": "“Via market and park: 46 minutes, you would be there at 7:04. No tolls. The motorway (toll ₹110) would be 9 minutes quicker.”",
+    "heads": [
+     "In the text",
+     "Where it comes from",
+     "Check"
+    ],
+    "credit": "Invented example numbers",
+    "fields": [
+     {
+      "at": "p2",
+      "span": "46 minutes",
+      "key": "46 minutes",
+      "value": "result of the search",
+      "tag": "matches",
+      "c": "emb"
+     },
+     {
+      "at": "p3",
+      "span": "7:04",
+      "key": "7:04",
+      "value": "6:18 plus 46 minutes",
+      "tag": "matches",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "span": "₹110",
+      "key": "₹110",
+      "value": "stored with the motorway",
+      "tag": "matches",
+      "c": "att"
+     },
+     {
+      "at": "p5",
+      "span": "9 minutes",
+      "key": "9 minutes",
+      "value": "46 minus 37",
+      "tag": "matches",
+      "c": "out"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wrong",
+   "type": "list",
+   "title": "What goes wrong without this",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "What happens if you skip these steps?"
+    },
+    {
+     "id": "p2",
+     "say": "If the model names the route itself, it can suggest a road that is closed. Take routes only from the map."
+    },
+    {
+     "id": "p3",
+     "say": "If you use the traffic of right now, the road can be full when you arrive. Use the forecast."
+    },
+    {
+     "id": "p4",
+     "say": "And if the model does the sums, the saving in the text can be wrong. Give it the numbers, and check them."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Closed road",
+      "text": "The model made up the route. Fix: only use roads from the map."
+     },
+     {
+      "at": "p3",
+      "big": "Full on arrival",
+      "text": "It used traffic from now. Fix: forecast by arrival time."
+     },
+     {
+      "at": "p4",
+      "big": "Wrong saving",
+      "text": "The model did the sum. Fix: give it the numbers, then check."
+     }
+    ]
+   }
+  },
+  {
+   "id": "late",
+   "type": "list",
+   "title": "When no toll-free route is in time",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the hard case. Suppose that on another morning, the toll-free route arrives at 7:31. But boarding ends at 7:15."
+    },
+    {
+     "id": "p2",
+     "say": "With one toll, you would be there at 7:04."
+    },
+    {
+     "id": "p3",
+     "say": "Now two wishes clash: no tolls, and catching the flight."
+    },
+    {
+     "id": "p4",
+     "say": "Do not break the rule in secret, and do not hide the problem. Show both options, and ask one question."
+    }
+   ],
+   "params": {
+    "credit": "Another morning, other example numbers",
+    "items": [
+     {
+      "at": "p1+3",
+      "big": "No tolls: 7:31",
+      "text": "Too late. Boarding ends at 7:15."
+     },
+     {
+      "at": "p2",
+      "big": "One toll: 7:04",
+      "text": "In time, for ₹110."
+     },
+     {
+      "at": "p4",
+      "big": "So ask",
+      "text": "“Without tolls you would miss boarding. Shall I take the toll road?”"
+     }
+    ]
+   }
+  },
+  {
+   "id": "change",
+   "type": "list",
+   "title": "When things change on the way",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "And the trip is not over when the answer is sent."
+    },
+    {
+     "id": "p2",
+     "say": "If a road closes, search again from where the car is now. But only speak up if it changes the trip by three minutes or more."
+    },
+    {
+     "id": "p3",
+     "say": "If the map service does not answer, use the last known times, and say how old they are. Never make something up."
+    },
+    {
+     "id": "p4",
+     "say": "And if the traveller says, \"take the pretty way\", ask what they mean, or make an offer."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Road closed",
+      "text": "Search again from here. Speak only if it matters: 3 minutes or more."
+     },
+     {
+      "at": "p3",
+      "big": "No map data",
+      "text": "Use the last known times and say “as of 6:05”."
+     },
+     {
+      "at": "p4",
+      "big": "“The pretty way”",
+      "text": "Offer: “Along the river, 6 minutes longer?”"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "list",
+   "title": "Say it in 30 seconds",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "If someone asks you this in an interview, here is the short answer."
+    },
+    {
+     "id": "p2",
+     "say": "Use the language model only to understand the wish, and to explain the result."
+    },
+    {
+     "id": "p3",
+     "say": "Let rules, a forecast and a search do the deciding, using travel times for when you actually arrive."
+    },
+    {
+     "id": "p4",
+     "say": "When wishes clash, show the options, and let the person choose."
+    },
+    {
+     "id": "p5",
+     "say": "And check every number before you say it. Understand, calculate, check, explain."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Understand",
+      "text": "The LLM turns the sentence into a form"
+     },
+     {
+      "at": "p3",
+      "big": "Calculate",
+      "text": "Rules, forecast and search find the route"
+     },
+     {
+      "at": "p4",
+      "big": "Offer",
+      "text": "Clashing wishes: show the options and ask"
+     },
+     {
+      "at": "p5",
+      "big": "Check, explain",
+      "text": "Only numbers that came from the results"
+     }
+    ]
+   }
+  }
+ ]
+}
