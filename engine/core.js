@@ -3,7 +3,16 @@
 export const size = p => p.format === 'tall' ? [1080, 1920] : [1920, 1080];
 export const W = 1920, H = 1080, LEAD = 0.6, TAIL = 0.7, PAUSE = 0.35;
 
+/** Presenter moods: brow height, inner-brow lift, eye opening, smile, gaze, head tilt, blush. */
+export const MOODS = {
+  happy: { brow: 6, inner: 0, eye: .92, smile: 1, lookX: 0, lookY: 0, tilt: -.03, cheek: 1 },
+  surprised: { brow: 26, inner: 4, eye: 1.28, smile: .05, lookX: 0, lookY: 0, tilt: 0, cheek: 0 },
+  worried: { brow: 6, inner: 17, eye: .95, smile: -.8, lookX: -.25, lookY: .2, tilt: .07, cheek: 0 },
+  thinking: { brow: 12, inner: -5, eye: .85, smile: .1, lookX: .75, lookY: -.7, tilt: .08, cheek: 0 },
+  confident: { brow: 8, inner: -7, eye: .95, smile: .9, lookX: 0, lookY: 0, tilt: -.05, cheek: .6 },
+};
 export const THEMES = {
+  coffee: { bg: '#ffffff', bg2: '#f3ece4', panel: '#fbf7f2', line: '#b9a696', text: '#2b1d14', mute: '#75614f', att: '#a8602a', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', dark: '#ffffff' },
   petrol: { bg: '#0c1a1f', bg2: '#12272e', panel: '#17313a', line: '#48666f', text: '#f4efe4', mute: '#9fb4b8', att: '#ffb454', ff: '#86c5ff', norm: '#d9c9a3', emb: '#7fdcbc', out: '#ff8370', dark: '#0c1a1f' },
   aubergine: { bg: '#1b1424', bg2: '#271c34', panel: '#332544', line: '#6b5a80', text: '#f6eff8', mute: '#b8a8c6', att: '#ffc857', ff: '#8fb8ff', norm: '#d8c7e6', emb: '#8fe3b0', out: '#ff7f8e', dark: '#1b1424' },
   paper: { bg: '#f5f1e6', bg2: '#ebe5d4', panel: '#ffffff', line: '#a89f8a', text: '#22282c', mute: '#5f6668', att: '#c06a00', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', dark: '#ffffff' },
@@ -57,6 +66,7 @@ export function fastest(M, { tolls = false, now = false } = {}) {
 
 // ---- registry: what a storyboard is allowed to ask for ----
 export const REGISTRY = {
+  talk: { about: 'The presenter alone, talking to the viewer', cues: [], need: [] },
   title: { about: 'Opening card with attention arcs over a sentence', cues: ['arcs'], need: ['heading', 'words'] },
   diagram: { about: 'The screenshot and/or its rebuilt version with camera, highlights and flow', cues: ['morph'], need: ['mode'] },
   tokens: { about: 'Words become tokens, then vectors', cues: ['split', 'vectors', 'note'], need: [], data: ['E'] },
@@ -102,7 +112,8 @@ export function validate(p) {
   const e = m => errs.push(m);
   if (!p.scenes?.length) e('Project has no scenes');
   if (p.format && !['wide', 'tall'].includes(p.format)) e(`Unknown format "${p.format}"`);
-  if (p.format === 'tall') for (const s of p.scenes || []) if (!s.tall?.length || s.tall.some(q => q.box?.length !== 4 || !(q.w > 0) || !(q.y >= 0))) e(`Scene ${s.id}: a tall video needs "tall" areas with box, y and w`);
+  if (p.presenter && (p.presenter !== 'labs' || p.format !== 'tall')) e('The presenter must be "labs", in a tall video');
+  if (p.format === 'tall') for (const s of p.scenes || []) if (!s.tall?.length && !(p.presenter && s.type === 'talk') || s.tall?.some(q => q.box?.length !== 4 || !(q.w > 0) || !(q.y >= 0))) e(`Scene ${s.id}: a tall video needs "tall" areas with box, y and w`);
   if (p.theme && !THEMES[p.theme]) e(`Unknown theme "${p.theme}"`);
   for (const x of p.graph?.edges || []) for (const k of ['from', 'to']) if (!nodes.has(x[k])) e(`Edge ${x.id}: ${k} "${x[k]}" is not a component`);
   for (const s of p.scenes || []) {
@@ -114,6 +125,8 @@ export function validate(p) {
     if (!s.phrases?.length) e(`${w}: no narration`);
     const ph = new Set((s.phrases || []).map(x => x.id));
     if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
+    if (s.type === 'talk' && !p.presenter) e(`${w}: "talk" needs a presenter`);
+    for (const x of s.phrases || []) if (x.mood && !Object.hasOwn(MOODS, x.mood)) e(`${w}: unknown mood "${x.mood}"`);
     for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`);
     const cue = (c, what) => { const m = cueRe.exec(c || ''); if (!m || !ph.has(m[1])) e(`${w}: ${what} points to missing phrase "${c}"`); };
     for (const k of R.need) if (s.params?.[k] === undefined) e(`${w}: missing parameter "${k}"`);
@@ -156,7 +169,7 @@ export function compile(p, timings = {}) {
     const cue = c => { const m = cueRe.exec(c || ''); return m && at[m[1]] !== undefined ? at[m[1]] + (+m[2] || 0) : Infinity; };
     const o = { ...s, i, start: t0, dur, end: t0 + dur, phrases, cue }; t0 += dur; return o;
   });
-  return { p, scenes, dur: t0, estimated, d: derive(p.data) };
+  return { p, scenes, dur: t0, estimated, d: derive(p.data), mouth: timings._mouth };
 }
 export function captions(c) {
   const out = [];

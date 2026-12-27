@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "id": "labs-why-so-sure",
+ "format": "tall",
+ "title": "Presenter: Why does AI sound so sure?",
+ "theme": "coffee",
+ "presenter": "labs",
+ "voice": "xm_teen",
+ "speed": 1.03,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.04
+ },
+ "terms": [
+  "next word",
+  "likely",
+  "true",
+  "facts"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "hello",
+   "type": "talk",
+   "title": "Why does AI | sound so sure?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Hi! Good to see you.",
+     "mood": "happy",
+     "pause": 0.2
+    },
+    {
+     "id": "p2",
+     "say": "Did you know this? On its own, a chatbot only guesses the next word.",
+     "mood": "surprised",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "guess",
+   "type": "temperature",
+   "title": "It guesses | the next word",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Say it reads: the sky is. Which word usually comes next?",
+     "mood": "thinking",
+     "pause": 0.3
+    },
+    {
+     "id": "p2",
+     "say": "Blue fits best. So it writes blue.",
+     "mood": "happy",
+     "pause": 0.3
+    },
+    {
+     "id": "p3",
+     "say": "But it never looked out of the window.",
+     "mood": "worried",
+     "pause": 0.2
+    }
+   ],
+   "params": {
+    "words": [
+     "blue",
+     "clear",
+     "dark",
+     "falling",
+     "cheese"
+    ],
+    "logits": [
+     3.4,
+     2.2,
+     1.6,
+     0.6,
+     -2.5
+    ],
+    "head": "“The sky is …”",
+    "credit": "Invented example numbers; the arithmetic is real",
+    "temps": [
+     {
+      "at": "p1",
+      "T": 0.7,
+      "title": "",
+      "text": ""
+     }
+    ]
+   },
+   "cues": {},
+   "tall": [
+    {
+     "box": [
+      60,
+      150,
+      1080,
+      720
+     ],
+     "y": 330,
+     "w": 800
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "talk",
+   "title": "Likely is not | the same as true",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "It picks words that usually fit. So it sounds sure, even when it is wrong.",
+     "mood": "worried",
+     "pause": 0.3
+    },
+    {
+     "id": "p2",
+     "say": "So always check the facts. Then build something great with AI.",
+     "mood": "confident"
+    }
+   ]
+  }
+ ]
+}

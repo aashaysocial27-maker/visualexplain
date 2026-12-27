@@ -1,4 +1,4 @@
-import { W, H, THEMES, captions, softmax, attention, clock, road, drive, fastest, heat, work, improve, rates, sigmoid, lsq, through, missBy } from './core.js';
+import { W, H, THEMES, captions, softmax, attention, clock, road, drive, fastest, heat, work, improve, rates, sigmoid, lsq, through, missBy } from './core.js'; import { avatar, blend } from './avatar.js';
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), out = x => 1 - (1 - cl(x)) ** 3, io = x => (x = cl(x), x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2), mix = (a, b, k) => a + (b - a) * k;
 export const FONTS = { VHead: 'head', VBody: 'body', VBodyB: 'bodyb', VMono: 'mono', VMath: 'math', VMathR: 'mathr' };
 export async function loadFonts() { await Promise.all(Object.entries(FONTS).map(async ([n, f]) => document.fonts.add(await new FontFace(n, `url(/assets/fonts/${f}.woff2)`).load()))); }
@@ -109,6 +109,7 @@ function eq(P, parts, size, draw, X, Y, col) {
 
 // ---------- scenes ----------
 const S = {
+  talk() {},
   diagram,
   title(P, s, t, c) {
     const { heading, kicker, words } = s.params, C = P.c, k = out(t / .9);
@@ -341,13 +342,20 @@ const S = {
 
 /** Draw time t (seconds) of a compiled project. Same call for preview and export. */
 /** Tall short: headline on top, then areas of the wide scene restacked, then large captions. */
+/** The presenter stands behind the caption strip: large when alone ("talk"), smaller under a chart. Lips follow the recorded voice. */
+function presenter(g, c, s, t) {
+  const L = (c._say ||= c.scenes.flatMap(s => s.phrases.map(x => ({ at: s.start + x.start - .25, end: s.start + x.end, mood: x.mood })))), moods = (c._mood ||= L.reduce((a, x) => (a.push(x.mood || a.at(-1) || 'happy'), a), [])), i = Math.max(0, L.findLastIndex(x => x.at <= t)), face = blend(moods[Math.max(0, i - 1)], moods[i], i ? out((t - L[i].at) / .4) : 1);
+  const f = Math.round(t * 30), M = c.mouth, mouth = M ? ((M[f - 1] || 0) + 2 * (M[f] || 0) + (M[f + 1] || 0)) / 4 : t > L[i].at + .25 && t < L[i].end ? .35 + .3 * Math.sin(t * 19) * Math.sin(t * 7) : 0, big = s.type === 'talk';
+  g.save(); g.beginPath(); g.rect(0, 0, 1080, 1397); g.clip(); avatar(g, { x: 540, y: big ? 725 : 1040, s: big ? 1.62 : 1, face, mouth, blink: t % 3.1 > 2.98 ? 1 : 0, t }); g.restore(); g.fillStyle = '#3b271a'; g.fillRect(0, 1396, 1080, 224);
+}
 function drawTall(g, c, t, img) {
   const TW = 1080, TH = 1920, C = THEMES[c.p.theme] || THEMES.petrol, P = new Pen(g, C); t = cl(t, 0, c.dur - 1e-4); const s = c.scenes.find(s => t < s.end) || c.scenes.at(-1), l = t - s.start, at = k => s.cue(s.cues?.[k]), first = !s.i, a = first ? 1 : out(l / .4);
   g.save(); g.globalAlpha = 1; g.fillStyle = C.bg; g.fillRect(0, 0, TW, TH);
   P.a(a, () => { const L = s.title.split(/\s*\|\s*/), z = Math.min(84, ...L.map(x => 84 * 980 / P.measure(x, 84, 'VHead'))); L.forEach((x, i) => P.text(x, TW / 2, (L.length > 1 ? 125 : 170) + i * 94, { size: z, font: 'VHead', align: 'center', color: i === L.length - 1 ? C.att : C.text })); if (s.params?.credit) P.text(s.params.credit, TW / 2, 292, { size: 26, color: C.mute, align: 'center', max: 980 }); });
-  for (const q of s.tall) { const [x, y, w, h] = q.box, z = q.w / w, X = q.x ?? (TW - q.w) / 2; g.save(); g.beginPath(); g.rect(X, q.y, q.w, h * z); g.clip(); g.translate(X, q.y); g.scale(z, z); g.translate(-x, -y); P.a(a, () => S[s.type](P, s, l, c, img, at)); g.restore(); }
+  for (const q of s.tall || []) { const [x, y, w, h] = q.box, z = q.w / w, X = q.x ?? (TW - q.w) / 2; g.save(); g.beginPath(); g.rect(X, q.y, q.w, h * z); g.clip(); g.translate(X, q.y); g.scale(z, z); g.translate(-x, -y); P.a(a, () => S[s.type](P, s, l, c, img, at)); g.restore(); }
+  const who = c.p.presenter; if (who) presenter(g, c, s, t);
   const cp = c.p.captions || {}; if (cp.on !== false) { const k = (c._cap ||= captions(c)).find(k => t >= k.start && t < k.end); if (k) { const z = 56, ws = k.text.split(' '), T = (c.p.terms || []).map(x => x.toLowerCase()), bare = w => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, ''), hot = ws.map((w, i) => T.some(q => { const n = q.split(' '); return n.some((_, o) => i - o >= 0 && n.every((x, j) => ws[i - o + j] && [x, x + 's'].includes(bare(ws[i - o + j])))); })), sp = P.measure(' ', z, 'VBodyB'), L = [[]]; let x = 0; const wd = ws.map(w => P.measure(w, z, 'VBodyB')), tot = wd.reduce((a, b) => a + b + sp, 0), lim = tot > 940 ? Math.max(tot / 2 + 60, 500) : 1e4; ws.forEach((_, i) => { if (x && (x + wd[i] > 960 || x + wd[i] > lim && L.length < 2)) { L.push([]); x = 0; } L.at(-1).push(i); x += wd[i] + sp; });
-    const y0 = L.length > 1 ? 1465 : 1480, bw = Math.max(...L.map(r => r.reduce((a, i) => a + wd[i] + sp, -sp))); P.a(.9, () => P.box((TW - bw) / 2 - 30, y0 - 52, bw + 60, L.length * 78 + 26, { r: 20, fill: C.bg2 })); L.forEach((r, n) => { let x = (TW - r.reduce((a, i) => a + wd[i] + sp, -sp)) / 2; for (const i of r) { P.text(ws[i], x, y0 + n * 78, { size: z, font: 'VBodyB', color: hot[i] ? C.att : C.text }); x += wd[i] + sp; } }); } }
+    const y0 = who ? 1508 - (L.length - 1) * 39 : L.length > 1 ? 1465 : 1480, bw = Math.max(...L.map(r => r.reduce((a, i) => a + wd[i] + sp, -sp))); if (!who) P.a(.9, () => P.box((TW - bw) / 2 - 30, y0 - 52, bw + 60, L.length * 78 + 26, { r: 20, fill: C.bg2 })); L.forEach((r, n) => { let x = (TW - r.reduce((a, i) => a + wd[i] + sp, -sp)) / 2; for (const i of r) { P.text(ws[i], x, y0 + n * 78, { size: z, font: 'VBodyB', color: who ? hot[i] ? '#ffc857' : '#fff' : hot[i] ? C.att : C.text }); x += wd[i] + sp; } }); } }
   g.fillStyle = C.line; g.fillRect(0, 0, TW, 10); g.fillStyle = C.att; g.fillRect(0, 0, TW * t / c.dur, 10); g.restore();
 }
 export function drawFrame(g, c, t, img) {

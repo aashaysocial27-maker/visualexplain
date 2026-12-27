@@ -24,4 +24,6 @@ Then open http://127.0.0.1:4321
 
 Each save keeps a backup in `projects/<name>/history` (latest 50).
 
-Limits: English narration, 16:9, one screenshot per video, no PDF import or crop tool.
+For a vertical short with the AI Builder Labs presenter, say: `Make a presenter short about <topic>`
+
+Limits: English narration, one screenshot per video, no PDF import or crop tool.
