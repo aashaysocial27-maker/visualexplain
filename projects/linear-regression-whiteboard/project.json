@@ -1,0 +1,1985 @@
+{
+ "version": 1,
+ "id": "linear-regression-whiteboard",
+ "title": "Linear Regression: interview on a whiteboard",
+ "theme": "paper",
+ "presenter": "labs",
+ "voice": "xm_teen",
+ "speed": 0.89,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "linear regression",
+  "weighted sum",
+  "weight",
+  "squared errors",
+  "least squares",
+  "R²",
+  "RMSE",
+  "outliers",
+  "baseline",
+  "unseen data"
+ ],
+ "cast": {
+  "I": {
+   "name": "Nina",
+   "role": "Interviewer, Head of AI",
+   "voice": "bf_emma",
+   "speed": 1,
+   "look": {
+    "skin": "#e8b48f",
+    "shade": "#cf9672",
+    "hair": "#4a2c22",
+    "suit": "#6b3f63",
+    "style": "bob",
+    "glasses": true
+   }
+  },
+  "C": {
+   "name": "David",
+   "role": "Senior AI Lead",
+   "voice": "am_michael",
+   "speed": 1.02,
+   "look": {
+    "skin": "#b57c55",
+    "shade": "#955f3d",
+    "hair": "#1f1a1c",
+    "suit": "#24425c",
+    "style": "short",
+    "tie": "#c26a00"
+   }
+  }
+ },
+ "data": {
+  "houses": {
+   "train": [
+    [
+     2459.7,
+     1,
+     339.6
+    ],
+    [
+     2686.4,
+     4,
+     428.1
+    ],
+    [
+     1067.3,
+     1,
+     153.8
+    ],
+    [
+     2446,
+     2,
+     417.1
+    ],
+    [
+     711.1,
+     1,
+     113.3
+    ],
+    [
+     948.2,
+     4,
+     238.3
+    ],
+    [
+     2207.6,
+     3,
+     342.5
+    ],
+    [
+     2079.2,
+     3,
+     377
+    ],
+    [
+     1929.3,
+     1,
+     308.4
+    ],
+    [
+     2305.9,
+     2,
+     370.6
+    ],
+    [
+     941.9,
+     4,
+     243.5
+    ],
+    [
+     2840.1,
+     1,
+     385
+    ],
+    [
+     2939.1,
+     3,
+     383.5
+    ],
+    [
+     1324.7,
+     4,
+     261.8
+    ],
+    [
+     2298.7,
+     1,
+     334.2
+    ],
+    [
+     1084.8,
+     2,
+     219.8
+    ],
+    [
+     1716.6,
+     3,
+     266.4
+    ],
+    [
+     795,
+     4,
+     216.4
+    ],
+    [
+     1139.9,
+     2,
+     224.6
+    ],
+    [
+     1404.5,
+     1,
+     193.5
+    ],
+    [
+     2882.2,
+     3,
+     419.7
+    ],
+    [
+     719.1,
+     2,
+     146.4
+    ],
+    [
+     2918.8,
+     3,
+     415.8
+    ],
+    [
+     2109.7,
+     2,
+     376.3
+    ],
+    [
+     973.7,
+     1,
+     200.6
+    ],
+    [
+     2068.3,
+     3,
+     363.9
+    ],
+    [
+     2250.7,
+     1,
+     372.9
+    ],
+    [
+     1156.2,
+     4,
+     220.2
+    ],
+    [
+     880.8,
+     4,
+     255.8
+    ],
+    [
+     2896.4,
+     2,
+     405.4
+    ],
+    [
+     518.4,
+     4,
+     187.4
+    ],
+    [
+     861.3,
+     1,
+     173.3
+    ],
+    [
+     1075.5,
+     2,
+     205.8
+    ],
+    [
+     2581.7,
+     2,
+     376.8
+    ],
+    [
+     1580.2,
+     2,
+     266.7
+    ],
+    [
+     1948,
+     4,
+     348.7
+    ],
+    [
+     1666.8,
+     4,
+     330.7
+    ],
+    [
+     706.8,
+     1,
+     192.8
+    ],
+    [
+     2771.5,
+     1,
+     404.5
+    ],
+    [
+     1005.9,
+     3,
+     198.1
+    ],
+    [
+     2646.5,
+     2,
+     391.3
+    ],
+    [
+     2154.8,
+     1,
+     360.6
+    ],
+    [
+     1468.7,
+     2,
+     257.1
+    ],
+    [
+     736.2,
+     1,
+     144.9
+    ],
+    [
+     1102.4,
+     4,
+     307.2
+    ],
+    [
+     725.1,
+     1,
+     173.1
+    ],
+    [
+     2790,
+     1,
+     409.4
+    ],
+    [
+     824.8,
+     3,
+     239.5
+    ],
+    [
+     2842,
+     4,
+     451.2
+    ],
+    [
+     1677.7,
+     1,
+     303.2
+    ],
+    [
+     2926.7,
+     4,
+     490.6
+    ],
+    [
+     1726.8,
+     1,
+     282
+    ],
+    [
+     2249.3,
+     3,
+     329.6
+    ],
+    [
+     1426.1,
+     1,
+     231.4
+    ],
+    [
+     2816.9,
+     1,
+     411.2
+    ],
+    [
+     883.2,
+     2,
+     188.3
+    ],
+    [
+     2421.6,
+     4,
+     392.3
+    ],
+    [
+     2402.8,
+     2,
+     362.4
+    ],
+    [
+     609.5,
+     4,
+     175.7
+    ],
+    [
+     1960.2,
+     2,
+     265.4
+    ],
+    [
+     735.4,
+     2,
+     205
+    ],
+    [
+     1314.6,
+     4,
+     287.3
+    ],
+    [
+     2844.6,
+     1,
+     380.3
+    ],
+    [
+     1167.4,
+     1,
+     159.3
+    ],
+    [
+     2756.5,
+     1,
+     401.5
+    ],
+    [
+     1683.7,
+     4,
+     308.8
+    ],
+    [
+     1427,
+     1,
+     192.3
+    ],
+    [
+     1913.1,
+     3,
+     333.8
+    ],
+    [
+     1264.9,
+     4,
+     257.3
+    ],
+    [
+     1328.9,
+     2,
+     262.7
+    ],
+    [
+     2574.5,
+     1,
+     375.7
+    ],
+    [
+     2434.9,
+     4,
+     394.9
+    ],
+    [
+     991.1,
+     3,
+     194.4
+    ],
+    [
+     1885.1,
+     2,
+     314.4
+    ],
+    [
+     1036.5,
+     3,
+     197.8
+    ],
+    [
+     1539.5,
+     4,
+     236.4
+    ],
+    [
+     2086.8,
+     1,
+     301.1
+    ],
+    [
+     2580.6,
+     3,
+     387.2
+    ],
+    [
+     593.5,
+     1,
+     144.9
+    ],
+    [
+     885.7,
+     1,
+     173
+    ],
+    [
+     1592.9,
+     4,
+     271.8
+    ],
+    [
+     741,
+     2,
+     187.9
+    ],
+    [
+     2180.6,
+     3,
+     389.7
+    ],
+    [
+     1203.1,
+     3,
+     230.8
+    ],
+    [
+     986.6,
+     1,
+     194.4
+    ],
+    [
+     2732.8,
+     3,
+     433.9
+    ],
+    [
+     2430,
+     2,
+     364.5
+    ],
+    [
+     1801.7,
+     3,
+     296.1
+    ],
+    [
+     1516,
+     4,
+     313
+    ],
+    [
+     2174.5,
+     2,
+     339.3
+    ],
+    [
+     1292.8,
+     3,
+     277
+    ],
+    [
+     1220.8,
+     4,
+     226.1
+    ],
+    [
+     1253.8,
+     2,
+     190.4
+    ],
+    [
+     771.4,
+     4,
+     211.6
+    ],
+    [
+     1280.9,
+     2,
+     249.6
+    ],
+    [
+     2456.8,
+     3,
+     409.9
+    ],
+    [
+     2243.4,
+     4,
+     383
+    ],
+    [
+     2292.2,
+     2,
+     366.6
+    ],
+    [
+     2162.1,
+     1,
+     332.1
+    ],
+    [
+     1367.2,
+     2,
+     223.1
+    ],
+    [
+     2727,
+     1,
+     419.9
+    ],
+    [
+     2729.2,
+     4,
+     430.2
+    ],
+    [
+     2154.2,
+     4,
+     373.1
+    ],
+    [
+     849.4,
+     2,
+     189.7
+    ],
+    [
+     2160.8,
+     2,
+     344.4
+    ],
+    [
+     1673.9,
+     2,
+     310.1
+    ],
+    [
+     2465.2,
+     1,
+     365.2
+    ],
+    [
+     1639.4,
+     4,
+     320
+    ],
+    [
+     2240.8,
+     4,
+     367.5
+    ],
+    [
+     917.4,
+     4,
+     253.3
+    ],
+    [
+     1587.7,
+     4,
+     272.6
+    ],
+    [
+     2733.6,
+     4,
+     414
+    ],
+    [
+     1752.6,
+     3,
+     255.2
+    ],
+    [
+     820.3,
+     4,
+     215.8
+    ],
+    [
+     2556.9,
+     1,
+     333.5
+    ],
+    [
+     786.3,
+     1,
+     174.1
+    ],
+    [
+     1787.6,
+     2,
+     293.9
+    ],
+    [
+     2812.8,
+     1,
+     436.4
+    ],
+    [
+     659.5,
+     1,
+     117.8
+    ],
+    [
+     2633.5,
+     2,
+     392.2
+    ],
+    [
+     612.3,
+     2,
+     101.6
+    ],
+    [
+     1977.3,
+     3,
+     317.4
+    ],
+    [
+     2520.6,
+     1,
+     371.5
+    ],
+    [
+     1289.8,
+     1,
+     209.6
+    ],
+    [
+     2412.5,
+     2,
+     390.7
+    ],
+    [
+     2262.9,
+     3,
+     368.4
+    ],
+    [
+     1180.6,
+     1,
+     210.1
+    ],
+    [
+     999.8,
+     4,
+     258.9
+    ],
+    [
+     1998.5,
+     3,
+     333.4
+    ],
+    [
+     849.5,
+     4,
+     197.2
+    ],
+    [
+     2206.2,
+     3,
+     343
+    ],
+    [
+     903.2,
+     4,
+     213.3
+    ],
+    [
+     1386.3,
+     3,
+     304.7
+    ],
+    [
+     1921.9,
+     3,
+     274
+    ],
+    [
+     769.4,
+     3,
+     215.2
+    ],
+    [
+     806.9,
+     1,
+     167.4
+    ],
+    [
+     1969.1,
+     4,
+     379.5
+    ],
+    [
+     1689.3,
+     4,
+     331
+    ],
+    [
+     2148.6,
+     4,
+     330.9
+    ],
+    [
+     2577.8,
+     4,
+     455.2
+    ],
+    [
+     1597.2,
+     4,
+     299.1
+    ],
+    [
+     2467.3,
+     2,
+     318.8
+    ],
+    [
+     554,
+     3,
+     134.7
+    ],
+    [
+     926.5,
+     3,
+     204.4
+    ],
+    [
+     2740.4,
+     2,
+     419.5
+    ],
+    [
+     2922.9,
+     4,
+     462.1
+    ],
+    [
+     2904.7,
+     2,
+     441.7
+    ],
+    [
+     2396.3,
+     4,
+     410.6
+    ],
+    [
+     1654.7,
+     3,
+     351.8
+    ],
+    [
+     645.8,
+     3,
+     197.5
+    ],
+    [
+     2124.6,
+     1,
+     287.5
+    ],
+    [
+     1275.8,
+     3,
+     258.9
+    ],
+    [
+     2395.2,
+     4,
+     412
+    ],
+    [
+     2367,
+     4,
+     420.6
+    ],
+    [
+     1521.3,
+     4,
+     288.9
+    ],
+    [
+     1623.4,
+     3,
+     307.4
+    ],
+    [
+     1608.5,
+     1,
+     279.6
+    ],
+    [
+     1615.4,
+     4,
+     306.5
+    ],
+    [
+     2371.5,
+     1,
+     398
+    ],
+    [
+     1164.7,
+     4,
+     192
+    ]
+   ],
+   "test": [
+    [
+     2075.7,
+     2,
+     297.8
+    ],
+    [
+     1068.1,
+     3,
+     215
+    ],
+    [
+     2361.9,
+     1,
+     373.2
+    ],
+    [
+     2317.5,
+     4,
+     414.8
+    ],
+    [
+     758.5,
+     4,
+     228.3
+    ],
+    [
+     2641.5,
+     1,
+     372.1
+    ],
+    [
+     1591.8,
+     4,
+     307.8
+    ],
+    [
+     1227.3,
+     4,
+     265.6
+    ],
+    [
+     911.5,
+     1,
+     134.6
+    ],
+    [
+     2511.9,
+     3,
+     371.1
+    ],
+    [
+     1898,
+     1,
+     319.5
+    ],
+    [
+     1797.1,
+     1,
+     289.4
+    ],
+    [
+     1427.3,
+     1,
+     288.2
+    ],
+    [
+     1892.6,
+     3,
+     303.5
+    ],
+    [
+     1434.1,
+     3,
+     282.6
+    ],
+    [
+     2980.9,
+     3,
+     441.2
+    ],
+    [
+     1647.3,
+     1,
+     303.1
+    ],
+    [
+     850.6,
+     4,
+     207.3
+    ],
+    [
+     2535.1,
+     2,
+     384.5
+    ],
+    [
+     577,
+     1,
+     140.1
+    ],
+    [
+     604,
+     2,
+     135.5
+    ],
+    [
+     1886.5,
+     4,
+     334.8
+    ],
+    [
+     1597.3,
+     3,
+     273.3
+    ],
+    [
+     1452.6,
+     3,
+     302
+    ],
+    [
+     1883.9,
+     4,
+     356.4
+    ],
+    [
+     2171,
+     3,
+     316
+    ],
+    [
+     556.8,
+     2,
+     168.2
+    ],
+    [
+     1259.9,
+     3,
+     252
+    ],
+    [
+     1735,
+     2,
+     306.9
+    ],
+    [
+     1952.7,
+     1,
+     301.6
+    ],
+    [
+     1626,
+     1,
+     250.8
+    ],
+    [
+     2569.1,
+     2,
+     379.9
+    ],
+    [
+     2451.8,
+     3,
+     399.6
+    ],
+    [
+     1203.5,
+     4,
+     228
+    ],
+    [
+     2565.7,
+     4,
+     401.5
+    ],
+    [
+     2446.9,
+     2,
+     361.8
+    ],
+    [
+     557,
+     1,
+     94.8
+    ],
+    [
+     1705.8,
+     1,
+     260.7
+    ],
+    [
+     1887.1,
+     4,
+     385.2
+    ],
+    [
+     1234,
+     4,
+     255
+    ]
+   ],
+   "ask": [
+    1500,
+    3
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "type": "interview",
+   "title": "Linear Regression",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Algorithm 1 of 10",
+      "text": "Linear Regression"
+     },
+     {
+      "at": "p2",
+      "tag": "Question 1",
+      "text": "What is linear regression, and when would you use it?"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Hello David. Today we start with the first algorithm that most people learn: linear regression.",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "What is it, and when would you use it?",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "what",
+   "type": "list",
+   "title": "The short answer",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "What",
+      "text": "Predicts a number, such as a price"
+     },
+     {
+      "at": "p2",
+      "big": "How",
+      "text": "A weighted sum of the facts you give it"
+     },
+     {
+      "at": "p3",
+      "big": "Example",
+      "text": "House price from area and bedrooms"
+     },
+     {
+      "at": "p4",
+      "big": "When",
+      "text": "First, as a simple baseline you can explain"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "Linear regression predicts a number. A price, a sales figure, or a temperature."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "It gives every fact a weight, and adds them up. We call that a weighted sum."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "For example, I can predict the price of a house from its area and its number of bedrooms."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "I use it first, because it is fast, and I can explain every part of the answer.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "type": "talk",
+   "title": "A weighted sum?",
+   "transition": "fade",
+   "params": {},
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Wait. A weighted sum? Let's make that simple.",
+     "mood": "surprised",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Think of a taxi. You pay a starting price, and then a bit more for every kilometre.",
+     "mood": "happy",
+     "pause": 0.6
+    },
+    {
+     "id": "p3",
+     "say": "A house price can work in the same way.",
+     "mood": "happy",
+     "pause": 0.6
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "sum",
+   "type": "addup",
+   "title": "A weighted sum: one house",
+   "transition": "fade",
+   "params": {
+    "credit": "Prices in lakhs, from the guide’s example data",
+    "unit": " lakhs",
+    "total": "Predicted price",
+    "parts": [
+     {
+      "at": "p1",
+      "name": "Start",
+      "how": "the fixed part",
+      "note": "the intercept"
+     },
+     {
+      "at": "p2",
+      "name": "Area",
+      "note": "sq.ft × weight",
+      "d": 3
+     },
+     {
+      "at": "p3",
+      "name": "Bedrooms",
+      "note": "bedrooms × weight"
+     }
+    ]
+   },
+   "room": true,
+   "cues": {
+    "total": "p4"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The model starts at about fifty three lakhs. One lakh is a hundred thousand rupees.",
+     "mood": "happy",
+     "pause": 0.8
+    },
+    {
+     "id": "p2",
+     "say": "Then it looks at the area. Fifteen hundred square feet, times a small weight, adds about a hundred and seventy seven.",
+     "pause": 0.9
+    },
+    {
+     "id": "p3",
+     "say": "Three bedrooms, at about fifteen lakhs each, add forty six more.",
+     "pause": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "Add it all up, and the prediction is about two hundred and seventy six lakhs.",
+     "mood": "confident",
+     "pause": 1.1
+    },
+    {
+     "id": "p5",
+     "say": "That is all a weighted sum is. And the model learned those weights from the example houses.",
+     "mood": "happy",
+     "pause": 0.7
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "ask2",
+   "type": "interview",
+   "title": "Follow-up question 1",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 1",
+      "text": "Many lines fit through the data. How does it find the best one?"
+     }
+    ],
+    "timer": {
+     "at": "p1+6",
+     "secs": 4
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Good. But I can draw many lines through the same houses. How does the model find the best one?",
+     "pause": 5.2
+    }
+   ]
+  },
+  {
+   "id": "ols",
+   "type": "list",
+   "title": "How it finds the line",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "Goal",
+      "text": "The smallest sum of squared errors"
+     },
+     {
+      "at": "p2",
+      "big": "Name",
+      "text": "Ordinary Least Squares, or OLS"
+     },
+     {
+      "at": "p3",
+      "big": "Bonus",
+      "text": "Solved directly, with no step-by-step tuning"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "It picks the line with the smallest sum of squared errors."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "The method is called ordinary least squares, or O L S.",
+     "text": "The method is called ordinary least squares, or OLS."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "And it is solved directly with algebra, so there is no slow tuning.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "sq",
+   "type": "squares",
+   "title": "What are squared errors?",
+   "transition": "fade",
+   "params": {
+    "x": "area in sq.ft",
+    "y": "price in lakhs",
+    "credit": "8 two-bedroom houses from the guide’s data",
+    "unit": "squared errors, added up",
+    "points": [
+     [
+      719.1,
+      146.4
+     ],
+     [
+      1075.5,
+      205.8
+     ],
+     [
+      1280.9,
+      249.6
+     ],
+     [
+      1673.9,
+      310.1
+     ],
+     [
+      2109.7,
+      376.3
+     ],
+     [
+      2402.8,
+      362.4
+     ],
+     [
+      2467.3,
+      318.8
+     ],
+     [
+      2896.4,
+      405.4
+     ]
+    ],
+    "lines": [
+     {
+      "at": "p2",
+      "name": "Guess 1: flat line",
+      "fit": "mean"
+     },
+     {
+      "at": "p5",
+      "name": "Guess 2: tilt it",
+      "b": [
+       190,
+       0.055
+      ]
+     },
+     {
+      "at": "p6",
+      "name": "Best line",
+      "fit": "best"
+     }
+    ]
+   },
+   "room": true,
+   "cues": {
+    "misses": "p3",
+    "squares": "p4+1.2"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Squared errors sound hard, but you can see them. Here are eight houses from the data.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Let's start with a lazy guess: a flat line, at the average price.",
+     "mood": "happy",
+     "pause": 0.6
+    },
+    {
+     "id": "p3",
+     "say": "The red lines show how far each house is from the guess. Those are the errors.",
+     "mood": "worried",
+     "pause": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "Now turn each error into a square. A big miss makes a very big square.",
+     "mood": "surprised",
+     "pause": 1.1
+    },
+    {
+     "id": "p5",
+     "say": "Tilt the line, and the squares shrink.",
+     "mood": "happy",
+     "pause": 1.4
+    },
+    {
+     "id": "p6",
+     "say": "And this is the line with the least red of all. That is why it is called least squares.",
+     "mood": "confident",
+     "pause": 1.3
+    },
+    {
+     "id": "p7",
+     "say": "The computer does not try every line. It can calculate the best one straight away.",
+     "mood": "happy",
+     "pause": 0.7
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "ask3",
+   "type": "interview",
+   "title": "Follow-up question 2",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 2",
+      "text": "Your model has an R² of 0.92. Is that good?"
+     }
+    ],
+    "timer": {
+     "at": "p1+6",
+     "secs": 4
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Now your model is trained, and you report an R squared of zero point nine two. Is that good?",
+     "pause": 5.2,
+     "text": "Now your model is trained, and you report an R² of 0.92. Is that good?"
+    }
+   ]
+  },
+  {
+   "id": "good",
+   "type": "list",
+   "title": "Is 0.92 good?",
+   "transition": "fade",
+   "params": {
+    "credit": "Results from the guide: 40 test houses",
+    "items": [
+     {
+      "at": "p1",
+      "big": "New data",
+      "text": "Measured on 40 houses it had never seen"
+     },
+     {
+      "at": "p2",
+      "big": "R² = 0.92",
+      "text": "Explains about 92% of the differences in price"
+     },
+     {
+      "at": "p3",
+      "big": "RMSE ≈ 23",
+      "text": "A typical miss, in lakhs"
+     },
+     {
+      "at": "p4",
+      "big": "My check",
+      "text": "Is that miss small enough for the decision?"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "First I ask, on which data? This was measured on forty houses the model had never seen. So yes, it is a good sign."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "It means the model explains about ninety two percent of the differences in price.",
+     "text": "It means the model explains about 92% of the differences in price."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "But I always add the R M S E. Here a typical miss is about twenty three lakhs.",
+     "text": "But I always add the RMSE. Here a typical miss is about 23 lakhs."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Then I ask the business: is a miss of that size small enough for your decision?",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "unseen",
+   "title": "R² and RMSE in one picture",
+   "transition": "fade",
+   "params": {
+    "x": "actual price in lakhs",
+    "y": "predicted price in lakhs",
+    "credit": "The guide’s 40 test houses",
+    "unit": " lakhs",
+    "rmseText": "A typical miss, in the same unit as the price"
+   },
+   "room": true,
+   "cues": {
+    "diagonal": "p2",
+    "average": "p3",
+    "model": "p4",
+    "r2": "p5",
+    "rmse": "p6"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Two scores, one picture. Each blue dot is a house the model has never seen.",
+     "mood": "happy",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "If a dot is on the dashed line, the prediction was perfect. The red part is the miss.",
+     "mood": "thinking",
+     "pause": 1
+    },
+    {
+     "id": "p3",
+     "say": "Now, imagine you always guess the average price. Call those squared errors one hundred percent.",
+     "mood": "thinking",
+     "pause": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "With our model, only about eight percent are left. The other ninety two percent are gone.",
+     "mood": "surprised",
+     "pause": 1,
+     "text": "With our model, only about 8% are left. The other 92% are gone."
+    },
+    {
+     "id": "p5",
+     "say": "That is R squared. One is perfect. Zero is no better than guessing the average.",
+     "mood": "confident",
+     "pause": 1,
+     "text": "That is R². One is perfect. Zero is no better than guessing the average."
+    },
+    {
+     "id": "p6",
+     "say": "And R M S E tells you the size of a typical miss, in lakhs. So people can understand it.",
+     "mood": "happy",
+     "pause": 0.8,
+     "text": "And RMSE tells you the size of a typical miss, in lakhs. So people can understand it."
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "ask4",
+   "type": "interview",
+   "title": "Follow-up question 3",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 3",
+      "text": "When would you not trust linear regression?"
+     }
+    ],
+    "timer": {
+     "at": "p1+4",
+     "secs": 4
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Last one. When would you not trust linear regression?",
+     "pause": 5.2
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "type": "versus",
+   "title": "When I am careful",
+   "transition": "fade",
+   "params": {
+    "heads": [
+     "",
+     "The problem",
+     "What I do"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "label": "Curves",
+      "a": "the pattern is not a line",
+      "b": "add polynomial features"
+     },
+     {
+      "at": "p2",
+      "label": "Overlap",
+      "a": "features say the same thing",
+      "b": "use Ridge or Lasso"
+     },
+     {
+      "at": "p3",
+      "label": "Outliers",
+      "a": "one strange point pulls the line",
+      "b": "check the data first"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "One, when the pattern is a curve. A straight line cannot follow it, unless I add polynomial features."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Two, when features repeat each other, like area in feet and area in metres. Then the weights become unstable, so I use Ridge or Lasso."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "And three, outliers. One strange point can pull the whole line.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "outlier",
+   "type": "squares",
+   "title": "How can one point do that?",
+   "transition": "fade",
+   "params": {
+    "x": "area in sq.ft",
+    "y": "price in lakhs",
+    "show": "slope",
+    "credit": "Same 8 houses; the wrong price is invented",
+    "unit": "lakhs for each extra 100 sq.ft",
+    "points": [
+     [
+      719.1,
+      146.4
+     ],
+     [
+      1075.5,
+      205.8
+     ],
+     [
+      1280.9,
+      249.6
+     ],
+     [
+      1673.9,
+      310.1
+     ],
+     [
+      2109.7,
+      376.3
+     ],
+     [
+      2402.8,
+      362.4
+     ],
+     [
+      2467.3,
+      318.8
+     ],
+     [
+      2896.4,
+      405.4
+     ]
+    ],
+    "extra": [
+     [
+      900,
+      560
+     ]
+    ],
+    "extraText": "typing mistake",
+    "lines": [
+     {
+      "at": "p1",
+      "name": "8 correct houses",
+      "fit": "best",
+      "c": "emb"
+     },
+     {
+      "at": "p3",
+      "name": "Plus one mistake",
+      "fit": "best",
+      "extra": true,
+      "c": "out"
+     }
+    ]
+   },
+   "room": true,
+   "cues": {
+    "extra": "p2+1",
+    "misses": "p4",
+    "squares": "p4+1"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Can one single point really do that? Here is our best line again.",
+     "mood": "thinking",
+     "pause": 0.7
+    },
+    {
+     "id": "p2",
+     "say": "Now somebody types one price wrong. A small house, with a huge price.",
+     "mood": "worried",
+     "pause": 0.9
+    },
+    {
+     "id": "p3",
+     "say": "Look at the line. It turns towards the mistake.",
+     "mood": "surprised",
+     "pause": 1.4
+    },
+    {
+     "id": "p4",
+     "say": "Remember the squares? A big miss makes a very big square, so the line works hard to make it smaller.",
+     "mood": "thinking",
+     "pause": 0.8
+    },
+    {
+     "id": "p5",
+     "say": "Now extra space looks less than half as valuable. All because of one typing mistake.",
+     "mood": "worried",
+     "pause": 1
+    },
+    {
+     "id": "p6",
+     "say": "So plot your data before you trust the line.",
+     "mood": "confident",
+     "pause": 2.8
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "avoid",
+   "type": "versus",
+   "title": "What not to say",
+   "transition": "fade",
+   "params": {
+    "heads": [
+     "",
+     "Weak answer",
+     "Strong answer"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Definition",
+      "a": "“It draws a line”",
+      "b": "“It predicts a number”"
+     },
+     {
+      "at": "p3",
+      "label": "Score",
+      "a": "“R² is 0.92”",
+      "b": "“0.92 on unseen data”"
+     },
+     {
+      "at": "p4",
+      "label": "Limits",
+      "a": "“It always works”",
+      "b": "“I check for outliers”"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "That was clear. Here is what I often hear instead.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "People say, it draws a line. That is the picture, not the purpose. It predicts a number."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "They give me a score, but they do not say which data it came from."
+    },
+    {
+     "id": "p4",
+     "who": "I",
+     "say": "And they forget the limits. A senior candidate names them before I ask.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "type": "interview",
+   "title": "The full answer",
+   "transition": "fade",
+   "params": {
+    "stack": true,
+    "items": [
+     {
+      "at": "p2",
+      "tag": "Definition",
+      "text": "Predicts a number with a weighted sum"
+     },
+     {
+      "at": "p3",
+      "tag": "Method",
+      "text": "Smallest sum of squared errors"
+     },
+     {
+      "at": "p4",
+      "tag": "Score",
+      "text": "R² and RMSE, on unseen data"
+     },
+     {
+      "at": "p5",
+      "tag": "Limits",
+      "text": "Curves, overlap and outliers"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Now, put it all together for me.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Linear regression predicts a number. It gives each fact a weight, and adds them up."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "It finds the weights that make the sum of squared errors as small as possible."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "I judge it on unseen data, with R squared for the fit, and R M S E for the size of a typical miss.",
+     "text": "I judge it on unseen data, with R² for the fit, and RMSE for the size of a typical miss."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "And I check for curves, overlapping features and outliers before I trust it.",
+     "pause": 0.9
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "type": "interview",
+   "title": "Your turn",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Your turn",
+      "text": "What is linear regression, and when would you use it?"
+     }
+    ],
+    "timer": {
+     "at": "p2+3.1",
+     "secs": 6
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Now it is your turn. What is linear regression, and when would you use it?",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "Pause the video, and say your answer out loud.",
+     "pause": 7
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "title",
+   "title": "AI Builder Labs",
+   "transition": "fade",
+   "params": {
+    "kicker": "For more, check out",
+    "heading": "AI Builder\nLabs",
+    "words": [
+     "Start",
+     "simple.",
+     "Then",
+     "build",
+     "it."
+    ],
+    "hub": 3,
+    "weights": [
+     1,
+     2,
+     0.5,
+     0,
+     1.5
+    ],
+    "gap": 30
+   },
+   "cues": {
+    "arcs": "p2+0.8"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "A simple model you can explain beats a clever one you cannot.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "So start simple. Then build it."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "Check out AI Builder Labs for more.",
+     "pause": 2.8
+    }
+   ]
+  }
+ ],
+ "board": "board.js"
+}

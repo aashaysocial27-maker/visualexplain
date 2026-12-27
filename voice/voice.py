@@ -27,6 +27,29 @@ def pad(n):
         w *= np.minimum(1, t / 3) * np.clip((t[-1] - t) / 3, 0, 1); m = min(len(w), n - i); out[i:i + m] += w[:m]
     return out
 
+def board(events, n):
+    """Marker, eraser and magnet sounds: filtered noise shaped by the hand speed of each stroke."""
+    rng = np.random.default_rng(11); out = np.zeros(n + SR)
+    def band(lo, hi, m=SR * 8):
+        f = np.fft.rfft(rng.standard_normal(m)); q = np.fft.rfftfreq(m, 1 / SR); w = 1 / (1 + (lo / np.maximum(q, 1)) ** 6) / (1 + (q / hi) ** 6); a = np.fft.irfft(f * w, m); return a / a.std()
+    hiss, body, felt = band(2200, 7000), band(500, 1500), band(250, 1400)
+    cut = lambda a, m: a[(i := int(rng.integers(0, len(a) - m))): i + m]
+    for e in events:
+        loud = min(1.2, max(.35, e.get("z", 1)) ** .5); i = int(e["t"] * SR)
+        if e["type"] in ("stroke", "write", "dash", "tap"):
+            m = max(int(.03 * SR), int(e["dur"] * SR)); m = min(m, 6 * SR); u = np.linspace(0, 1, m); v = (1 - .8 * np.cos(2 * np.pi * u)) / 1.8
+            x = (cut(hiss, m) * (.5 + .4 * v) + cut(body, m) * .4) * v ** .8 * np.minimum(1, u * m / SR / .005) * np.minimum(1, (1 - u) * m / SR / .012)
+            if e["type"] == "stroke" and e["len"] > 260 and rng.random() < .2:  # a short squeak on some long strokes
+                k = int(min(.12, m / SR / 2) * SR); s = np.arange(k) / SR; j = int(rng.uniform(.2, .45) * m); x[j:j + k] += .35 * np.sin(2 * np.pi * np.cumsum(rng.uniform(1500, 2300) * (1 + .03 * np.sin(2 * np.pi * 10 * s))) / SR) * np.sin(np.pi * np.arange(k) / k) ** 1.5
+            x *= .022 if e["type"] == "write" else .028
+        elif e["type"] == "erase":
+            m = int(e["dur"] * SR); u = np.linspace(0, 1, m); x = cut(felt, m) * (.45 + .55 * np.abs(np.sin(np.pi * u * 6))) * np.minimum(1, u * 20) * np.minimum(1, (1 - u) * 12) * .045
+        elif e["type"] == "magnet":
+            s = np.arange(int(.4 * SR)) / SR; big = e.get("big", 0); x = sum(a * np.sin(2 * np.pi * f * s) * np.exp(-s / d) for f, d, a in [(830, .06, .3), (1370, .045, .22), (2210, .03, .14), (140, .09 + .06 * big, .8 + .5 * big)]); x[:120] += cut(hiss, 120) * np.linspace(.5, 0, 120); x *= .1 + .12 * big
+        else: continue
+        out[i:i + len(x)] += (x * loud)[: max(0, len(out) - i)]
+    return out[:n]
+
 def mix(req):
     n = int(req["dur"] * SR) + 1; v = np.zeros(n)
     for c in req["clips"]:
@@ -37,6 +60,7 @@ def mix(req):
         with open(req["mouth"], "w") as o: json.dump([round(float(x), 2) for x in e], o)
     if req["music"].get("on"):
         m = pad(n) * float(req["music"].get("volume", .05)); f = min(n, SR * 3); m[-f:] *= np.linspace(1, 0, f); v = v + m
+    if req.get("board"): v = v + board(req["board"], n)
     sf.write(req["out"], np.clip(v, -1, 1), SR, format="WAV")
 
 {"speak": speak, "mix": mix}[sys.argv[1]](json.load(sys.stdin))

@@ -1,8 +1,8 @@
 <!doctype html><meta charset="utf-8"><script type="module">
 import { compile, size } from '/engine/core.js'; import { drawFrame, loadFonts } from '/engine/draw.js';
-try { const q = new URLSearchParams(location.search), id = q.get('id'), z = +q.get('scale') || 1; await loadFonts(); const { project, timings } = await (await fetch('/api/projects/' + id)).json(), t = q.get('theme'); if (t) project.theme = t; const c = compile(project, timings);
+try { const q = new URLSearchParams(location.search), id = q.get('id'), z = +q.get('scale') || 1; await loadFonts(); const { project, timings } = await (await fetch('/api/projects/' + id)).json(), t = q.get('theme'); if (t) project.theme = t; const c = compile(project, timings), board = project.board && await (await import('/engine/board/index.js')).openBoard(c, (await import(`/projects/${id}/${project.board}`)).default);
   let img; if (project.image) { img = new Image(); img.src = `/projects/${id}/${project.image}`; await img.decode(); }
   const cv = document.createElement('canvas'); const [W, H] = size(project); cv.width = W * z; cv.height = H * z; const g = cv.getContext('2d', { willReadFrequently: true, alpha: false }); g.scale(z, z);
-  window.grab = t => { drawFrame(g, c, t, img); return cv.toDataURL('image/jpeg', .94).slice(23); }; window.ready = true;
+  window.grab = t => { if (board && c.scenes.find(s => t < s.end)?.board) board(g, t); else drawFrame(g, c, t, img); return cv.toDataURL('image/jpeg', .94).slice(23); }; window.ready = true;
 } catch (e) { window.failed = String(e.stack || e); }
 </script>

@@ -466,10 +466,10 @@ function sheet(P, s, t, c, img, a) {
 /** Draw time t (seconds) of a compiled project. Same call for preview and export. */
 /** Tall short: headline on top, then areas of the wide scene restacked, then large captions. */
 /** The presenter stands behind the caption strip: large when alone ("talk"), smaller under a chart. Lips follow the recorded voice. */
-function presenter(g, c, s, t) {
+export function presenter(g, c, s, t) {
   const L = (c._say ||= c.scenes.flatMap(s => s.phrases.map(x => ({ at: s.start + x.start - .25, end: s.start + x.end, mood: x.mood })))), moods = (c._mood ||= L.reduce((a, x) => (a.push(x.mood || a.at(-1) || 'happy'), a), [])), i = Math.max(0, L.findLastIndex(x => x.at <= t)), face = blend(moods[Math.max(0, i - 1)], moods[i], i ? io((t - L[i].at) / .8) : 1);
   const f = Math.round(t * 30), M = c.mouth, mouth = M ? [1, 2, 3, 2, 1].reduce((a, w, j) => a + w * (M[f + j - 2] || 0), 0) / 9 : t > L[i].at + .25 && t < L[i].end ? .35 + .3 * Math.sin(t * 19) * Math.sin(t * 7) : 0;
-  const wide = c.p.format !== 'tall', place = s => wide ? s.type === 'talk' ? [960, 480, 1.3] : [1752, 722, .92] : s.type === 'talk' ? [540, 725, 1.62] : [s.side === 'left' ? 280 : s.side === 'right' ? 800 : 540, 1040, 1], spot = (q, p) => solo(c.p, q) ? place(q) : [p?.[0] ?? 960, 1800, p?.[2] ?? 1.3], [x, y, z] = c.scenes.reduce((p, q) => p ? spot(q, p).map((v, j) => mix(p[j], v, io((t - q.start + .45) / 1.2))) : spot(q), null); if (wide && y > 1500) return; // glide between scenes
+  const wide = c.p.format !== 'tall', corner = [1752, 806, .74], place = s => wide ? s.board ? corner : s.type === 'talk' ? [960, 480, 1.3] : [1752, 722, .92] : s.type === 'talk' ? [540, 725, 1.62] : [s.side === 'left' ? 280 : s.side === 'right' ? 800 : 540, 1040, 1], spot = (q, p) => solo(c.p, q) ? place(q) : [p?.[0] ?? (c.p.board ? corner[0] : 960), 1800, p?.[2] ?? (c.p.board ? corner[2] : 1.3)], [x, y, z] = c.scenes.reduce((p, q) => p ? spot(q, p).map((v, j) => mix(p[j], v, io((t - q.start + .45) / 1.2))) : spot(q), null); if (wide && y > 1500) return; // glide between scenes
   g.save(); g.beginPath(); g.rect(0, 0, wide ? W : 1080, wide ? H - 5 : 1397); g.clip(); avatar(g, { x, y, s: z, face, mouth, blink: cl(1.6 - Math.abs(t % 3.7 - 3.5) / .075), t }); g.restore(); if (!wide) { g.fillStyle = '#3b271a'; g.fillRect(0, 1396, 1080, 224); }
 }
 function drawTall(g, c, t, img) {
