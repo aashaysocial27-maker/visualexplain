@@ -109,7 +109,7 @@ function eq(P, parts, size, draw, X, Y, col) {
 
 // ---------- scenes ----------
 const S = {
-  talk() {},
+  talk(P, s) { P.text(s.title.replace(/\s*\|\s*/, ' '), W / 2, 125, { size: 84, font: 'VHead', align: 'center', max: 1720 }); }, // wide only; a tall video draws its own title
   diagram,
   title(P, s, t, c) {
     const { heading, kicker, words } = s.params, C = P.c, k = out(t / .9);
@@ -346,7 +346,7 @@ const S = {
 function presenter(g, c, s, t) {
   const L = (c._say ||= c.scenes.flatMap(s => s.phrases.map(x => ({ at: s.start + x.start - .25, end: s.start + x.end, mood: x.mood })))), moods = (c._mood ||= L.reduce((a, x) => (a.push(x.mood || a.at(-1) || 'happy'), a), [])), i = Math.max(0, L.findLastIndex(x => x.at <= t)), face = blend(moods[Math.max(0, i - 1)], moods[i], i ? io((t - L[i].at) / .8) : 1);
   const f = Math.round(t * 30), M = c.mouth, mouth = M ? [1, 2, 3, 2, 1].reduce((a, w, j) => a + w * (M[f + j - 2] || 0), 0) / 9 : t > L[i].at + .25 && t < L[i].end ? .35 + .3 * Math.sin(t * 19) * Math.sin(t * 7) : 0;
-  const wide = c.p.format !== 'tall', place = s => wide ? s.type === 'talk' ? [960, 560, 1.15] : [1752, 722, .92] : s.type === 'talk' ? [540, 725, 1.62] : [s.side === 'left' ? 280 : s.side === 'right' ? 800 : 540, 1040, 1], [x, y, z] = c.scenes.reduce((p, q) => p ? p.map((v, j) => mix(v, place(q)[j], io((t - q.start + .45) / 1.2))) : place(q), null); // glide between scenes
+  const wide = c.p.format !== 'tall', place = s => wide ? s.type === 'talk' ? [960, 480, 1.3] : [1752, 722, .92] : s.type === 'talk' ? [540, 725, 1.62] : [s.side === 'left' ? 280 : s.side === 'right' ? 800 : 540, 1040, 1], [x, y, z] = c.scenes.reduce((p, q) => p ? p.map((v, j) => mix(v, place(q)[j], io((t - q.start + .45) / 1.2))) : place(q), null); // glide between scenes
   g.save(); g.beginPath(); g.rect(0, 0, wide ? W : 1080, wide ? H - 5 : 1397); g.clip(); avatar(g, { x, y, s: z, face, mouth, blink: cl(1.6 - Math.abs(t % 3.7 - 3.5) / .075), t }); g.restore(); if (!wide) { g.fillStyle = '#3b271a'; g.fillRect(0, 1396, 1080, 224); }
 }
 function drawTall(g, c, t, img) {
@@ -367,13 +367,13 @@ export function drawFrame(g, c, t, img) {
   g.save(); if (tr === 'slide') g.translate(90 * (1 - a), 0); if (tr === 'zoom') { g.translate(W / 2, H / 2); const z = .93 + .07 * a; g.scale(z, z); g.translate(-W / 2, -H / 2); }
   if (s.room) { g.translate(20, 105); g.scale(.83, .83); g.beginPath(); g.rect(0, 0, W, 985); g.clip(); } // leave the right-hand side to the presenter
   P.a(a * (1 - b), () => S[s.type](P, s, l, c, img, at)); g.restore();
-  if (s.type !== 'title') { const same = c.scenes[s.i - 1]?.title === s.title; P.a(same ? 1 : a, () => { const w = P.measure(s.title, 32, 'VBodyB'); P.a(.85, () => P.box(56, 40, w + 48, 60, { r: 12, fill: s.background || C.bg })); P.text(s.title, 80, 71, { size: 32, font: 'VBodyB', color: C.text }); }); }
+  if (s.type !== 'title' && s.type !== 'talk') { const same = c.scenes[s.i - 1]?.title === s.title; P.a(same ? 1 : a, () => { const w = P.measure(s.title, 32, 'VBodyB'); P.a(.85, () => P.box(56, 40, w + 48, 60, { r: 12, fill: s.background || C.bg })); P.text(s.title, 80, 71, { size: 32, font: 'VBodyB', color: C.text }); }); }
   if (s.params?.credit) P.a(a * (1 - b), () => P.text(s.params.credit, W - 80, 71, { size: 25, color: C.mute, align: 'right' }));
   const who = c.p.presenter; if (who) presenter(g, c, s, t);
-  const cp = c.p.captions || {}; if (cp.on !== false) { const k = (c._cap ||= captions(c)).find(k => t >= k.start && t < k.end); if (k) caption(P, k.text, cp, c.p.terms || [], who ? 790 : W / 2); }
+  const cp = c.p.captions || {}; if (cp.on !== false) { const k = (c._cap ||= captions(c)).find(k => t >= k.start && t < k.end); if (k) caption(P, k.text, cp, c.p.terms || [], who && s.type !== 'talk' ? 790 : W / 2, who); }
   g.fillStyle = C.line; g.fillRect(0, H - 5, W, 5); g.fillStyle = C.att; g.fillRect(0, H - 5, W * t / c.dur, 5); g.restore();
 }
-function caption(P, text, cp, terms, mid) {
+function caption(P, text, cp, terms, mid, solid) {
   const size = cp.size || 38, y = cp.position === 'top' ? 60 : 985, T = terms.map(x => x.toLowerCase()), ws = text.split(' '), low = ws.map(w => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '')), hot = ws.map(() => false); for (const k of T) { const q = k.split(' '); for (let i = 0; i + q.length <= ws.length; i++) if (q.every((x, j) => low[i + j] === x || low[i + j] === x + 's')) q.forEach((_, j) => hot[i + j] = true); }
-  const sp = P.measure(' ', size, 'VBody'), wd = ws.map((w, i) => P.measure(w, size, hot[i] ? 'VBodyB' : 'VBody')), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let x = mid - tot / 2; P.a(.82, () => P.box(x - 28, y - size * .85, tot + 56, size * 1.7, { r: 12, fill: P.c.bg2 })); ws.forEach((w, i) => { P.text(w, x, y + 2, { size, font: hot[i] ? 'VBodyB' : 'VBody', color: hot[i] ? P.c.att : P.c.text }); x += wd[i] + sp; });
+  const sp = P.measure(' ', size, 'VBody'), wd = ws.map((w, i) => P.measure(w, size, hot[i] ? 'VBodyB' : 'VBody')), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let x = mid - tot / 2; P.a(solid ? 1 : .82, () => P.box(x - 28, y - size * .85, tot + 56, size * 1.7, { r: 12, fill: P.c.bg2 })); ws.forEach((w, i) => { P.text(w, x, y + 2, { size, font: hot[i] ? 'VBodyB' : 'VBody', color: hot[i] ? P.c.att : P.c.text }); x += wd[i] + sp; });
 }
