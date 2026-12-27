@@ -4,6 +4,7 @@ export const W = 1920, H = 1080, LEAD = 0.6, TAIL = 0.7, PAUSE = 0.35;
 export const THEMES = {
   petrol: { bg: '#0c1a1f', bg2: '#12272e', panel: '#17313a', line: '#48666f', text: '#f4efe4', mute: '#9fb4b8', att: '#ffb454', ff: '#86c5ff', norm: '#d9c9a3', emb: '#7fdcbc', out: '#ff8370', dark: '#0c1a1f' },
   aubergine: { bg: '#1b1424', bg2: '#271c34', panel: '#332544', line: '#6b5a80', text: '#f6eff8', mute: '#b8a8c6', att: '#ffc857', ff: '#8fb8ff', norm: '#d8c7e6', emb: '#8fe3b0', out: '#ff7f8e', dark: '#1b1424' },
+  white: { bg: '#ffffff', bg2: '#f4f2fa', panel: '#eae6f5', line: '#b3aac8', text: '#1f1637', mute: '#665d7d', att: '#6a2bd9', ff: '#1f5fd0', norm: '#8a7fa8', emb: '#0c7a4d', out: '#c81e4a', dark: '#ffffff' },
   paper: { bg: '#f5f1e6', bg2: '#ebe5d4', panel: '#ffffff', line: '#a89f8a', text: '#22282c', mute: '#5f6668', att: '#c06a00', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', dark: '#ffffff' },
 };
 export const TRANSITIONS = ['fade', 'slide', 'zoom', 'cut'];
