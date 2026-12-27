@@ -81,6 +81,7 @@ export const REGISTRY = {
   rules: { about: 'Hand-written code run line by line on example mails', cues: ['code'], need: ['rules', 'mails'] },
   signs: { about: 'How often each sign occurs in two groups, and the weight learned from that', cues: ['weights', 'start'], need: ['rows'], data: ['filter'] },
   weigh: { about: 'Learned weights added up for one mail, then turned into a chance', cues: ['total', 'chance'], need: ['mail', 'rows'], data: ['filter'] },
+  moment: { about: 'A person whose face changes with the story, and a message that is blocked or delivered', cues: ['message', 'table', 'cold', 'blocked', 'arrive', 'reply'], need: ['message', 'steps'] },
   versus: { about: 'Table with two columns, revealed row by row', cues: [], need: ['heads', 'rows'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
@@ -104,7 +105,7 @@ export function validate(p) {
     if (!s.phrases?.length) e(`${w}: no narration`);
     const ph = new Set((s.phrases || []).map(x => x.id));
     if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
-    for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`);
+    for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`); else if (x.speed !== undefined && !(x.speed >= .6 && x.speed <= 1.6)) e(`${w}: phrase ${x.id} speed must be 0.6 to 1.6`);
     const cue = (c, what) => { const m = cueRe.exec(c || ''); if (!m || !ph.has(m[1])) e(`${w}: ${what} points to missing phrase "${c}"`); };
     for (const k of R.need) if (s.params?.[k] === undefined) e(`${w}: missing parameter "${k}"`);
     for (const k of R.data || []) if (!p.data?.[k]) e(`${w}: project.data.${k} is required`);
@@ -113,6 +114,7 @@ export function validate(p) {
     if (s.type === 'routes' && p.data?.map) { const M = p.data.map, has = i => M.nodes?.some(n => n.id === i); if (!has(M.from) || !has(M.to) || M.roads.some(r => !has(r.a) || !has(r.b) || !(r.min > 0))) e(`${w}: the road map has a missing place or time`); else if (!fastest(M)) e(`${w}: no allowed route reaches the destination`); for (const r of s.params?.rows || []) if (!r.path || r.path.some((x, i) => i && !road(M, r.path[i - 1], x))) e(`${w}: route ${r.path} uses a road that does not exist`); }
     if (s.type === 'temperature' && s.params?.temps && (!s.params.temps.length || s.params.temps.some(x => !(x.T > 0)) || s.params.words?.length !== s.params.logits?.length)) e(`${w}: temperatures must be above 0, with one score per word`);
     if (s.type === 'signs' || s.type === 'weigh') for (const r of s.params?.rows || []) if (r.id && !p.data?.filter?.signs?.some(g => g.id === r.id && g.spam > 0 && g.good > 0)) e(`${w}: sign "${r.id}" is missing or has a percentage of 0`);
+    if (s.type === 'moment') for (const q of s.params?.steps || []) if (!(q.mood >= -1 && q.mood <= 1)) e(`${w}: mood must be -1 (sad) to 1 (happy)`);
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
     if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);
     if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);
