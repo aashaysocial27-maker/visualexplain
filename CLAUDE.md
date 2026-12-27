@@ -9,6 +9,7 @@ When asked to make a video for `projects/<id>`, look at its `source.*` image and
    - Narration explains, it does not read labels aloud. One idea per phrase, plain words, short sentences. Write numbers and symbols as spoken in `say`; put the written form in `text`.
    - Animations start on phrases (`"at": "p2"`, or `"p2+0.8"`), never on fixed seconds.
    - To show students which part of the source sheet a scene explains, add `sheet` to the scene (`projects/what-is-ai-a3`): `n` is the box number, `ids` the box, `until` the phrase where the zoomed sheet shrinks into the corner, `follow` moves a marker over `graph.parts`.
+   - For a conversation, define two people in `cast` (name, role, voice, look) and put `who` on every phrase (`projects/what-is-ai-interview`). `interview` shows both at a desk; other scenes show the speaker in the corner. `scorecard` computes accuracy and cost from counts.
    - Say on screen (`params.credit`) when numbers are made up or patterns are illustrative. Never type a calculated result: put inputs in `data` and let `core.js` compute it.
 4. **Check.** `node cli.mjs check <id>` must show no errors and no "never explained" components. Then `node cli.mjs voice <id>` and `node cli.mjs stills <id>`, and look at the images in `projects/<id>/stills` for overlaps or clipped text.
 5. **Export.** `node cli.mjs export <id>` (`--draft` for a fast half-size version, `--theme paper` to try another colour theme without editing the project).
