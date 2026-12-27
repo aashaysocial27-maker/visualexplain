@@ -125,6 +125,7 @@ export function validate(p) {
     if (!s.phrases?.length) e(`${w}: no narration`);
     const ph = new Set((s.phrases || []).map(x => x.id));
     if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
+    if (s.side && !['left', 'right'].includes(s.side)) e(`${w}: side must be left or right`);
     if (s.type === 'talk' && !p.presenter) e(`${w}: "talk" needs a presenter`);
     for (const x of s.phrases || []) if (x.mood && !Object.hasOwn(MOODS, x.mood)) e(`${w}: unknown mood "${x.mood}"`);
     for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`);

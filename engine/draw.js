@@ -346,7 +346,7 @@ const S = {
 function presenter(g, c, s, t) {
   const L = (c._say ||= c.scenes.flatMap(s => s.phrases.map(x => ({ at: s.start + x.start - .25, end: s.start + x.end, mood: x.mood })))), moods = (c._mood ||= L.reduce((a, x) => (a.push(x.mood || a.at(-1) || 'happy'), a), [])), i = Math.max(0, L.findLastIndex(x => x.at <= t)), face = blend(moods[Math.max(0, i - 1)], moods[i], i ? out((t - L[i].at) / .4) : 1);
   const f = Math.round(t * 30), M = c.mouth, mouth = M ? ((M[f - 1] || 0) + 2 * (M[f] || 0) + (M[f + 1] || 0)) / 4 : t > L[i].at + .25 && t < L[i].end ? .35 + .3 * Math.sin(t * 19) * Math.sin(t * 7) : 0, big = s.type === 'talk';
-  g.save(); g.beginPath(); g.rect(0, 0, 1080, 1397); g.clip(); avatar(g, { x: 540, y: big ? 725 : 1040, s: big ? 1.62 : 1, face, mouth, blink: t % 3.1 > 2.98 ? 1 : 0, t }); g.restore(); g.fillStyle = '#3b271a'; g.fillRect(0, 1396, 1080, 224);
+  g.save(); g.beginPath(); g.rect(0, 0, 1080, 1397); g.clip(); avatar(g, { x: s.side === 'left' ? 280 : s.side === 'right' ? 800 : 540, y: big ? 725 : 1040, s: big ? 1.62 : 1, face, mouth, blink: t % 3.1 > 2.98 ? 1 : 0, t }); g.restore(); g.fillStyle = '#3b271a'; g.fillRect(0, 1396, 1080, 224);
 }
 function drawTall(g, c, t, img) {
   const TW = 1080, TH = 1920, C = THEMES[c.p.theme] || THEMES.petrol, P = new Pen(g, C); t = cl(t, 0, c.dur - 1e-4); const s = c.scenes.find(s => t < s.end) || c.scenes.at(-1), l = t - s.start, at = k => s.cue(s.cues?.[k]), first = !s.i, a = first ? 1 : out(l / .4);
