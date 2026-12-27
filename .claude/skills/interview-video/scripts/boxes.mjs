@@ -1,0 +1,9 @@
+// Draw graph nodes (blue) and parts (red) on the sheet, as four overlapping crops. Usage: node boxes.mjs <id> <outdir>
+import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process';
+const [id, out] = process.argv.slice(2); if (!id || !out) { console.error('Usage: node boxes.mjs <project id> <outdir>'); process.exit(1); }
+const dir = path.resolve(import.meta.dirname, '../../../../projects', id), p = JSON.parse(fs.readFileSync(path.join(dir, 'project.json'))), G = p.graph, all = [...G.nodes.map(n => [n, 'blue']), ...(G.parts || []).map(n => [n, 'red'])];
+const bad = all.filter(([n]) => !(n.x >= 0 && n.y >= 0 && n.w > 0 && n.h > 0 && n.x + n.w <= G.width && n.y + n.h <= G.height)); for (const [n] of bad) console.log(`Outside the sheet: ${n.id}`);
+const img = path.join(dir, p.image), size = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', img], { encoding: 'utf8' }).stdout.trim(); if (size !== `${G.width},${G.height}`) { console.log(`graph is ${G.width},${G.height} but the image is ${size}`); process.exitCode = 1; }
+const draw = all.map(([n, c]) => `drawbox=x=${Math.round(n.x)}:y=${Math.round(n.y)}:w=${Math.round(n.w)}:h=${Math.round(n.h)}:color=${c}:t=3`).join(','), w = Math.round(G.width * .54), h = Math.round(G.height * .54); fs.mkdirSync(out, { recursive: true });
+for (const [name, x, y] of [['1-top-left', 0, 0], ['2-top-right', G.width - w, 0], ['3-bottom-left', 0, G.height - h], ['4-bottom-right', G.width - w, G.height - h]]) { const f = path.join(out, name + '.png'), r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', img, '-vf', `format=rgb24,${draw},crop=${w}:${h}:${x}:${y}`, '-frames:v', '1', f], { encoding: 'utf8' }); if (r.status) { console.error(r.stderr); process.exit(1); } console.log(f); }
+if (bad.length) process.exitCode = 1;
