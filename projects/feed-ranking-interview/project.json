@@ -1,0 +1,1510 @@
+{
+ "version": 1,
+ "id": "feed-ranking-interview",
+ "title": "Ranking a photo feed: interview on a whiteboard",
+ "image": "source.png",
+ "board": "board.js",
+ "theme": "paper",
+ "presenter": "labs",
+ "voice": "xm_teen",
+ "speed": 0.89,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "funnel",
+  "retrieval",
+  "ranking",
+  "two-tower",
+  "weights",
+  "weight",
+  "engagement",
+  "A/B test",
+  "rules"
+ ],
+ "cast": {
+  "I": {
+   "name": "Nina",
+   "role": "Interviewer, Head of AI",
+   "voice": "bf_emma",
+   "speed": 1,
+   "look": {
+    "skin": "#e8b48f",
+    "shade": "#cf9672",
+    "hair": "#4a2c22",
+    "suit": "#6b3f63",
+    "style": "bob",
+    "glasses": true
+   }
+  },
+  "C": {
+   "name": "David",
+   "role": "Senior AI Lead",
+   "voice": "am_michael",
+   "speed": 1.02,
+   "look": {
+    "skin": "#b57c55",
+    "shade": "#955f3d",
+    "hair": "#1f1a1c",
+    "suit": "#24425c",
+    "style": "short",
+    "tie": "#c26a00"
+   }
+  }
+ },
+ "data": {
+  "feed": {
+   "weights": {
+    "like": 1,
+    "comment": 8,
+    "share": 10,
+    "hide": -40
+   },
+   "posts": {
+    "wedding": [
+     0.3,
+     0.09,
+     0.01,
+     0.001
+    ],
+    "furious": [
+     0.05,
+     0.11,
+     0.02,
+     0.03
+    ]
+   },
+   "ms": [
+    20,
+    30,
+    80,
+    10
+   ]
+  }
+ },
+ "graph": {
+  "width": 2614,
+  "height": 1848,
+  "groups": [],
+  "edges": [],
+  "nodes": [
+   {
+    "id": "q",
+    "label": "The question",
+    "x": 44,
+    "y": 24,
+    "w": 2100,
+    "h": 120,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "start",
+    "label": "Start here",
+    "x": 44,
+    "y": 172,
+    "w": 396,
+    "h": 796,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "whole",
+    "label": "The whole picture",
+    "x": 458,
+    "y": 172,
+    "w": 2112,
+    "h": 796,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "steps",
+    "label": "Step by step",
+    "x": 44,
+    "y": 984,
+    "w": 2526,
+    "h": 266,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "why",
+    "label": "Keep asking why",
+    "x": 44,
+    "y": 1266,
+    "w": 704,
+    "h": 300,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "wrong",
+    "label": "When it goes wrong",
+    "x": 764,
+    "y": 1266,
+    "w": 592,
+    "h": 300,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "weights",
+    "label": "What counts how much",
+    "x": 1372,
+    "y": 1266,
+    "w": 592,
+    "h": 300,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "big",
+    "label": "Why not one big model",
+    "x": 1980,
+    "y": 1266,
+    "w": 592,
+    "h": 300,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "say",
+    "label": "Say it in 30 seconds",
+    "x": 44,
+    "y": 1582,
+    "w": 1006,
+    "h": 212,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "follow",
+    "label": "Likely follow-up",
+    "x": 1064,
+    "y": 1582,
+    "w": 798,
+    "h": 212,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "mistake",
+    "label": "Mistake to avoid",
+    "x": 1878,
+    "y": 1582,
+    "w": 694,
+    "h": 212,
+    "kind": "data",
+    "sourceOnly": true
+   }
+  ],
+  "parts": [
+   {
+    "id": "funnel",
+    "x": 728,
+    "y": 220,
+    "w": 1568,
+    "h": 254
+   },
+   {
+    "id": "r1",
+    "x": 668,
+    "y": 562,
+    "w": 584,
+    "h": 36
+   },
+   {
+    "id": "r2",
+    "x": 668,
+    "y": 600,
+    "w": 584,
+    "h": 36
+   },
+   {
+    "id": "r3",
+    "x": 668,
+    "y": 638,
+    "w": 584,
+    "h": 36
+   },
+   {
+    "id": "r4",
+    "x": 668,
+    "y": 676,
+    "w": 584,
+    "h": 36
+   },
+   {
+    "id": "mix",
+    "x": 720,
+    "y": 846,
+    "w": 596,
+    "h": 110
+   },
+   {
+    "id": "measure",
+    "x": 1570,
+    "y": 890,
+    "w": 982,
+    "h": 66
+   },
+   {
+    "id": "s5",
+    "x": 1728,
+    "y": 1034,
+    "w": 410,
+    "h": 204
+   },
+   {
+    "id": "w1",
+    "x": 776,
+    "y": 1342,
+    "w": 564,
+    "h": 58
+   },
+   {
+    "id": "w2",
+    "x": 776,
+    "y": 1402,
+    "w": 564,
+    "h": 52
+   },
+   {
+    "id": "w3",
+    "x": 776,
+    "y": 1458,
+    "w": 564,
+    "h": 56
+   },
+   {
+    "id": "b1",
+    "x": 1984,
+    "y": 1310,
+    "w": 580,
+    "h": 54
+   },
+   {
+    "id": "b2",
+    "x": 1984,
+    "y": 1366,
+    "w": 428,
+    "h": 30
+   },
+   {
+    "id": "b3",
+    "x": 1984,
+    "y": 1398,
+    "w": 580,
+    "h": 80
+   },
+   {
+    "id": "k1",
+    "x": 1384,
+    "y": 1348,
+    "w": 564,
+    "h": 30
+   },
+   {
+    "id": "k4",
+    "x": 1384,
+    "y": 1450,
+    "w": 564,
+    "h": 30
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "type": "interview",
+   "title": "The interview",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Question 244",
+      "text": "A system design question about feeds"
+     },
+     {
+      "at": "p2",
+      "tag": "Question 244",
+      "text": "How would you predict what a user will engage with, and rank the feed?"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Hello David. Today I have a system design question for you. It is about the feed in a photo app."
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "The app gets millions of new posts every minute. How would you design an AI system that predicts which posts one user will engage with, and ranks the feed?",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "type": "diagram",
+   "title": "How to use your A3",
+   "transition": "fade",
+   "params": {
+    "mode": "source"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "If you are practising at home, keep your A three sheet next to you.",
+     "pause": 0.3,
+     "text": "If you are practising at home, keep your A3 sheet next to you."
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "Box eight is what you say first. Box two is your proof, and box three is your method."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "Boxes four to seven, and box nine, are for when I ask more. Box one is the background, and box ten is the mistake to avoid.",
+     "pause": 0.6
+    }
+   ],
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "q"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "say"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+2.2",
+     "ids": [
+      "whole"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+3.8",
+     "ids": [
+      "steps"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "why",
+      "wrong",
+      "weights",
+      "big",
+      "follow"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3+4.2",
+     "ids": [
+      "start"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3+6",
+     "ids": [
+      "mistake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "type": "list",
+   "title": "The short answer",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "1. Fetch",
+      "text": "About 1,500 candidates, very fast"
+     },
+     {
+      "at": "p3",
+      "big": "2. Rank",
+      "text": "A small model, then a big one, predict what this user will do"
+     },
+     {
+      "at": "p4",
+      "big": "3. Mix",
+      "text": "Rules keep the feed varied and safe"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 8,
+    "ids": [
+     "say"
+    ],
+    "until": "p2",
+    "follow": [],
+    "tag": "Say it",
+    "tone": "emb"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "You cannot score every post for every user. There are too many. So I build a funnel."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "First, retrieval. That means, I quickly fetch about fifteen hundred posts that might fit."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Then, ranking. A small model shortens the list, and a big model predicts what this user will do with each post."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Last, rules. They mix the feed, so it does not show the same thing again and again.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "fun",
+   "type": "talk",
+   "title": "A funnel?",
+   "transition": "fade",
+   "params": {},
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "A funnel? Think of a company that wants to hire someone.",
+     "mood": "surprised",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Five thousand people apply. Nobody can interview them all. So first, you spend ten seconds on each CV.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "id": "p3",
+     "say": "Then you call twenty people. And you only interview five.",
+     "mood": "happy",
+     "pause": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "The feed works in the same way. It starts with a hundred million posts.",
+     "mood": "happy",
+     "pause": 0.6
+    },
+    {
+     "id": "p5",
+     "say": "An index fetches fifteen hundred of them. A small model keeps three hundred.",
+     "pause": 0.7
+    },
+    {
+     "id": "p6",
+     "say": "The big model checks those three hundred carefully. And the rules choose the last twenty.",
+     "pause": 0.9
+    },
+    {
+     "id": "p7",
+     "say": "Now add up the time. A hundred and forty milliseconds. Our limit is two hundred, so we made it.",
+     "mood": "confident",
+     "pause": 1
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "ask1",
+   "type": "interview",
+   "title": "Follow-up question 1",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 1",
+      "text": "Why not one big model over all the posts?"
+     }
+    ],
+    "timer": {
+     "at": "p1+4.6",
+     "secs": 4
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "But why so many steps? Why not use one big model for all the posts?",
+     "pause": 5.2
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "type": "list",
+   "title": "One big model is too slow",
+   "transition": "fade",
+   "params": {
+    "credit": "Worked example from the sheet",
+    "items": [
+     {
+      "at": "p2",
+      "big": "7.5 hours",
+      "text": "100,000,000 posts × 0.27 ms, for one refresh"
+     },
+     {
+      "at": "p3",
+      "big": "80 ms",
+      "text": "300 posts × 0.27 ms, with the funnel"
+     },
+     {
+      "at": "p4",
+      "big": "The price",
+      "text": "Some good posts are thrown out too early"
+     },
+     {
+      "at": "p5",
+      "big": "Over 90%",
+      "text": "of the true top 20 must survive the first step"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 7,
+    "ids": [
+     "big"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "b1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "b2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "b3"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "Because of time and money. A big model needs about a quarter of a millisecond for one post. That sounds like nothing."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "But for a hundred million posts, that is seven and a half hours. For one person, who opens the app once.",
+     "pause": 0.5
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "With the funnel, the big model only sees three hundred posts. That takes about eighty milliseconds."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "It is not free. The first step will throw out a few good posts."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "So I measure it. How many of the true top twenty survive the first step? My goal is over ninety percent.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "src",
+   "type": "grid",
+   "title": "Where do the 1,500 come from?",
+   "transition": "fade",
+   "params": {
+    "heads": [
+     "Source",
+     "How many",
+     "Why"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "People you follow",
+      "cells": [
+       {
+        "t": "700"
+       },
+       {
+        "t": "you asked for them"
+       }
+      ]
+     },
+     {
+      "at": "p3",
+      "label": "Similar to your likes",
+      "cells": [
+       {
+        "t": "500"
+       },
+       {
+        "t": "two-tower model"
+       }
+      ]
+     },
+     {
+      "at": "p4",
+      "label": "Popular near you",
+      "cells": [
+       {
+        "t": "200"
+       },
+       {
+        "t": "helps new users"
+       }
+      ]
+     },
+     {
+      "at": "p4+2.6",
+      "label": "Very new posts",
+      "cells": [
+       {
+        "t": "100"
+       },
+       {
+        "t": "give new things a chance"
+       }
+      ]
+     }
+    ]
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "whole"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "r1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "r2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "r3"
+      ]
+     },
+     {
+      "at": "p4+2.6",
+      "ids": [
+       "r4"
+      ]
+     }
+    ],
+    "tag": "Your proof",
+    "tone": "att"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "And where do your fifteen hundred posts come from?",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "From four places. Seven hundred come from people you follow. That is what you asked for."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Five hundred are similar to posts you liked before. A two-tower model finds them."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Two hundred are popular near you. And one hundred are very new, so new people get a chance.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "tow",
+   "type": "talk",
+   "title": "Two towers?",
+   "transition": "fade",
+   "params": {},
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Two towers? It sounds strange, but the idea is simple.",
+     "mood": "surprised",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "One model turns the person into a list of numbers. A second model does the same with every post.",
+     "mood": "thinking",
+     "pause": 0.8
+    },
+    {
+     "id": "p3",
+     "say": "Real lists are long. Let's use only two numbers, so we can draw a map. This user likes cats a lot, and travel a little.",
+     "mood": "happy",
+     "pause": 0.8
+    },
+    {
+     "id": "p4",
+     "say": "Now put the posts on the same map. Close together means, this post probably fits.",
+     "mood": "happy",
+     "pause": 1
+    },
+    {
+     "id": "p5",
+     "say": "And the posts are on the map before you open the app. So finding the nearest ones takes about ten milliseconds.",
+     "mood": "confident",
+     "pause": 0.9
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "ask2",
+   "type": "interview",
+   "title": "Follow-up question 2",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 2",
+      "text": "Your model says: engagement 0.9. Is it a good post?"
+     }
+    ],
+    "timer": {
+     "at": "p1+5.5",
+     "secs": 4
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Your model looks at a post, and says, engagement: zero point nine. Is it a good post?",
+     "pause": 5.2,
+     "text": "Your model looks at a post, and says, engagement: 0.9. Is it a good post?"
+    }
+   ]
+  },
+  {
+   "id": "multi",
+   "type": "list",
+   "title": "One number is not enough",
+   "transition": "fade",
+   "params": {
+    "credit": "Example weights from the sheet",
+    "items": [
+     {
+      "at": "p1",
+      "big": "0.9 of what?",
+      "text": "An angry comment is engagement, too"
+     },
+     {
+      "at": "p2",
+      "big": "Predict",
+      "text": "Like, comment, share and hide, one by one"
+     },
+     {
+      "at": "p3",
+      "big": "Weigh",
+      "text": "Like +1, comment +8, share +10, hide −40"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 6,
+    "ids": [
+     "weights"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p3+3.2",
+      "ids": [
+       "k1"
+      ]
+     },
+     {
+      "at": "p3+4.6",
+      "ids": [
+       "k4"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "I cannot tell you. An angry comment is engagement, too. One number hides the difference between joy and anger."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "So the big model predicts several actions. Will this user like it? Comment? Share it? Or hide it?"
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Then the product team gives every action a weight. A like counts plus one. Hiding a post counts minus forty.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "type": "talk",
+   "title": "From chances to one value",
+   "transition": "fade",
+   "params": {},
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let's calculate it for one post. A friend's wedding.",
+     "mood": "happy",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "There is a thirty percent chance of a like, times one. And a nine percent chance of a comment, times eight. That is already the biggest part.",
+     "mood": "thinking",
+     "pause": 0.8
+    },
+    {
+     "id": "p3",
+     "say": "Add a little for a share, and take away a little for a hide. The value is one point zero eight.",
+     "mood": "happy",
+     "pause": 1
+    },
+    {
+     "id": "p4",
+     "say": "Now a post that makes people furious. It gets even more comments. So it looks great, right?",
+     "mood": "surprised",
+     "pause": 0.8
+    },
+    {
+     "id": "p5",
+     "say": "But there is a three percent chance that the user hides it, and a hide costs forty. The value falls below zero.",
+     "mood": "worried",
+     "pause": 1.2
+    },
+    {
+     "id": "p6",
+     "say": "So the weights decide what kind of feed you build. And people choose the weights, not the model.",
+     "mood": "confident",
+     "pause": 0.9
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "ask3",
+   "type": "interview",
+   "title": "Follow-up question 3",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 3",
+      "text": "So you show the 20 posts with the highest value?"
+     }
+    ],
+    "timer": {
+     "at": "p1+4.6",
+     "secs": 4
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Good. So you simply show the twenty posts with the highest value?",
+     "pause": 5.2
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "type": "list",
+   "title": "No. First, I mix",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "Problem",
+      "text": "The best 20 can be 20 times the same thing"
+     },
+     {
+      "at": "p2",
+      "big": "Variety",
+      "text": "At most two posts per person"
+     },
+     {
+      "at": "p3",
+      "big": "New",
+      "text": "One post in ten is from someone new"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 3,
+    "ids": [
+     "steps"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "s5"
+      ]
+     }
+    ],
+    "tag": "Your method",
+    "tone": "att"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "No. The twenty best single posts are often twenty times the same thing."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "So I add rules. For example, at most two posts from one person."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "And one post in ten is new. If we never show it, we never learn if it is good.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "mix",
+   "type": "talk",
+   "title": "Why the 5 best are not the best 5",
+   "transition": "fade",
+   "params": {},
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here are the five best posts by value. Cat, cat, cat, cat, wedding.",
+     "mood": "happy",
+     "pause": 0.8
+    },
+    {
+     "id": "p2",
+     "say": "The first cat is lovely. But the fourth cat in a row? Boring, even if its value is high.",
+     "mood": "thinking",
+     "pause": 0.9
+    },
+    {
+     "id": "p3",
+     "say": "So we mix. Two cats leave. The wedding moves up. And a cooking video and a new person come in.",
+     "mood": "happy",
+     "pause": 1.2
+    },
+    {
+     "id": "p4",
+     "say": "Every post has its own value. But people judge the feed as a whole.",
+     "mood": "confident",
+     "pause": 0.9
+    },
+    {
+     "id": "p5",
+     "say": "So remember the funnel. Fetch many. Check few. Then mix.",
+     "mood": "happy",
+     "pause": 2.9
+    }
+   ],
+   "theme": "coffee",
+   "board": true
+  },
+  {
+   "id": "wrong",
+   "type": "grid",
+   "title": "When it goes wrong",
+   "transition": "fade",
+   "params": {
+    "heads": [
+     "What you see",
+     "Why",
+     "What I do"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "More and more extreme",
+      "cells": [
+       {
+        "t": "only clicks count",
+        "c": "bad"
+       },
+       {
+        "t": "count hides, ask users",
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "at": "p3",
+      "label": "Same five people",
+      "cells": [
+       {
+        "t": "no mixing",
+        "c": "bad"
+       },
+       {
+        "t": "a variety rule",
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "at": "p4",
+      "label": "Good test, no change live",
+      "cells": [
+       {
+        "t": "learned from its own feed",
+        "c": "bad"
+       },
+       {
+        "t": "correct for position",
+        "c": "good"
+       }
+      ]
+     }
+    ]
+   },
+   "sheet": {
+    "n": 5,
+    "ids": [
+     "wrong"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "w1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "w2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "w3"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "What can go wrong when real people use it?",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "The feed gets more and more extreme. Then only clicks count. I add hides, and I ask users directly."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Or you always see the same five people. Then the variety rule is missing."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "The third one is harder. The first post gets clicks because it is first, even if it is bad. So the model learns from its own feed. I correct for the position.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "biz",
+   "type": "versus",
+   "title": "Is the new feed better?",
+   "transition": "fade",
+   "params": {
+    "heads": [
+     "",
+     "Easy to measure",
+     "What I trust"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Time",
+      "a": "minutes today",
+      "b": "do they come back after 4 weeks?"
+     },
+     {
+      "at": "p3",
+      "label": "Opinion",
+      "a": "number of clicks",
+      "b": "“it was worth my time”"
+     },
+     {
+      "at": "p4",
+      "label": "Proof",
+      "a": "a score on old data",
+      "b": "a live A/B test"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "whole"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "measure"
+      ]
+     }
+    ],
+    "tag": "Your proof",
+    "tone": "att"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "And how do you prove to the business that your feed is better?",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Not with minutes today. Anger can bring you minutes. I check if people come back after four weeks."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "I also ask them if it was worth their time."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "And I decide with an A B test. Half of the users get the new feed, half keep the old one, and we compare.",
+     "pause": 0.7,
+     "text": "And I decide with an A/B test. Half of the users get the new feed, half keep the old one, and we compare."
+    }
+   ]
+  },
+  {
+   "id": "avoid",
+   "type": "versus",
+   "title": "What not to say",
+   "transition": "fade",
+   "params": {
+    "heads": [
+     "",
+     "Weak answer",
+     "Strong answer"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Prediction",
+      "a": "one engagement score",
+      "b": "several actions, also hides"
+     },
+     {
+      "at": "p3",
+      "label": "Weights",
+      "a": "“the model decides”",
+      "b": "people choose them, openly"
+     },
+     {
+      "at": "p4",
+      "label": "Size",
+      "a": "one huge model",
+      "b": "a funnel with a time limit"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 10,
+    "ids": [
+     "mistake"
+    ],
+    "until": "p2",
+    "follow": [],
+    "tag": "Avoid",
+    "tone": "out"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Here is the mistake I hear most often.",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "People predict one engagement score. That rewards clickbait and anger."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "They also say the model decides. No. The product team decides what is good, and writes it down as weights."
+    },
+    {
+     "id": "p4",
+     "who": "I",
+     "say": "And some put one huge model on everything. A senior candidate asks how much time there is.",
+     "pause": 0.7
+    }
+   ]
+  },
+  {
+   "id": "full",
+   "type": "interview",
+   "title": "The full answer",
+   "transition": "fade",
+   "params": {
+    "stack": true,
+    "items": [
+     {
+      "at": "p2",
+      "tag": "Idea",
+      "text": "A funnel: many posts to few"
+     },
+     {
+      "at": "p3",
+      "tag": "Fetch",
+      "text": "Follows, similar, popular, new"
+     },
+     {
+      "at": "p4",
+      "tag": "Rank",
+      "text": "Predict actions, then weigh them"
+     },
+     {
+      "at": "p5",
+      "tag": "Mix",
+      "text": "Variety and new people"
+     },
+     {
+      "at": "p6",
+      "tag": "Proof",
+      "text": "A/B test, return after 4 weeks"
+     }
+    ]
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Now, put it all together for me.",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "I cannot score millions of posts for every user. So I build a funnel that fits into two hundred milliseconds."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "I fetch about fifteen hundred posts, from people they follow, similar posts, popular posts and new ones."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "A small model cuts them to three hundred. A big model predicts likes, comments, shares and hides, and the product team sets the weights."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "Rules mix the last twenty, so the feed stays varied and gives new people a chance."
+    },
+    {
+     "id": "p6",
+     "who": "C",
+     "say": "And I prove it with an A B test. Do people come back, and was it worth their time?",
+     "pause": 0.9,
+     "text": "And I prove it with an A/B test. Do people come back, and was it worth their time?"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "type": "interview",
+   "title": "Your turn",
+   "transition": "fade",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Your turn",
+      "text": "Idea. Fetch. Rank. Mix. Proof."
+     },
+     {
+      "at": "p2",
+      "tag": "Your turn",
+      "text": "How would you design the feed of a photo app?"
+     }
+    ],
+    "timer": {
+     "at": "p2+5",
+     "secs": 6
+    }
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Now it is your turn. Remember the five steps, not every word."
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "How would you design the feed of a photo app? Pause the video, and say it out loud.",
+     "pause": 7
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "title",
+   "title": "AI Builder Labs",
+   "transition": "fade",
+   "params": {
+    "kicker": "For more, check out",
+    "heading": "AI Builder\nLabs",
+    "words": [
+     "So",
+     "don't",
+     "just",
+     "scroll.",
+     "Build",
+     "it."
+    ],
+    "hub": 3,
+    "weights": [
+     0.5,
+     1,
+     0.5,
+     0,
+     2,
+     1.5
+    ],
+    "gap": 30
+   },
+   "cues": {
+    "arcs": "p2+0.8"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "Anger gets a click. A good feed gets people to come back.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "So don't just scroll. Build it."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "Check out AI Builder Labs for more.",
+     "pause": 2.8
+    }
+   ]
+  }
+ ]
+}

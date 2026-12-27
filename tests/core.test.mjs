@@ -27,3 +27,11 @@ test('whiteboard: every mark is drawn while its scene is on screen, and the boar
   const F = (await import(`../projects/${id}/board.js`)).default(W, c, { fit, at: clock(c) }), E = sounds(c, F);
   assert.deepEqual(C.validate(p), []); assert.equal(E.filter(e => e.type === 'magnet').length, 9); assert.ok(F.tl.strokes.every(s => Number.isFinite(s.t0) && s.t1 >= s.t0)); assert.throws(() => clock(c)('sq', 'p1', 'not said'));
 });
+
+test('feed ranking lesson: the spoken numbers are true, and the board can be built', async () => {
+  const id = 'feed-ranking-interview', p = JSON.parse(fs.readFileSync(new URL(`../projects/${id}/project.json`, import.meta.url))), c = C.compile(p, {}), F = p.data.feed, { value, default: make } = await import(`../projects/${id}/board.js`);
+  const w = value(F, 'wedding'), f = value(F, 'furious'); assert.equal(w.sum.toFixed(2), '1.08'); assert.equal(Math.max(...w.part), w.part[1]); assert.ok(f.part[1] > w.part[1] && f.sum < 0); assert.equal(f.sum.toFixed(2), '-0.07');
+  assert.equal(F.ms.reduce((a, b) => a + b), 140); assert.equal(1e8 * .27 / 1000 / 3600, 7.5); assert.ok(Math.abs(300 * .27 - 80) < 2); assert.equal(700 + 500 + 200 + 100, 1500);
+  const W = await import('../engine/board/wb.js'), { fit, clock } = await import('../engine/board/index.js'); W.setFont('tech', JSON.parse(fs.readFileSync(new URL('../assets/fonts/EMSTech.json', import.meta.url))));
+  const B = make(W, c, { fit, at: clock(c) }); assert.deepEqual(C.validate(p), []); assert.ok(B.tl.strokes.every(s => Number.isFinite(s.t0) && s.t1 >= s.t0));
+});

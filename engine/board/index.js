@@ -13,7 +13,13 @@ export async function openBoard(c, make) {
   const F = make(W, c, { fit, at: clock(c) }), B = new W.Board(F.tl, { W: F.size[0], H: F.size[1], ghosts: F.ghosts }), cv = new OffscreenCanvas(1920, 1080), x = cv.getContext('2d'), sum = new OffscreenCanvas(1920, 1080), sx = sum.getContext('2d');
   for (const e of F.tl.erasers) B.objs.push({ draw: (g, t, k) => W.drawEraser(g, e, t, k) });
   B.objs.push(...F.objs, ...F.pens.map(p => ({ draw: (g, t, k) => W.drawMarker(g, p, W.penPose(p, t, F.cam), k, t) })));
-  const shot = t => { // average sub-frames while the camera moves fast
+  // A board that is not changing is drawn once and kept: same camera, no pen, eraser or prop in motion, same marks finished.
+  let kept = ''; const state = t => {
+    if (F.pens.some(p => W.penPose(p, t, F.cam)) || F.tl.erasers.some(e => t > e.t0 - .5 && t < e.t1 + .5) || F.objs.some(o => !o.moves || o.moves.some(([a, b]) => t >= a - .05 && t <= b + .05))) return '';
+    const k = F.cam.at(t), q = F.cam.at(t + 1 / 60), p = F.cam.at(t - 1 / 60); if ([q, p].some(v => v.x !== k.x || v.y !== k.y || v.z !== k.z)) return '';
+    return [k.x, k.y, k.z, F.tl.strokes.filter(s => s.t1 <= t).length, F.tl.erasers.filter(e => e.t1 <= t).length, ...F.objs.map(o => o.moves.filter(m => m[1] <= t).length)].join();
+  };
+  const shot = t => { const s = state(t); if (s && s === kept) return sum; kept = s; // average sub-frames while the camera moves fast
     const a = F.cam.at(t - 1 / 60), b = F.cam.at(t + 1 / 60), far = Math.max(...[[0, 0], [1920, 1080]].map(([u, v]) => { const p = [a.x + (u - 960) / a.z, a.y + (v - 540) / a.z]; return Math.hypot(960 + (p[0] - b.x) * b.z - u, 540 + (p[1] - b.y) * b.z - v); })), n = far < 14 ? 1 : Math.min(30, Math.ceil(far / 4));
     for (let i = 0; i < n; i++) { B.render(x, t + (n > 1 ? (i / (n - 1) - .5) / 60 : 0), F.cam); sx.globalAlpha = 1 / (i + 1); sx.drawImage(cv, 0, 0); } return sum;
   };

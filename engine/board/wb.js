@@ -4,6 +4,7 @@
 //   timeline: Timeline.draw(pen, shapes, t0, opts) schedules strokes; pens float in, draw, lift, park off-frame
 //   render  : Board.render(ctx, t, cam) — board, ghosts, ink (with erasers), texture, objects
 import { clamp, lerp, vnoise, hash, mulberry, TAU } from './lib.js';
+export { mulberry };
 
 export const INK = { black: '#23262c', blue: '#2a5cb3', orange: '#d97757', red: '#c8413a', green: '#2e7a4d' };
 const RGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
