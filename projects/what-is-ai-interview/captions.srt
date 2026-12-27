@@ -271,153 +271,197 @@ nothing. The model costs less than half.
 That is the number I would show the board. Not the accuracy.
 
 69
-00:04:07,611 --> 00:04:09,497
-Good. And when would you not use AI?
+00:04:07,611 --> 00:04:10,852
+And how do you know it really learned, and did not just memorise?
 
 70
-00:04:15,647 --> 00:04:18,748
-When the rule is clear, stable, and must be exact.
+00:04:11,352 --> 00:04:14,655
+Let me show you with something simple. Twelve deliveries.
 
 71
-00:04:19,248 --> 00:04:22,028
-Tax, access control, billing. There, normal
+00:04:14,655 --> 00:04:17,264
+The longer the distance, the longer it takes.
 
 72
-00:04:22,028 --> 00:04:24,744
-code is cheaper, faster, and easy to test.
+00:04:17,614 --> 00:04:22,066
+One model draws a straight line. It is close, but it is never perfect.
 
 73
-00:04:25,094 --> 00:04:28,376
-I use AI when the rules are too many, or too
+00:04:22,416 --> 00:04:25,363
+The other bends until it touches every single
 
 74
-00:04:28,376 --> 00:04:31,732
-fuzzy, to write down. Spam, images, language.
+00:04:25,363 --> 00:04:27,917
+dot. Zero mistakes. It looks brilliant.
 
 75
-00:04:32,082 --> 00:04:34,632
-And when a mistake is expensive, the
+00:04:28,517 --> 00:04:31,302
+Now come forty new deliveries. And suddenly,
 
 76
-00:04:34,632 --> 00:04:37,325
-model only suggests. A person decides.
+00:04:31,302 --> 00:04:33,517
+the perfect model is the worse one.
 
 77
-00:04:38,975 --> 00:04:41,527
-Last one. The model is live. What can go wrong?
+00:04:33,867 --> 00:04:37,604
+It learned the old answers by heart. We call that overfitting.
 
 78
-00:04:47,677 --> 00:04:50,591
-Three things, and I plan for them before launch.
+00:04:37,954 --> 00:04:42,182
+So I only trust a score on data the model has never seen. For
 
 79
-00:04:51,091 --> 00:04:55,490
-First, the world changes. Spammers find new tricks, and the model
+00:04:42,182 --> 00:04:46,132
+the business, a perfect demo is a warning, not a promise.
 
 80
-00:04:55,490 --> 00:05:00,025
-gets worse. We call that data drift. So we monitor it, and retrain.
+00:04:47,782 --> 00:04:49,667
+Good. And when would you not use AI?
 
 81
-00:05:00,375 --> 00:05:03,898
-Second, it can be unfair to a group, because the examples
+00:04:55,817 --> 00:04:58,919
+When the rule is clear, stable, and must be exact.
 
 82
-00:05:03,898 --> 00:05:07,174
-were unfair. So we measure the errors for each group.
+00:04:59,419 --> 00:05:02,199
+Tax, access control, billing. There, normal
 
 83
-00:05:07,524 --> 00:05:10,701
-Third, nobody can say why it decided. Then I
+00:05:02,199 --> 00:05:04,914
+code is cheaper, faster, and easy to test.
 
 84
-00:05:10,701 --> 00:05:13,877
-choose a simpler model, or add explanations.
+00:05:05,264 --> 00:05:08,546
+I use AI when the rules are too many, or too
 
 85
-00:05:15,527 --> 00:05:18,109
-You avoided two mistakes that I hear every week.
+00:05:08,546 --> 00:05:11,902
+fuzzy, to write down. Spam, images, language.
 
 86
-00:05:18,509 --> 00:05:20,895
-People say, AI thinks like a human. It
+00:05:12,252 --> 00:05:14,803
+And when a mistake is expensive, the
 
 87
-00:05:20,895 --> 00:05:23,345
-does not. It calculates what fits best.
+00:05:14,803 --> 00:05:17,495
+model only suggests. A person decides.
 
 88
-00:05:23,695 --> 00:05:26,600
-Or they say, AI has no rules. It does follow rules.
+00:05:19,145 --> 00:05:21,698
+Last one. The model is live. What can go wrong?
 
 89
-00:05:26,600 --> 00:05:29,278
-But they are learned numbers, not written code.
+00:05:27,847 --> 00:05:30,761
+Three things, and I plan for them before launch.
 
 90
-00:05:30,928 --> 00:05:32,718
-Now, put it all together for me.
+00:05:31,261 --> 00:05:35,661
+First, the world changes. Spammers find new tricks, and the model
 
 91
-00:05:33,118 --> 00:05:36,801
-AI is software that does tasks we would call intelligent.
+00:05:35,661 --> 00:05:40,195
+gets worse. We call that data drift. So we monitor it, and retrain.
 
 92
-00:05:37,151 --> 00:05:41,108
-In traditional programming, a person writes the rules. In
+00:05:40,545 --> 00:05:44,068
+Second, it can be unfair to a group, because the examples
 
 93
-00:05:41,108 --> 00:05:44,787
-most modern AI, the system learns them from examples.
+00:05:44,068 --> 00:05:47,345
+were unfair. So we measure the errors for each group.
 
 94
-00:05:45,137 --> 00:05:49,100
-Take a spam filter. A fixed list blocks a real customer. A
+00:05:47,695 --> 00:05:50,871
+Third, nobody can say why it decided. Then I
 
 95
-00:05:49,100 --> 00:05:52,995
-learned model weighs all the signs, and lets the mail in.
+00:05:50,871 --> 00:05:54,047
+choose a simpler model, or add explanations.
 
 96
-00:05:53,345 --> 00:05:56,025
-For the business, that means fewer costly
+00:05:55,697 --> 00:05:58,280
+You avoided two mistakes that I hear every week.
 
 97
-00:05:56,025 --> 00:05:59,162
-mistakes, but new costs for data and monitoring.
+00:05:58,679 --> 00:06:01,066
+People say, AI thinks like a human. It
 
 98
-00:05:59,512 --> 00:06:03,117
-And it can be wrong. So I test it on new data, price the
+00:06:01,066 --> 00:06:03,515
+does not. It calculates what fits best.
 
 99
-00:06:03,117 --> 00:06:06,529
-mistakes, and use normal code when the rule is clear.
+00:06:03,865 --> 00:06:06,771
+Or they say, AI has no rules. It does follow rules.
 
 100
-00:06:08,379 --> 00:06:11,289
-That is a senior answer. Now it is your turn. Do not
+00:06:06,771 --> 00:06:09,449
+But they are learned numbers, not written code.
 
 101
-00:06:11,289 --> 00:06:13,918
-learn it word by word. Remember the five steps.
+00:06:11,099 --> 00:06:12,888
+Now, put it all together for me.
 
 102
-00:06:14,268 --> 00:06:17,039
-What is AI, and how does it differ from traditional
+00:06:13,288 --> 00:06:16,971
+AI is software that does tasks we would call intelligent.
 
 103
-00:06:17,039 --> 00:06:19,755
-programming? Pause the video, and say it out loud.
+00:06:17,321 --> 00:06:21,278
+In traditional programming, a person writes the rules. In
 
 104
-00:06:27,705 --> 00:06:32,058
-Rules tell a computer what to do. Examples teach it what to look for.
+00:06:21,278 --> 00:06:24,957
+most modern AI, the system learns them from examples.
 
 105
-00:06:32,558 --> 00:06:35,025
-So don't just talk about AI. Build it.
+00:06:25,307 --> 00:06:29,270
+Take a spam filter. A fixed list blocks a real customer. A
 
 106
-00:06:35,375 --> 00:06:37,468
+00:06:29,270 --> 00:06:33,165
+learned model weighs all the signs, and lets the mail in.
+
+107
+00:06:33,515 --> 00:06:36,195
+For the business, that means fewer costly
+
+108
+00:06:36,195 --> 00:06:39,332
+mistakes, but new costs for data and monitoring.
+
+109
+00:06:39,682 --> 00:06:43,288
+And it can be wrong. So I test it on new data, price the
+
+110
+00:06:43,288 --> 00:06:46,700
+mistakes, and use normal code when the rule is clear.
+
+111
+00:06:48,550 --> 00:06:51,459
+That is a senior answer. Now it is your turn. Do not
+
+112
+00:06:51,459 --> 00:06:54,089
+learn it word by word. Remember the five steps.
+
+113
+00:06:54,439 --> 00:06:57,209
+What is AI, and how does it differ from traditional
+
+114
+00:06:57,209 --> 00:06:59,925
+programming? Pause the video, and say it out loud.
+
+115
+00:07:07,875 --> 00:07:12,228
+Rules tell a computer what to do. Examples teach it what to look for.
+
+116
+00:07:12,728 --> 00:07:15,196
+So don't just talk about AI. Build it.
+
+117
+00:07:15,546 --> 00:07:17,639
 Check out AI Builder Labs for more.

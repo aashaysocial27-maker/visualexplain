@@ -42,6 +42,17 @@ export function weigh(F, ids) { const parts = [F.start, ...ids.map(i => weight(F
 /** Quality of a yes/no model from its counts (tp = spam caught, fp = good mail lost, fn = spam missed, tn = good mail kept) and what its mistakes cost. */
 export const quality = (r, cost = { fp: 0, fn: 0 }) => ({ accuracy: (r.tp + r.tn) / (r.tp + r.fp + r.fn + r.tn), caught: r.tp / (r.tp + r.fn), lost: r.fp, cost: r.fp * cost.fp + r.fn * cost.fn });
 
+/** Two models fitted to d.known [[x, y]]: a least-squares line, and a natural cubic spline that touches every point. Errors are mean absolute errors on d.known and on d.fresh, which neither model has seen. */
+export function fitTwo(d) {
+  const P = [...d.known].sort((a, b) => a[0] - b[0]), n = P.length, X = P.map(p => p[0]), Y = P.map(p => p[1]), mx = X.reduce((a, b) => a + b) / n, my = Y.reduce((a, b) => a + b) / n, k = P.reduce((a, [x, y]) => a + (x - mx) * (y - my), 0) / X.reduce((a, x) => a + (x - mx) ** 2, 0), line = x => my + k * (x - mx);
+  const M = Array(n).fill(0), c = Array(n).fill(0), r = Array(n).fill(0);
+  for (let i = 1; i < n - 1; i++) { const h0 = X[i] - X[i - 1], h1 = X[i + 1] - X[i], q = 2 * (h0 + h1) - h0 * c[i - 1]; c[i] = h1 / q; r[i] = (6 * ((Y[i + 1] - Y[i]) / h1 - (Y[i] - Y[i - 1]) / h0) - h0 * r[i - 1]) / q; }
+  for (let i = n - 2; i > 0; i--) M[i] = r[i] - c[i] * M[i + 1];
+  const curve = x => { let i = 0; while (i < n - 2 && x > X[i + 1]) i++; const h = X[i + 1] - X[i], a = (X[i + 1] - x) / h, b = (x - X[i]) / h; return a * Y[i] + b * Y[i + 1] + ((a ** 3 - a) * M[i] + (b ** 3 - b) * M[i + 1]) * h * h / 6; };
+  const err = (f, D) => D.reduce((s, [x, y]) => s + Math.abs(f(x) - y), 0) / D.length;
+  return { line, curve, known: [err(line, P), err(curve, P)], fresh: [err(line, d.fresh), err(curve, d.fresh)] };
+}
+
 // ---- route maps: project.data.map = {start:'6:18', from, to, nodes:[{id,label,x,y}], roads:[{a,b,min,now?,toll?}]} ----
 export const clock = (start, m) => { const [h, q] = start.split(':').map(Number), t = h * 60 + q + Math.round(m); return `${Math.floor(t / 60) % 24}:${String(t % 60).padStart(2, '0')}`; };
 export const road = (M, a, b) => M.roads.find(r => (r.a === a && r.b === b) || (r.a === b && r.b === a));
@@ -88,6 +99,7 @@ export const REGISTRY = {
   scorecard: { about: 'Models compared by accuracy, share caught and cost of mistakes, all computed from counts', cues: ['caught', 'cost', 'best'], need: ['rows', 'costs'] },
   moment: { about: 'A person whose face changes with the story, and a message that is blocked or delivered', cues: ['message', 'table', 'cold', 'blocked', 'arrive', 'reply'], need: ['message', 'steps'] },
   versus: { about: 'Table with two columns, revealed row by row', cues: [], need: ['heads', 'rows'] },
+  fit: { about: 'Overfitting: a line and a curve through every known point, then new points and the computed errors of both', cues: ['dots', 'line', 'curve', 'fresh', 'verdict'], need: [], data: ['fit'] },
   grid: { about: 'Table with several columns, revealed row by row; cells marked good, mid or bad; focus frames one column', cues: [], need: ['heads', 'rows'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
@@ -123,6 +135,7 @@ export function validate(p) {
     for (const x of s.phrases || []) if (x.who !== undefined && !p.cast?.[x.who]) e(`${w}: phrase ${x.id} is spoken by "${x.who}", who is not in the cast`);
     if (s.type === 'interview') { if (Object.keys(p.cast || {}).length !== 2) e(`${w}: project.cast needs two people`); if (s.params?.timer) { cue(s.params.timer.at, 'timer'); if (!(s.params.timer.secs > 0)) e(`${w}: timer needs secs`); } }
     if (s.type === 'scorecard') for (const r of s.params?.rows || []) if (!(r.tp + r.fn > 0) || [r.tp, r.fp, r.fn, r.tn].some(v => !(v >= 0))) e(`${w}: scorecard row "${r.name}" needs counts tp, fp, fn, tn`);
+    if (s.type === 'fit' && p.data?.fit) { const K = p.data.fit.known || [], F = p.data.fit.fresh || [], xs = K.map(q => q[0]); if (K.length < 4 || !F.length || new Set(xs).size !== K.length) e(`${w}: data.fit needs 4 or more known points with different x, and new points`); else if (F.some(q => q[0] < Math.min(...xs) || q[0] > Math.max(...xs))) e(`${w}: new points must lie between the known ones`); }
     if (s.type === 'grid') { const n = (s.params?.heads?.length || 1) - 1; for (const r of s.params?.rows || []) if (r.cells?.length !== n) e(`${w}: row "${r.label}" needs ${n} cells`); for (const f of s.params?.focus || []) { cue(f.at, 'focus'); if (!(f.col >= 1 && f.col <= n)) e(`${w}: focus column ${f.col} does not exist`); } }
     if (s.type === 'moment') for (const q of s.params?.steps || []) if (!(q.mood >= -1 && q.mood <= 1)) e(`${w}: mood must be -1 (sad) to 1 (happy)`);
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);

@@ -295,173 +295,209 @@ Four. What happens on a task it has never
 seen? That answer decides if I sign.
 
 75
-00:04:41,859 --> 00:04:44,324
-We buy it anyway, for customer support. The
+00:04:41,859 --> 00:04:44,318
+Why does your second question matter so much?
 
 76
-00:04:44,324 --> 00:04:46,903
-demo was perfect. What is your biggest worry?
+00:04:44,818 --> 00:04:47,619
+Because a model can memorise. Take twelve
 
 77
-00:04:53,053 --> 00:04:57,319
-That it answers questions outside its skill. Nothing tells it to stop.
+00:04:47,619 --> 00:04:50,488
+deliveries. A straight line is only close.
 
 78
-00:04:57,819 --> 00:05:01,069
-Suppose ten thousand customers write to us, and two
+00:04:50,838 --> 00:04:54,216
+This model bends until it touches every dot. Zero
 
 79
-00:05:01,069 --> 00:05:04,383
-thousand ask about something it was never tested on.
+00:04:54,216 --> 00:04:57,319
+mistakes. A vendor would put that on a slide.
 
 80
-00:05:04,733 --> 00:05:08,141
-If it answers everything, those two thousand get a wrong
+00:04:57,819 --> 00:05:00,759
+But give both of them forty new deliveries, and
 
 81
-00:05:08,141 --> 00:05:11,305
-answer. With limits, it hands them over to a person.
+00:05:00,759 --> 00:05:03,510
+the perfect model is suddenly the worse one.
 
 82
-00:05:11,655 --> 00:05:15,026
-How many do we catch? With simple limits, half. With
+00:05:03,860 --> 00:05:06,576
+That is overfitting. If the test was part of
 
 83
-00:05:15,026 --> 00:05:18,267
-limits we tested on our own cases, ninety percent.
+00:05:06,576 --> 00:05:09,354
+the training, a perfect score proves nothing.
 
 84
-00:05:18,617 --> 00:05:21,694
-Now the money. Say, a wrong answer costs twenty
+00:05:11,004 --> 00:05:13,468
+We buy it anyway, for customer support. The
 
 85
-00:05:21,694 --> 00:05:24,575
-dollars, and a needless handover costs four.
+00:05:13,468 --> 00:05:16,047
+demo was perfect. What is your biggest worry?
 
 86
-00:05:24,925 --> 00:05:28,355
-The model is the same in every row. Only the limits
+00:05:22,197 --> 00:05:26,463
+That it answers questions outside its skill. Nothing tells it to stop.
 
 87
-00:05:28,355 --> 00:05:32,121
-changed, and the cost falls by more than eighty percent.
+00:05:26,963 --> 00:05:30,213
+Suppose ten thousand customers write to us, and two
 
 88
-00:05:32,471 --> 00:05:35,300
-So the senior answer is not a smarter model.
+00:05:30,213 --> 00:05:33,527
+thousand ask about something it was never tested on.
 
 89
-00:05:35,300 --> 00:05:38,065
-It is knowing where your narrow model ends.
+00:05:33,877 --> 00:05:37,285
+If it answers everything, those two thousand get a wrong
 
 90
-00:05:39,715 --> 00:05:42,766
-One quick one. Why do we not have General AI yet?
+00:05:37,285 --> 00:05:40,450
+answer. With limits, it hands them over to a person.
 
 91
-00:05:43,166 --> 00:05:47,057
-Because we can measure one task, and train for it. Nobody can
+00:05:40,800 --> 00:05:44,170
+How many do we catch? With simple limits, half. With
 
 92
-00:05:47,057 --> 00:05:50,629
-write down, be good at anything, as a score to train on.
+00:05:44,170 --> 00:05:47,411
+limits we tested on our own cases, ninety percent.
 
 93
-00:05:50,979 --> 00:05:54,750
-And adding narrow systems together does not help. A chess
+00:05:47,761 --> 00:05:50,838
+Now the money. Say, a wrong answer costs twenty
 
 94
-00:05:54,750 --> 00:05:58,654
-engine plus a translator gives you two skills, not a third.
+00:05:50,838 --> 00:05:53,719
+dollars, and a needless handover costs four.
 
 95
-00:05:59,004 --> 00:06:02,209
-Super AI? A serious research topic. But no
+00:05:54,069 --> 00:05:57,499
+The model is the same in every row. Only the limits
 
 96
-00:06:02,209 --> 00:06:05,719
-reason to delay the safety work we need today.
+00:05:57,499 --> 00:06:01,265
+changed, and the cost falls by more than eighty percent.
 
 97
-00:06:07,369 --> 00:06:09,845
-You avoided the mistake that I hear every week.
+00:06:01,615 --> 00:06:04,444
+So the senior answer is not a smarter model.
 
 98
-00:06:10,244 --> 00:06:14,503
-People talk about General AI or Super AI as if it already exists.
+00:06:04,444 --> 00:06:07,209
+It is knowing where your narrow model ends.
 
 99
-00:06:14,853 --> 00:06:18,641
-Or they spend the whole answer on science fiction. I want to hear about
+00:06:08,859 --> 00:06:11,911
+One quick one. Why do we not have General AI yet?
 
 100
-00:06:18,641 --> 00:06:22,376
-systems you could ship. Fiction shows interest. Limits show judgement.
+00:06:12,311 --> 00:06:16,201
+Because we can measure one task, and train for it. Nobody can
 
 101
-00:06:24,026 --> 00:06:25,816
-Now, put it all together for me.
+00:06:16,201 --> 00:06:19,773
+write down, be good at anything, as a score to train on.
 
 102
-00:06:26,216 --> 00:06:30,733
-There are three levels of AI, sorted by how much the system can do.
+00:06:20,123 --> 00:06:23,895
+And adding narrow systems together does not help. A chess
 
 103
-00:06:31,083 --> 00:06:36,114
-Narrow AI does set tasks, and it is the only kind that exists.
+00:06:23,895 --> 00:06:27,798
+engine plus a translator gives you two skills, not a third.
 
 104
-00:06:36,114 --> 00:06:41,306
-General AI would do any human task. Super AI would go beyond us.
+00:06:28,148 --> 00:06:31,353
+Super AI? A serious research topic. But no
 
 105
-00:06:41,656 --> 00:06:46,289
-The test is a new job. A chess engine cannot write an email. A chat
+00:06:31,353 --> 00:06:34,863
+reason to delay the safety work we need today.
 
 106
-00:06:46,289 --> 00:06:50,783
-model covers many topics, but through one skill, predicting text.
+00:06:36,513 --> 00:06:38,989
+You avoided the mistake that I hear every week.
 
 107
-00:06:51,133 --> 00:06:54,797
-For the business, that means we buy tested tasks, not
+00:06:39,389 --> 00:06:43,647
+People talk about General AI or Super AI as if it already exists.
 
 108
-00:06:54,797 --> 00:06:58,876
-intelligence. Every new job needs data, testing and budget.
+00:06:43,997 --> 00:06:47,786
+Or they spend the whole answer on science fiction. I want to hear about
 
 109
-00:06:59,226 --> 00:07:02,863
-And I plan for the edge. When a question is outside its
+00:06:47,786 --> 00:06:51,521
+systems you could ship. Fiction shows interest. Limits show judgement.
 
 110
-00:07:02,863 --> 00:07:06,104
-skill, the system stops, and a person takes over.
+00:06:53,171 --> 00:06:54,960
+Now, put it all together for me.
 
 111
-00:07:07,954 --> 00:07:10,641
-That is a senior answer. Now it is your turn.
+00:06:55,360 --> 00:06:59,878
+There are three levels of AI, sorted by how much the system can do.
 
 112
-00:07:10,641 --> 00:07:13,328
-Remember the same five steps, not every word.
+00:07:00,228 --> 00:07:05,258
+Narrow AI does set tasks, and it is the only kind that exists.
 
 113
-00:07:13,678 --> 00:07:16,299
-What are the types of AI: Narrow, General and
+00:07:05,258 --> 00:07:10,451
+General AI would do any human task. Super AI would go beyond us.
 
 114
-00:07:16,299 --> 00:07:18,863
-Super? Pause the video, and say it out loud.
+00:07:10,801 --> 00:07:15,433
+The test is a new job. A chess engine cannot write an email. A chat
 
 115
-00:07:26,813 --> 00:07:31,887
-General AI is an idea. Narrow AI is a job you can finish today.
+00:07:15,433 --> 00:07:19,927
+model covers many topics, but through one skill, predicting text.
 
 116
-00:07:32,387 --> 00:07:34,778
-So don't wait for the future. Build it.
+00:07:20,277 --> 00:07:23,941
+For the business, that means we buy tested tasks, not
 
 117
-00:07:35,128 --> 00:07:37,221
+00:07:23,941 --> 00:07:28,020
+intelligence. Every new job needs data, testing and budget.
+
+118
+00:07:28,370 --> 00:07:32,008
+And I plan for the edge. When a question is outside its
+
+119
+00:07:32,008 --> 00:07:35,249
+skill, the system stops, and a person takes over.
+
+120
+00:07:37,099 --> 00:07:39,785
+That is a senior answer. Now it is your turn.
+
+121
+00:07:39,785 --> 00:07:42,472
+Remember the same five steps, not every word.
+
+122
+00:07:42,822 --> 00:07:45,444
+What are the types of AI: Narrow, General and
+
+123
+00:07:45,444 --> 00:07:48,007
+Super? Pause the video, and say it out loud.
+
+124
+00:07:55,957 --> 00:08:01,032
+General AI is an idea. Narrow AI is a job you can finish today.
+
+125
+00:08:01,532 --> 00:08:03,922
+So don't wait for the future. Build it.
+
+126
+00:08:04,272 --> 00:08:06,365
 Check out AI Builder Labs for more.
