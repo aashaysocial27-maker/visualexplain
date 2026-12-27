@@ -1,0 +1,559 @@
+1
+00:00:00,600 --> 00:00:02,843
+What is artificial intelligence? And how
+
+2
+00:00:02,843 --> 00:00:05,086
+is it different from normal programming?
+
+3
+00:00:05,436 --> 00:00:10,179
+Here is the short answer. Normally, a person writes the rules. With most
+
+4
+00:00:10,179 --> 00:00:14,790
+modern AI, you show examples, and the computer finds the rules itself.
+
+5
+00:00:15,140 --> 00:00:17,439
+To see what that means, we will solve
+
+6
+00:00:17,439 --> 00:00:19,675
+one small task twice: catching spam.
+
+7
+00:00:20,975 --> 00:00:23,262
+Everything we need is on this one page.
+
+8
+00:00:23,612 --> 00:00:26,726
+On the left, a person writes the rules for spotting spam.
+
+9
+00:00:27,076 --> 00:00:29,212
+On the right, the computer finds its
+
+10
+00:00:29,212 --> 00:00:31,406
+own, from ten thousand example mails.
+
+11
+00:00:31,756 --> 00:00:34,354
+Underneath are the steps, the limits, and when
+
+12
+00:00:34,354 --> 00:00:36,895
+not to use AI at all. Let us walk through it.
+
+13
+00:00:38,195 --> 00:00:41,082
+Why would we want a computer to find rules by itself?
+
+14
+00:00:41,432 --> 00:00:44,217
+Think of your mother's voice. You know it at once. But
+
+15
+00:00:44,217 --> 00:00:46,796
+could you write down the rules for recognising it?
+
+16
+00:00:47,146 --> 00:00:49,950
+Cooking has both kinds of knowledge. A recipe
+
+17
+00:00:49,950 --> 00:00:52,505
+is a list of steps. Anyone can follow it.
+
+18
+00:00:52,855 --> 00:00:55,250
+But a good cook has also tasted a thousand
+
+19
+00:00:55,250 --> 00:00:57,588
+dishes, and simply knows what is missing.
+
+20
+00:00:57,938 --> 00:01:02,410
+Normal programming is the recipe. Learning from examples is the tasting.
+
+21
+00:01:03,710 --> 00:01:07,742
+Here is the key difference, in one picture. First, the traditional way.
+
+22
+00:01:08,092 --> 00:01:10,827
+A developer writes rules. The program applies
+
+23
+00:01:10,827 --> 00:01:13,259
+them to a mail, and out comes an answer.
+
+24
+00:01:13,609 --> 00:01:16,991
+Now look at machine learning. In go ten thousand mails,
+
+25
+00:01:16,991 --> 00:01:19,881
+together with the right answers: spam, or good.
+
+26
+00:01:20,231 --> 00:01:24,019
+And out come the rules, stored as numbers. This is called a model.
+
+27
+00:01:24,369 --> 00:01:27,059
+So before, rules went in, and answers came
+
+28
+00:01:27,059 --> 00:01:29,877
+out. Now, answers go in, and rules come out.
+
+29
+00:01:31,177 --> 00:01:34,295
+Let us try the normal way first. A person thinks of
+
+30
+00:01:34,295 --> 00:01:37,168
+typical spam words, and writes a rule for each.
+
+31
+00:01:37,518 --> 00:01:40,386
+Now a mail arrives. You have won a free phone! It
+
+32
+00:01:40,386 --> 00:01:43,079
+is clearly spam. But the rules let it through.
+
+33
+00:01:43,429 --> 00:01:46,463
+The spammer wrote won in capital letters, and free with
+
+34
+00:01:46,463 --> 00:01:49,165
+a three. To this code, those are different words.
+
+35
+00:01:49,515 --> 00:01:52,484
+Next, a message from Mum. Are you free on Sunday?
+
+36
+00:01:52,484 --> 00:01:55,209
+It contains the word free, so she is blocked.
+
+37
+00:01:55,559 --> 00:01:59,495
+You could add more rules. But spammers keep inventing new spellings,
+
+38
+00:01:59,495 --> 00:02:03,489
+and after five hundred rules, nobody knows which one is blocking Mum.
+
+39
+00:02:04,789 --> 00:02:07,653
+Now the same task with learning. We collect ten
+
+40
+00:02:07,653 --> 00:02:10,700
+thousand mails, and mark each one as spam or good.
+
+41
+00:02:11,050 --> 00:02:14,908
+Then the computer counts. Three exclamation marks are in sixty one
+
+42
+00:02:14,908 --> 00:02:18,473
+percent of the spam, but only four percent of the good mails.
+
+43
+00:02:18,823 --> 00:02:21,224
+Won, in any spelling, and free, in any
+
+44
+00:02:21,224 --> 00:02:23,625
+spelling, also show up mostly in spam.
+
+45
+00:02:23,975 --> 00:02:27,129
+But if you know the sender, it is almost always a good mail.
+
+46
+00:02:27,479 --> 00:02:30,382
+From this, each sign gets a weight. Plus means it
+
+47
+00:02:30,382 --> 00:02:33,522
+points to spam. Minus means it points to a good mail.
+
+48
+00:02:33,872 --> 00:02:37,038
+And there is a starting value, below zero, because
+
+49
+00:02:37,038 --> 00:02:40,394
+without any signs, a mail is probably fine. No person
+
+50
+00:02:40,394 --> 00:02:43,497
+chose these weights. They came from the examples.
+
+51
+00:02:44,797 --> 00:02:47,404
+Back to the phone mail. We begin at minus two.
+
+52
+00:02:47,754 --> 00:02:51,033
+It has three exclamation marks. It says won. And it
+
+53
+00:02:51,033 --> 00:02:54,312
+says free. Each sign pushes the total towards spam.
+
+54
+00:02:54,662 --> 00:02:56,921
+Together, that makes plus five point two.
+
+55
+00:02:57,271 --> 00:03:00,107
+Turned into a chance, that is ninety nine percent
+
+56
+00:03:00,107 --> 00:03:02,595
+spam. Caught, in spite of the odd spelling.
+
+57
+00:03:03,895 --> 00:03:06,936
+And what about Mum? Again, we begin at minus two.
+
+58
+00:03:07,286 --> 00:03:09,698
+She wrote free, so the total goes up a little.
+
+59
+00:03:10,048 --> 00:03:13,143
+But you know the sender. That pulls it down, a long way.
+
+60
+00:03:13,493 --> 00:03:16,489
+The total is minus four point seven. That is only
+
+61
+00:03:16,489 --> 00:03:19,363
+a one percent chance of spam. Mum gets through.
+
+62
+00:03:19,713 --> 00:03:23,489
+And nobody wrote a rule for Mum. The model learned from examples
+
+63
+00:03:23,489 --> 00:03:26,675
+that mails from people you know are almost never spam.
+
+64
+00:03:27,975 --> 00:03:29,411
+So let us compare the two.
+
+65
+00:03:29,761 --> 00:03:33,438
+Who writes the rules? A person, or the computer, from examples.
+
+66
+00:03:33,788 --> 00:03:37,143
+Give both the same input again. A normal program
+
+67
+00:03:37,143 --> 00:03:40,638
+always answers the same. An AI system mostly does.
+
+68
+00:03:40,988 --> 00:03:43,743
+In a case that nobody thought of, written rules
+
+69
+00:03:43,743 --> 00:03:46,263
+fail. A learned model is often still right.
+
+70
+00:03:46,613 --> 00:03:49,730
+But ask why it gave this answer. Code, you can read.
+
+71
+00:03:49,730 --> 00:03:52,608
+Millions of learned numbers are hard to explain.
+
+72
+00:03:52,958 --> 00:03:56,959
+And to improve it, you change the code, or you collect better examples.
+
+73
+00:03:58,259 --> 00:04:01,422
+How do you build something like this? In six steps. First,
+
+74
+00:04:01,422 --> 00:04:04,368
+name the task. What goes in, and what should come out?
+
+75
+00:04:04,718 --> 00:04:06,960
+Second, collect examples, with the right
+
+76
+00:04:06,960 --> 00:04:09,314
+answers. They take the place of the rules.
+
+77
+00:04:09,664 --> 00:04:12,599
+Third, let it learn. The computer tries, compares its
+
+78
+00:04:12,599 --> 00:04:15,423
+answer with the right one, and adjusts its weights.
+
+79
+00:04:15,773 --> 00:04:19,475
+Fourth, test it on mails it has never seen. Anyone can recite what
+
+80
+00:04:19,475 --> 00:04:23,290
+they have learned by heart. We want to know if it works on new ones.
+
+81
+00:04:23,640 --> 00:04:26,171
+Fifth, use it. It gives you a chance, not a
+
+82
+00:04:26,171 --> 00:04:28,879
+certainty. You decide from which chance on you
+
+83
+00:04:28,879 --> 00:04:29,115
+act.
+
+84
+00:04:29,465 --> 00:04:32,023
+And sixth, keep learning. Spammers find new
+
+85
+00:04:32,023 --> 00:04:34,403
+tricks, so the model needs new examples.
+
+86
+00:04:35,703 --> 00:04:38,831
+The same choice comes up in real systems. Take card
+
+87
+00:04:38,831 --> 00:04:41,653
+fraud. Here is a rule a developer might write.
+
+88
+00:04:42,003 --> 00:04:45,596
+Why fifty thousand, and not forty nine? Because somebody picked
+
+89
+00:04:45,596 --> 00:04:48,903
+that number. A model learns the limits from past payments.
+
+90
+00:04:49,253 --> 00:04:51,896
+Why look at the country? Because somebody thought
+
+91
+00:04:51,896 --> 00:04:54,322
+of it. A model can weigh many signs together.
+
+92
+00:04:54,672 --> 00:04:58,628
+And the rule says fraud, yes or no. A model gives a chance, so a
+
+93
+00:04:58,628 --> 00:05:02,337
+bank can block the worst cases, and check the doubtful ones.
+
+94
+00:05:03,637 --> 00:05:08,082
+Learned models have weak spots. A model is only as good as its examples.
+
+95
+00:05:08,432 --> 00:05:10,734
+If it only works on old mails, the world
+
+96
+00:05:10,734 --> 00:05:12,691
+has changed. Give it new examples.
+
+97
+00:05:13,041 --> 00:05:16,460
+If it is unfair to one group of people, the examples were
+
+98
+00:05:16,460 --> 00:05:20,119
+probably unfair. Check the results for each group separately.
+
+99
+00:05:20,469 --> 00:05:24,299
+If nobody can say why it decided something, there are too many
+
+100
+00:05:24,299 --> 00:05:28,377
+numbers inside. Use a simpler model, or add tools that explain it.
+
+101
+00:05:28,727 --> 00:05:32,008
+And it will always make some mistakes. So you do not check
+
+102
+00:05:32,008 --> 00:05:35,007
+it by reading its code. You measure it, on test data.
+
+103
+00:05:36,307 --> 00:05:37,607
+So which one should you take?
+
+104
+00:05:37,957 --> 00:05:41,367
+Working out sales tax? The rule is known. Normal code.
+
+105
+00:05:41,717 --> 00:05:45,762
+Is this PIN right? Normal code again. It has to be exact.
+
+106
+00:05:46,112 --> 00:05:50,474
+Is there a cat in this photo? Nobody can write that down as rules. AI.
+
+107
+00:05:50,824 --> 00:05:54,028
+What will we sell tomorrow? AI, learned from past sales.
+
+108
+00:05:54,378 --> 00:05:56,284
+And writing a summary? AI.
+
+109
+00:05:57,584 --> 00:06:00,065
+There are four good reasons not to use AI.
+
+110
+00:06:00,415 --> 00:06:03,908
+The rule is clear and known, like tax, dates or prices.
+
+111
+00:06:04,258 --> 00:06:06,373
+It has to be right every single time.
+
+112
+00:06:06,723 --> 00:06:08,598
+You have no examples to learn from.
+
+113
+00:06:08,948 --> 00:06:11,897
+Or a mistake would be expensive, and nobody checks.
+
+114
+00:06:12,247 --> 00:06:15,564
+Here is a quick test. Could you explain the task to
+
+115
+00:06:15,564 --> 00:06:18,945
+a new colleague in five sentences? Then write normal
+
+116
+00:06:18,945 --> 00:06:22,067
+code. It is cheaper, faster, and easier to test.
+
+117
+00:06:23,367 --> 00:06:26,847
+One more thing, which many people miss. Not all AI learns.
+
+118
+00:06:27,197 --> 00:06:31,043
+AI is the big circle: software that does tasks we would call
+
+119
+00:06:31,043 --> 00:06:34,503
+intelligent. Learning from examples is one part of it.
+
+120
+00:06:34,853 --> 00:06:36,099
+An old chess program?
+
+121
+00:06:36,449 --> 00:06:39,300
+It follows rules and search steps that people
+
+122
+00:06:39,300 --> 00:06:41,770
+wrote. Still AI, but it does not learn.
+
+123
+00:06:42,120 --> 00:06:45,134
+An expert system, full of hand-written medical rules?
+
+124
+00:06:45,484 --> 00:06:47,352
+Also AI, without learning.
+
+125
+00:06:47,702 --> 00:06:48,927
+And our spam filter?
+
+126
+00:06:49,277 --> 00:06:51,789
+It learned from examples. When people say
+
+127
+00:06:51,789 --> 00:06:54,241
+AI today, this is mostly what they mean.
+
+128
+00:06:55,541 --> 00:06:57,883
+There are two things you should not say about AI.
+
+129
+00:06:58,233 --> 00:07:02,236
+First: AI thinks like a human. Our filter does not know what a
+
+130
+00:07:02,236 --> 00:07:06,109
+prize is. It adds up numbers, and calculates what fits best.
+
+131
+00:07:06,459 --> 00:07:10,559
+Second: AI has no rules. It does have rules, sometimes millions of
+
+132
+00:07:10,559 --> 00:07:14,660
+them. They are just learned numbers, instead of written sentences.
+
+133
+00:07:15,960 --> 00:07:19,508
+So, if somebody asks you, here is the answer in thirty seconds.
+
+134
+00:07:19,858 --> 00:07:23,599
+AI is software that does tasks we would call intelligent,
+
+135
+00:07:23,599 --> 00:07:27,077
+such as recognising, predicting, deciding or writing.
+
+136
+00:07:27,427 --> 00:07:30,383
+In traditional programming, a person writes the rules.
+
+137
+00:07:30,733 --> 00:07:35,283
+In most modern AI, the system learns the rules, from examples and data.
+
+138
+00:07:35,633 --> 00:07:39,483
+That handles messy cases well, but it can be wrong. So you measure it.
+
+139
+00:07:39,833 --> 00:07:42,190
+And not all AI learns. Older systems
+
+140
+00:07:42,190 --> 00:07:44,548
+with hand-written rules are AI, too.

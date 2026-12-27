@@ -1,0 +1,1527 @@
+{
+ "version": 1,
+ "id": "what-is-ai",
+ "title": "What is AI, and how does it differ from traditional programming?",
+ "image": "source.png",
+ "theme": "aubergine",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "AI",
+  "artificial intelligence",
+  "machine learning",
+  "rule",
+  "rules",
+  "examples",
+  "weight",
+  "weights",
+  "model",
+  "chance",
+  "test data"
+ ],
+ "data": {
+  "filter": {
+   "start": -2.0,
+   "signs": [
+    {
+     "id": "bang",
+     "label": "“!!!”",
+     "spam": 61,
+     "good": 4
+    },
+    {
+     "id": "won",
+     "label": "won, WON, w0n",
+     "spam": 38,
+     "good": 2
+    },
+    {
+     "id": "free",
+     "label": "free, fr3e",
+     "spam": 44,
+     "good": 9
+    },
+    {
+     "id": "known",
+     "label": "You know the sender",
+     "spam": 1,
+     "good": 72
+    }
+   ]
+  }
+ },
+ "graph": {
+  "width": 1285,
+  "height": 860,
+  "nodes": [
+   {
+    "id": "q",
+    "label": "The question",
+    "x": 21,
+    "y": 2,
+    "w": 740,
+    "h": 42,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "start",
+    "label": "Start here",
+    "x": 21,
+    "y": 59,
+    "w": 198,
+    "h": 424,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "code",
+    "label": "Hand-written rules",
+    "x": 237,
+    "y": 100,
+    "w": 497,
+    "h": 170,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "weights",
+    "label": "Learned weights",
+    "x": 742,
+    "y": 100,
+    "w": 497,
+    "h": 170,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "calc",
+    "label": "Calculated",
+    "x": 237,
+    "y": 277,
+    "w": 1002,
+    "h": 21,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "table",
+    "label": "Comparison",
+    "x": 570,
+    "y": 361,
+    "w": 340,
+    "h": 116,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "steps",
+    "label": "Step by step",
+    "x": 21,
+    "y": 491,
+    "w": 1228,
+    "h": 119,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "why",
+    "label": "Keep asking why",
+    "x": 21,
+    "y": 617,
+    "w": 379,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "wrong",
+    "label": "When it goes wrong",
+    "x": 407,
+    "y": 617,
+    "w": 276,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "suits",
+    "label": "What suits what",
+    "x": 690,
+    "y": 617,
+    "w": 276,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "not",
+    "label": "When not to use AI",
+    "x": 973,
+    "y": 617,
+    "w": 276,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "say",
+    "label": "Say it in 30 seconds",
+    "x": 21,
+    "y": 777,
+    "w": 488,
+    "h": 83,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "follow",
+    "label": "Likely follow-up",
+    "x": 517,
+    "y": 777,
+    "w": 387,
+    "h": 83,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "mistake",
+    "label": "Mistake to avoid",
+    "x": 911,
+    "y": 777,
+    "w": 338,
+    "h": 83,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "rules",
+    "label": "Rules",
+    "x": 237,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   },
+   {
+    "id": "mail",
+    "label": "Mail",
+    "x": 366,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "prog",
+    "label": "Program",
+    "x": 494,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "ans",
+    "label": "Answer",
+    "x": 623,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "mails",
+    "label": "10,000 mails",
+    "x": 742,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "labels",
+    "label": "Answers",
+    "x": 871,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "learn",
+    "label": "Learning",
+    "x": 999,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "learned",
+    "label": "Rules as numbers",
+    "x": 1128,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   }
+  ],
+  "edges": [
+   {
+    "id": "rules-prog",
+    "from": "rules",
+    "to": "prog",
+    "via": [
+     [
+      292,
+      317
+     ],
+     [
+      292,
+      292
+     ],
+     [
+      549,
+      292
+     ],
+     [
+      549,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "mail-prog",
+    "from": "mail",
+    "to": "prog"
+   },
+   {
+    "id": "prog-ans",
+    "from": "prog",
+    "to": "ans"
+   },
+   {
+    "id": "mails-learn",
+    "from": "mails",
+    "to": "learn",
+    "via": [
+     [
+      797,
+      317
+     ],
+     [
+      797,
+      292
+     ],
+     [
+      1054,
+      292
+     ],
+     [
+      1054,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "labels-learn",
+    "from": "labels",
+    "to": "learn"
+   },
+   {
+    "id": "learn-learned",
+    "from": "learn",
+    "to": "learned"
+   }
+  ],
+  "groups": [
+   {
+    "id": "before",
+    "label": "Before",
+    "x": 230,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   },
+   {
+    "id": "now",
+    "label": "Now",
+    "x": 740,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "What is artificial intelligence? And how is it different from normal programming?"
+    },
+    {
+     "id": "p2",
+     "say": "Here is the short answer. Normally, a person writes the rules. With most modern AI, you show examples, and the computer finds the rules itself."
+    },
+    {
+     "id": "p3",
+     "say": "To see what that means, we will solve one small task twice: catching spam."
+    }
+   ],
+   "params": {
+    "kicker": "AI foundations",
+    "heading": "What is AI, and\nhow is it different?",
+    "words": [
+     "Examples",
+     "in",
+     "rules",
+     "out"
+    ],
+    "hub": 2,
+    "weights": [
+     2,
+     0,
+     1,
+     1
+    ],
+    "gap": 44
+   },
+   "cues": {
+    "arcs": "p2"
+   }
+  },
+  {
+   "id": "source",
+   "type": "diagram",
+   "title": "Your screenshot",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Everything we need is on this one page."
+    },
+    {
+     "id": "p2",
+     "say": "On the left, a person writes the rules for spotting spam."
+    },
+    {
+     "id": "p3",
+     "say": "On the right, the computer finds its own, from ten thousand example mails."
+    },
+    {
+     "id": "p4",
+     "say": "Underneath are the steps, the limits, and when not to use AI at all. Let us walk through it."
+    }
+   ],
+   "params": {
+    "mode": "source"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "q",
+      "start"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "code"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p2",
+     "ids": [
+      "code"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "weights"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p3",
+     "ids": [
+      "weights"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "calc",
+      "table",
+      "steps",
+      "why",
+      "wrong",
+      "suits",
+      "not",
+      "say",
+      "follow",
+      "mistake"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p4",
+     "ids": [
+      "calc",
+      "steps",
+      "say",
+      "mistake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "type": "list",
+   "title": "Some things you can only show",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Why would we want a computer to find rules by itself?"
+    },
+    {
+     "id": "p2",
+     "say": "Think of your mother's voice. You know it at once. But could you write down the rules for recognising it?"
+    },
+    {
+     "id": "p3",
+     "say": "Cooking has both kinds of knowledge. A recipe is a list of steps. Anyone can follow it."
+    },
+    {
+     "id": "p4",
+     "say": "But a good cook has also tasted a thousand dishes, and simply knows what is missing."
+    },
+    {
+     "id": "p5",
+     "say": "Normal programming is the recipe. Learning from examples is the tasting."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "A voice",
+      "text": "Easy to recognise, almost impossible to describe"
+     },
+     {
+      "at": "p3",
+      "big": "A recipe",
+      "text": "Steps that somebody wrote down"
+     },
+     {
+      "at": "p4",
+      "big": "Tasting",
+      "text": "Experience from a thousand examples"
+     },
+     {
+      "at": "p5",
+      "big": "The link",
+      "text": "Programming is the recipe. Learning is the tasting."
+     }
+    ]
+   }
+  },
+  {
+   "id": "flip",
+   "type": "diagram",
+   "title": "Turned upside down",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here is the key difference, in one picture. First, the traditional way."
+    },
+    {
+     "id": "p2",
+     "say": "A developer writes rules. The program applies them to a mail, and out comes an answer."
+    },
+    {
+     "id": "p3",
+     "say": "Now look at machine learning. In go ten thousand mails, together with the right answers: spam, or good."
+    },
+    {
+     "id": "p4",
+     "say": "And out come the rules, stored as numbers. This is called a model."
+    },
+    {
+     "id": "p5",
+     "say": "So before, rules went in, and answers came out. Now, answers go in, and rules come out."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "before"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "before",
+      "rules",
+      "mail",
+      "prog",
+      "ans"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "before",
+      "rules",
+      "mail",
+      "prog",
+      "ans"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "rules-prog",
+      "mail-prog",
+      "prog-ans"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p3",
+     "ids": [
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "now",
+      "mails",
+      "labels",
+      "learn"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "mails-learn",
+      "labels-learn"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "now",
+      "learn",
+      "learned"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p4",
+     "ids": [
+      "learn-learned"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p5",
+     "ids": [
+      "before",
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p5",
+     "ids": [
+      "before",
+      "now",
+      "rules",
+      "ans",
+      "labels",
+      "learned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "type": "rules",
+   "title": "The normal way: a person writes the rules",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us try the normal way first. A person thinks of typical spam words, and writes a rule for each."
+    },
+    {
+     "id": "p2",
+     "say": "Now a mail arrives. You have won a free phone! It is clearly spam. But the rules let it through."
+    },
+    {
+     "id": "p3",
+     "say": "The spammer wrote won in capital letters, and free with a three. To this code, those are different words."
+    },
+    {
+     "id": "p4",
+     "say": "Next, a message from Mum. Are you free on Sunday? It contains the word free, so she is blocked."
+    },
+    {
+     "id": "p5",
+     "say": "You could add more rules. But spammers keep inventing new spellings, and after five hundred rules, nobody knows which one is blocking Mum."
+    }
+   ],
+   "params": {
+    "credit": "Simplified example code",
+    "rules": [
+     {
+      "text": "if \"free\" in mail: return True",
+      "all": [
+       "free"
+      ]
+     },
+     {
+      "text": "if \"won\" in mail and \"!!!\" in mail: return True",
+      "all": [
+       "won",
+       "!!!"
+      ]
+     },
+     {
+      "text": "if \"lottery\" in mail: return True",
+      "all": [
+       "lottery"
+      ]
+     },
+     {
+      "text": "# ... 200 more lines ..."
+     }
+    ],
+    "mails": [
+     {
+      "at": "p2",
+      "from": "From a stranger",
+      "text": "You have WON a fr3e phone!!!",
+      "spam": true,
+      "result": "spam got through"
+     },
+     {
+      "at": "p4",
+      "from": "From Mum",
+      "text": "Are you free on Sunday? Mum",
+      "spam": false,
+      "result": "Mum is blocked"
+     }
+    ]
+   },
+   "cues": {
+    "code": "p1"
+   }
+  },
+  {
+   "id": "signs",
+   "type": "signs",
+   "title": "The AI way: learn from 10,000 mails",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the same task with learning. We collect ten thousand mails, and mark each one as spam or good."
+    },
+    {
+     "id": "p2",
+     "say": "Then the computer counts. Three exclamation marks are in sixty one percent of the spam, but only four percent of the good mails."
+    },
+    {
+     "id": "p3",
+     "say": "Won, in any spelling, and free, in any spelling, also show up mostly in spam."
+    },
+    {
+     "id": "p4",
+     "say": "But if you know the sender, it is almost always a good mail."
+    },
+    {
+     "id": "p5",
+     "say": "From this, each sign gets a weight. Plus means it points to spam. Minus means it points to a good mail."
+    },
+    {
+     "id": "p6",
+     "say": "And there is a starting value, below zero, because without any signs, a mail is probably fine. No person chose these weights. They came from the examples."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "startText": "No signs at all? Probably a good mail.",
+    "rows": [
+     {
+      "at": "p2",
+      "id": "bang"
+     },
+     {
+      "at": "p3",
+      "id": "won"
+     },
+     {
+      "at": "p3+2",
+      "id": "free"
+     },
+     {
+      "at": "p4",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "weights": "p5",
+    "start": "p6"
+   }
+  },
+  {
+   "id": "phone",
+   "type": "weigh",
+   "title": "The phone mail again",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Back to the phone mail. We begin at minus two."
+    },
+    {
+     "id": "p2",
+     "say": "It has three exclamation marks. It says won. And it says free. Each sign pushes the total towards spam."
+    },
+    {
+     "id": "p3",
+     "say": "Together, that makes plus five point two."
+    },
+    {
+     "id": "p4",
+     "say": "Turned into a chance, that is ninety nine percent spam. Caught, in spite of the odd spelling."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "You have WON a fr3e phone!!!",
+    "from": "From a stranger",
+    "rows": [
+     {
+      "at": "p1+2"
+     },
+     {
+      "at": "p2",
+      "id": "bang"
+     },
+     {
+      "at": "p2+1.8",
+      "id": "won"
+     },
+     {
+      "at": "p2+3.2",
+      "id": "free"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p3",
+    "chance": "p4"
+   }
+  },
+  {
+   "id": "mum",
+   "type": "weigh",
+   "title": "And Mum?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "And what about Mum? Again, we begin at minus two."
+    },
+    {
+     "id": "p2",
+     "say": "She wrote free, so the total goes up a little."
+    },
+    {
+     "id": "p3",
+     "say": "But you know the sender. That pulls it down, a long way."
+    },
+    {
+     "id": "p4",
+     "say": "The total is minus four point seven. That is only a one percent chance of spam. Mum gets through."
+    },
+    {
+     "id": "p5",
+     "say": "And nobody wrote a rule for Mum. The model learned from examples that mails from people you know are almost never spam."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "Are you free on Sunday? Mum",
+    "from": "From somebody you know",
+    "rows": [
+     {
+      "at": "p1+2"
+     },
+     {
+      "at": "p2",
+      "id": "free"
+     },
+     {
+      "at": "p3",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p4",
+    "chance": "p4+2.2"
+   }
+  },
+  {
+   "id": "versus",
+   "type": "versus",
+   "title": "Side by side",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So let us compare the two."
+    },
+    {
+     "id": "p2",
+     "say": "Who writes the rules? A person, or the computer, from examples."
+    },
+    {
+     "id": "p3",
+     "say": "Give both the same input again. A normal program always answers the same. An AI system mostly does."
+    },
+    {
+     "id": "p4",
+     "say": "In a case that nobody thought of, written rules fail. A learned model is often still right."
+    },
+    {
+     "id": "p5",
+     "say": "But ask why it gave this answer. Code, you can read. Millions of learned numbers are hard to explain."
+    },
+    {
+     "id": "p6",
+     "say": "And to improve it, you change the code, or you collect better examples."
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Normal program",
+     "AI that has learned"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Who writes the rules?",
+      "a": "a person",
+      "b": "the computer, from examples"
+     },
+     {
+      "at": "p3",
+      "label": "Same input again",
+      "a": "always the same",
+      "b": "mostly the same"
+     },
+     {
+      "at": "p4",
+      "label": "A case nobody thought of",
+      "a": "fails",
+      "b": "often still right"
+     },
+     {
+      "at": "p5",
+      "label": "Why this answer?",
+      "a": "you can read it",
+      "b": "hard to say"
+     },
+     {
+      "at": "p6",
+      "label": "How to improve it",
+      "a": "change the code",
+      "b": "better examples"
+     }
+    ]
+   }
+  },
+  {
+   "id": "steps",
+   "type": "pipeline",
+   "title": "How to build one",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "How do you build something like this? In six steps. First, name the task. What goes in, and what should come out?"
+    },
+    {
+     "id": "p2",
+     "say": "Second, collect examples, with the right answers. They take the place of the rules."
+    },
+    {
+     "id": "p3",
+     "say": "Third, let it learn. The computer tries, compares its answer with the right one, and adjusts its weights."
+    },
+    {
+     "id": "p4",
+     "say": "Fourth, test it on mails it has never seen. Anyone can recite what they have learned by heart. We want to know if it works on new ones."
+    },
+    {
+     "id": "p5",
+     "say": "Fifth, use it. It gives you a chance, not a certainty. You decide from which chance on you act."
+    },
+    {
+     "id": "p6",
+     "say": "And sixth, keep learning. Spammers find new tricks, so the model needs new examples."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers",
+    "stages": [
+     {
+      "at": "p1",
+      "who": "Task",
+      "does": "name it",
+      "c": "ff",
+      "title": "1. Name the task",
+      "why": "Without a clear input and output, neither way works.",
+      "out": [
+       "in:  an e-mail",
+       "out: spam or good?"
+      ]
+     },
+     {
+      "at": "p2",
+      "who": "Examples",
+      "does": "collect them",
+      "c": "emb",
+      "title": "2. Collect examples",
+      "why": "They take the place of the rules.",
+      "out": [
+       "10,000 mails",
+       "each marked spam or good"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "Learn",
+      "does": "try and adjust",
+      "c": "att",
+      "title": "3. Let it learn",
+      "why": "It finds out by itself how much each sign counts.",
+      "out": [
+       "try",
+       "compare",
+       "adjust, and repeat"
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Test",
+      "does": "on new mails",
+      "c": "out",
+      "title": "4. Test on new ones",
+      "why": "Learning by heart is not the same as understanding the pattern.",
+      "out": [
+       "never seen before",
+       "97 of 100 right"
+      ]
+     },
+     {
+      "at": "p5",
+      "who": "Use",
+      "does": "act on a chance",
+      "c": "ff",
+      "title": "5. Use it",
+      "why": "Not “it is spam”, but “it very probably is”. You choose the limit.",
+      "out": [
+       "chance 0.94",
+       "treat it as spam"
+      ]
+     },
+     {
+      "at": "p6",
+      "who": "Repeat",
+      "does": "new examples",
+      "c": "emb",
+      "title": "6. Keep learning",
+      "why": "The world changes. Rules are rewritten by hand; here you add examples.",
+      "out": [
+       "new tricks",
+       "new examples"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fraud",
+   "type": "extract",
+   "title": "A real example: card fraud",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The same choice comes up in real systems. Take card fraud. Here is a rule a developer might write."
+    },
+    {
+     "id": "p2",
+     "say": "Why fifty thousand, and not forty nine? Because somebody picked that number. A model learns the limits from past payments."
+    },
+    {
+     "id": "p3",
+     "say": "Why look at the country? Because somebody thought of it. A model can weigh many signs together."
+    },
+    {
+     "id": "p4",
+     "say": "And the rule says fraud, yes or no. A model gives a chance, so a bank can block the worst cases, and check the doubtful ones."
+    }
+   ],
+   "params": {
+    "sentence": "if amount > 50000 and country != home: flag as fraud",
+    "heads": [
+     "In the rule",
+     "Written by hand",
+     "Learned from examples"
+    ],
+    "credit": "Invented example rule",
+    "fields": [
+     {
+      "at": "p2",
+      "span": "amount > 50000",
+      "key": "The limit",
+      "value": "a developer picked 50,000",
+      "tag": "found in past payments",
+      "c": "att"
+     },
+     {
+      "at": "p3",
+      "span": "country != home",
+      "key": "The signs",
+      "value": "the ones somebody thought of",
+      "tag": "many, weighed together",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "span": "flag as fraud",
+      "key": "The answer",
+      "value": "yes or no",
+      "tag": "a chance, such as 0.94",
+      "c": "out"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wrong",
+   "type": "versus",
+   "title": "When it goes wrong",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Learned models have weak spots. A model is only as good as its examples."
+    },
+    {
+     "id": "p2",
+     "say": "If it only works on old mails, the world has changed. Give it new examples."
+    },
+    {
+     "id": "p3",
+     "say": "If it is unfair to one group of people, the examples were probably unfair. Check the results for each group separately."
+    },
+    {
+     "id": "p4",
+     "say": "If nobody can say why it decided something, there are too many numbers inside. Use a simpler model, or add tools that explain it."
+    },
+    {
+     "id": "p5",
+     "say": "And it will always make some mistakes. So you do not check it by reading its code. You measure it, on test data."
+    }
+   ],
+   "params": {
+    "heads": [
+     "What you see",
+     "Why it happens",
+     "What helps"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Works only on old mails",
+      "a": "the world changed",
+      "b": "new examples"
+     },
+     {
+      "at": "p3",
+      "label": "Unfair to a group",
+      "a": "the examples were unfair",
+      "b": "check each group"
+     },
+     {
+      "at": "p4",
+      "label": "Nobody can say why",
+      "a": "millions of numbers",
+      "b": "a simpler model, explanations"
+     },
+     {
+      "at": "p5",
+      "label": "Some answers are wrong",
+      "a": "it works with chances",
+      "b": "measure on test data"
+     }
+    ]
+   }
+  },
+  {
+   "id": "suits",
+   "type": "versus",
+   "title": "What suits what?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So which one should you take?"
+    },
+    {
+     "id": "p2",
+     "say": "Working out sales tax? The rule is known. Normal code."
+    },
+    {
+     "id": "p3",
+     "say": "Is this PIN right? Normal code again. It has to be exact."
+    },
+    {
+     "id": "p4",
+     "say": "Is there a cat in this photo? Nobody can write that down as rules. AI."
+    },
+    {
+     "id": "p5",
+     "say": "What will we sell tomorrow? AI, learned from past sales."
+    },
+    {
+     "id": "p6",
+     "say": "And writing a summary? AI."
+    }
+   ],
+   "params": {
+    "heads": [
+     "The task",
+     "Normal code",
+     "AI"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Work out sales tax (VAT)",
+      "a": "the rule is known",
+      "b": ""
+     },
+     {
+      "at": "p3",
+      "label": "Is the PIN right?",
+      "a": "it must be exact",
+      "b": ""
+     },
+     {
+      "at": "p4",
+      "label": "Is this a cat?",
+      "a": "",
+      "b": "too fuzzy to write down"
+     },
+     {
+      "at": "p5",
+      "label": "What will be sold tomorrow?",
+      "a": "",
+      "b": "patterns in past sales"
+     },
+     {
+      "at": "p6",
+      "label": "Write a summary",
+      "a": "",
+      "b": "language is messy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "not",
+   "type": "list",
+   "title": "When not to use AI",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "There are four good reasons not to use AI."
+    },
+    {
+     "id": "p2",
+     "say": "The rule is clear and known, like tax, dates or prices."
+    },
+    {
+     "id": "p3",
+     "say": "It has to be right every single time."
+    },
+    {
+     "id": "p4",
+     "say": "You have no examples to learn from."
+    },
+    {
+     "id": "p5",
+     "say": "Or a mistake would be expensive, and nobody checks."
+    },
+    {
+     "id": "p6",
+     "say": "Here is a quick test. Could you explain the task to a new colleague in five sentences? Then write normal code. It is cheaper, faster, and easier to test."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Clear rule",
+      "text": "Tax, dates, prices"
+     },
+     {
+      "at": "p3",
+      "big": "Always right",
+      "text": "It must be correct 100% of the time"
+     },
+     {
+      "at": "p4",
+      "big": "No examples",
+      "text": "There is nothing to learn from"
+     },
+     {
+      "at": "p5",
+      "big": "Costly mistakes",
+      "text": "And nobody checks the result"
+     },
+     {
+      "at": "p6",
+      "big": "Quick test",
+      "text": "Can you explain it in five sentences? Write code."
+     }
+    ]
+   }
+  },
+  {
+   "id": "big",
+   "type": "rings",
+   "title": "AI is the big word",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "One more thing, which many people miss. Not all AI learns."
+    },
+    {
+     "id": "p2",
+     "say": "AI is the big circle: software that does tasks we would call intelligent. Learning from examples is one part of it."
+    },
+    {
+     "id": "p3",
+     "say": "An old chess program?"
+    },
+    {
+     "id": "p4",
+     "say": "It follows rules and search steps that people wrote. Still AI, but it does not learn."
+    },
+    {
+     "id": "p5",
+     "say": "An expert system, full of hand-written medical rules?"
+    },
+    {
+     "id": "p6",
+     "say": "Also AI, without learning."
+    },
+    {
+     "id": "p7",
+     "say": "And our spam filter?"
+    },
+    {
+     "id": "p8",
+     "say": "It learned from examples. When people say AI today, this is mostly what they mean."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Learns from examples"
+    ],
+    "built": true,
+    "drops": [
+     {
+      "at": "p3",
+      "settle": "p4",
+      "label": "Old chess program",
+      "ring": 0
+     },
+     {
+      "at": "p5",
+      "settle": "p6",
+      "label": "Expert system",
+      "ring": 0
+     },
+     {
+      "at": "p7",
+      "settle": "p8",
+      "label": "Our spam filter",
+      "ring": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "mistake",
+   "type": "versus",
+   "title": "Two mistakes to avoid",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "There are two things you should not say about AI."
+    },
+    {
+     "id": "p2",
+     "say": "First: AI thinks like a human. Our filter does not know what a prize is. It adds up numbers, and calculates what fits best."
+    },
+    {
+     "id": "p3",
+     "say": "Second: AI has no rules. It does have rules, sometimes millions of them. They are just learned numbers, instead of written sentences."
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "People say",
+     "Better"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "How it works",
+      "a": "“It thinks like a human”",
+      "b": "It calculates what fits best"
+     },
+     {
+      "at": "p3",
+      "label": "What is inside",
+      "a": "“It has no rules”",
+      "b": "Its rules are learned numbers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "list",
+   "title": "The answer in 30 seconds",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So, if somebody asks you, here is the answer in thirty seconds."
+    },
+    {
+     "id": "p2",
+     "say": "AI is software that does tasks we would call intelligent, such as recognising, predicting, deciding or writing."
+    },
+    {
+     "id": "p3",
+     "say": "In traditional programming, a person writes the rules."
+    },
+    {
+     "id": "p4",
+     "say": "In most modern AI, the system learns the rules, from examples and data."
+    },
+    {
+     "id": "p5",
+     "say": "That handles messy cases well, but it can be wrong. So you measure it."
+    },
+    {
+     "id": "p6",
+     "say": "And not all AI learns. Older systems with hand-written rules are AI, too.",
+     "pause": 2.5
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "AI",
+      "text": "Software for tasks we would call intelligent"
+     },
+     {
+      "at": "p3",
+      "big": "Traditional",
+      "text": "A person writes the rules"
+     },
+     {
+      "at": "p4",
+      "big": "Modern AI",
+      "text": "It learns the rules from examples"
+     },
+     {
+      "at": "p5",
+      "big": "The price",
+      "text": "Good with messy cases, but sometimes wrong. Measure it."
+     },
+     {
+      "at": "p6",
+      "big": "Remember",
+      "text": "Not all AI learns"
+     }
+    ]
+   }
+  }
+ ]
+}
