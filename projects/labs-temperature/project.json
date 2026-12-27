@@ -6,7 +6,7 @@
  "theme": "coffee",
  "presenter": "labs",
  "voice": "xm_teen",
- "speed": 1.03,
+ "speed": 0.92,
  "captions": {
   "on": true
  },
@@ -30,15 +30,21 @@
    "phrases": [
     {
      "id": "p1",
-     "say": "Ask an AI the same thing twice, and you can get two different answers.",
+     "say": "Ask an AI the same thing twice.",
      "mood": "surprised",
-     "pause": 0.25
+     "pause": 0.45
     },
     {
      "id": "p2",
+     "say": "And you can get two different answers.",
+     "mood": "surprised",
+     "pause": 0.7
+    },
+    {
+     "id": "p3",
      "say": "Here is why.",
      "mood": "happy",
-     "pause": 0.2
+     "pause": 0.3
     }
    ]
   },
@@ -51,27 +57,51 @@
    "phrases": [
     {
      "id": "p1",
-     "say": "It does not know one answer. It has a chance for every possible next word, and then it draws one, like a lottery.",
+     "say": "It does not know one answer.",
      "mood": "thinking",
-     "pause": 0.35
+     "pause": 0.55
     },
     {
      "id": "p2",
-     "say": "A setting called temperature changes the chances. Turn it down, and the favourite nearly always wins.",
-     "mood": "confident",
-     "pause": 0.35
+     "say": "It has a chance for every possible next word.",
+     "mood": "thinking",
+     "pause": 0.55
     },
     {
      "id": "p3",
-     "say": "Turn it up, and even strange words get a chance.",
-     "mood": "surprised",
-     "pause": 0.35
+     "say": "And then it draws one, like a lottery.",
+     "mood": "happy",
+     "pause": 0.9
     },
     {
      "id": "p4",
-     "say": "Many tools also cut off the least likely words, so nobody pays the invoice banana.",
+     "say": "A setting called temperature changes the chances.",
      "mood": "happy",
-     "pause": 0.3
+     "pause": 0.7
+    },
+    {
+     "id": "p5",
+     "say": "Turn it down, and the favourite nearly always wins.",
+     "mood": "confident",
+     "pause": 1.1
+    },
+    {
+     "id": "p6",
+     "say": "Turn it up, and even strange words get a chance.",
+     "mood": "surprised",
+     "pause": 1.1
+    },
+    {
+     "id": "p7",
+     "say": "Many tools also cut off the least likely words.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "id": "p8",
+     "say": "So nobody pays the invoice banana.",
+     "mood": "happy",
+     "pause": 0.5
     }
    ],
    "params": {
@@ -100,21 +130,21 @@
       "text": "Each word has its own chance."
      },
      {
-      "at": "p2",
+      "at": "p5",
       "T": 0.2,
       "title": "Low: safe",
       "text": "The favourite nearly always wins.",
       "c": "ff"
      },
      {
-      "at": "p3",
+      "at": "p6",
       "T": 2,
       "title": "High: adventurous",
       "text": "Unlikely words get a real chance.",
       "c": "out"
      },
      {
-      "at": "p4",
+      "at": "p7",
       "T": 1,
       "title": "Top-k: a safety net",
       "text": "Only the 3 best stay in the draw.",
@@ -123,7 +153,7 @@
     ]
    },
    "cues": {
-    "cut": "p4"
+    "cut": "p7"
    },
    "tall": [
     {
@@ -170,20 +200,22 @@
      "id": "p1",
      "say": "So different words are normal.",
      "mood": "happy",
-     "pause": 0.25
+     "pause": 0.7
     },
     {
      "id": "p2",
      "say": "But if the facts change too, be careful.",
      "mood": "worried",
-     "pause": 0.25
+     "pause": 0.7
     },
     {
      "id": "p3",
      "say": "Check them before you trust them.",
-     "mood": "confident"
+     "mood": "confident",
+     "pause": 0.35
     }
-   ]
+   ],
+   "minDuration": 0
   }
  ],
  "from": "short-temperature"
