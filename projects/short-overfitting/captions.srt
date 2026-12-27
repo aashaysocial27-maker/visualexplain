@@ -1,0 +1,43 @@
+1
+00:00:00,600 --> 00:00:02,722
+Can an AI learn too well? Yes.
+
+2
+00:00:02,722 --> 00:00:04,490
+And it is a real problem.
+
+3
+00:00:04,840 --> 00:00:06,905
+Here are twelve electricity bills. A
+
+4
+00:00:06,905 --> 00:00:09,086
+simple line gets close to all of them.
+
+5
+00:00:09,436 --> 00:00:11,894
+This wild curve hits every single one.
+
+6
+00:00:11,894 --> 00:00:14,222
+Zero mistakes! It looks much better.
+
+7
+00:00:14,572 --> 00:00:16,821
+But now come sixty new months. And the
+
+8
+00:00:16,821 --> 00:00:19,011
+wild curve is suddenly worse. It only
+
+9
+00:00:19,011 --> 00:00:20,787
+learned the old ones by heart.
+
+10
+00:00:21,137 --> 00:00:23,639
+This is called overfitting. So never test
+
+11
+00:00:23,639 --> 00:00:25,713
+an AI on what it has already seen.

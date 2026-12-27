@@ -1,0 +1,451 @@
+{
+ "version": 1,
+ "id": "labs-overfitting",
+ "format": "tall",
+ "title": "Presenter: Can an AI learn too well?",
+ "from": "short-overfitting",
+ "theme": "coffee",
+ "voice": "xm_teen",
+ "speed": 0.92,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.04
+ },
+ "terms": [
+  "overfitting",
+  "by heart",
+  "new"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "hello",
+   "type": "talk",
+   "title": "Can an AI | learn too well?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Can an AI learn too well?",
+     "mood": "surprised",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Yes. And it is a real problem.",
+     "mood": "confident",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "bills",
+   "type": "fit",
+   "title": "Learning the rule | or learning by heart?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Here are twelve electricity bills.",
+     "mood": "happy",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "A simple line gets close to all of them.",
+     "pause": 1.1
+    },
+    {
+     "id": "p3",
+     "say": "This wild curve hits every single one. Zero mistakes!",
+     "mood": "surprised",
+     "pause": 1.1
+    },
+    {
+     "id": "p4",
+     "say": "It looks much better.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "id": "p5",
+     "say": "But now come sixty new months.",
+     "pause": 1.1
+    },
+    {
+     "id": "p6",
+     "say": "And the wild curve is suddenly worse.",
+     "mood": "worried",
+     "pause": 0.7
+    },
+    {
+     "id": "p7",
+     "say": "It only learned the old ones by heart.",
+     "pause": 0.6
+    }
+   ],
+   "params": {
+    "old": [
+     [
+      0.4,
+      719
+     ],
+     [
+      1.313,
+      671
+     ],
+     [
+      2.199,
+      904
+     ],
+     [
+      3.113,
+      872
+     ],
+     [
+      4.045,
+      836
+     ],
+     [
+      4.862,
+      1294
+     ],
+     [
+      5.705,
+      1429
+     ],
+     [
+      6.592,
+      915
+     ],
+     [
+      7.477,
+      1282
+     ],
+     [
+      8.223,
+      1533
+     ],
+     [
+      9.012,
+      1692
+     ],
+     [
+      9.85,
+      1518
+     ]
+    ],
+    "fresh": [
+     [
+      4.399,
+      1392
+     ],
+     [
+      5.572,
+      1338
+     ],
+     [
+      1.033,
+      514
+     ],
+     [
+      5.13,
+      1275
+     ],
+     [
+      8.772,
+      1230
+     ],
+     [
+      3.632,
+      1198
+     ],
+     [
+      5.185,
+      894
+     ],
+     [
+      3.081,
+      753
+     ],
+     [
+      3.526,
+      874
+     ],
+     [
+      2.622,
+      868
+     ],
+     [
+      8.353,
+      1373
+     ],
+     [
+      5.198,
+      1111
+     ],
+     [
+      9.05,
+      1493
+     ],
+     [
+      2.785,
+      849
+     ],
+     [
+      3.508,
+      1105
+     ],
+     [
+      8.486,
+      1674
+     ],
+     [
+      1.207,
+      960
+     ],
+     [
+      1.209,
+      818
+     ],
+     [
+      6.255,
+      934
+     ],
+     [
+      5.896,
+      1594
+     ],
+     [
+      8.55,
+      1581
+     ],
+     [
+      8.761,
+      1510
+     ],
+     [
+      0.595,
+      1038
+     ],
+     [
+      0.514,
+      771
+     ],
+     [
+      7.244,
+      1301
+     ],
+     [
+      2.666,
+      962
+     ],
+     [
+      3.903,
+      1137
+     ],
+     [
+      4.952,
+      1724
+     ],
+     [
+      6.296,
+      1374
+     ],
+     [
+      8.69,
+      1866
+     ],
+     [
+      5.644,
+      1219
+     ],
+     [
+      2.527,
+      631
+     ],
+     [
+      0.976,
+      751
+     ],
+     [
+      6.998,
+      1584
+     ],
+     [
+      1.504,
+      896
+     ],
+     [
+      6.76,
+      1430
+     ],
+     [
+      8.537,
+      1615
+     ],
+     [
+      9.184,
+      1451
+     ],
+     [
+      2.759,
+      1074
+     ],
+     [
+      4.125,
+      824
+     ],
+     [
+      8.572,
+      1392
+     ],
+     [
+      6.156,
+      1209
+     ],
+     [
+      7.099,
+      1453
+     ],
+     [
+      3.337,
+      1049
+     ],
+     [
+      6.255,
+      1381
+     ],
+     [
+      2.316,
+      1037
+     ],
+     [
+      5.027,
+      1205
+     ],
+     [
+      9.106,
+      1653
+     ],
+     [
+      4.565,
+      946
+     ],
+     [
+      5.248,
+      995
+     ],
+     [
+      7.39,
+      1404
+     ],
+     [
+      0.737,
+      485
+     ],
+     [
+      2.345,
+      884
+     ],
+     [
+      2.645,
+      795
+     ],
+     [
+      1.185,
+      873
+     ],
+     [
+      8.831,
+      1504
+     ],
+     [
+      9.226,
+      1615
+     ],
+     [
+      5.969,
+      1390
+     ],
+     [
+      0.837,
+      1112
+     ],
+     [
+      1.485,
+      1262
+     ]
+    ],
+    "currency": "₹",
+    "x": "colder month",
+    "y": "bill",
+    "credit": "Invented bills; the errors are calculated"
+   },
+   "cues": {
+    "line": "p2",
+    "heart": "p3",
+    "fresh": "p5"
+   },
+   "tall": [
+    {
+     "box": [
+      115,
+      150,
+      1080,
+      755
+     ],
+     "y": 330,
+     "w": 740
+    },
+    {
+     "box": [
+      1255,
+      195,
+      560,
+      290
+     ],
+     "y": 900,
+     "w": 460,
+     "x": 570
+    },
+    {
+     "box": [
+      1255,
+      515,
+      560,
+      290
+     ],
+     "y": 1148,
+     "w": 460,
+     "x": 570
+    }
+   ],
+   "side": "left"
+  },
+  {
+   "id": "end",
+   "type": "talk",
+   "title": "Test it on | something new",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This is called overfitting.",
+     "mood": "happy",
+     "pause": 0.7
+    },
+    {
+     "id": "p2",
+     "say": "So never test an AI on what it has already seen.",
+     "mood": "confident",
+     "pause": 0.4
+    }
+   ]
+  }
+ ],
+ "presenter": "labs"
+}

@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "id": "short-temperature",
+ "format": "tall",
+ "title": "Short: Why does AI answer differently each time?",
+ "from": "llm-loop",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "temperature",
+  "lottery",
+  "chance"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "main",
+   "type": "temperature",
+   "title": "Why does AI answer | differently each time?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Ask an AI the same thing twice, and you can get two different answers. Here is why."
+    },
+    {
+     "id": "p2",
+     "say": "It does not know one answer. It has a chance for every possible next word, and then it draws one, like a lottery."
+    },
+    {
+     "id": "p3",
+     "say": "A setting called temperature changes the chances. Turn it down, and the favourite nearly always wins."
+    },
+    {
+     "id": "p4",
+     "say": "Turn it up, and even strange words get a chance."
+    },
+    {
+     "id": "p5",
+     "say": "Many tools also cut off the least likely words, so nobody pays the invoice banana."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "words": [
+     "by",
+     "now",
+     "today",
+     "before",
+     "banana"
+    ],
+    "logits": [
+     3.2,
+     2.4,
+     2.1,
+     1.4,
+     -1.2
+    ],
+    "topK": 3,
+    "head": "Chance of being next after “Pay the invoice”",
+    "temps": [
+     {
+      "at": "p1",
+      "T": 1,
+      "title": "Not one answer",
+      "text": "A list of chances."
+     },
+     {
+      "at": "p2",
+      "T": 1,
+      "title": "A weighted lottery",
+      "text": "Scores become chances. One token is drawn."
+     },
+     {
+      "at": "p3",
+      "T": 0.2,
+      "title": "Low: safe",
+      "text": "The favourite nearly always wins.",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "T": 2,
+      "title": "High: adventurous",
+      "text": "Unlikely words get a real chance.",
+      "c": "out"
+     },
+     {
+      "at": "p5",
+      "T": 1,
+      "title": "Top-k: a safety net",
+      "text": "Only the 3 best stay in the draw.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {
+    "cut": "p5"
+   },
+   "tall": [
+    {
+     "box": [
+      110,
+      150,
+      1030,
+      720
+     ],
+     "y": 330,
+     "w": 875
+    },
+    {
+     "box": [
+      1220,
+      150,
+      610,
+      250
+     ],
+     "y": 955,
+     "w": 640
+    },
+    {
+     "box": [
+      1220,
+      470,
+      610,
+      170
+     ],
+     "y": 1225,
+     "w": 700
+    }
+   ]
+  }
+ ]
+}

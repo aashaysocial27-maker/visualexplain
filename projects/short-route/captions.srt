@@ -1,0 +1,51 @@
+1
+00:00:00,600 --> 00:00:02,574
+How does a map app find the fastest
+
+2
+00:00:02,574 --> 00:00:04,040
+way, out of so many roads?
+
+3
+00:00:04,390 --> 00:00:06,518
+Imagine you set off along every road
+
+4
+00:00:06,518 --> 00:00:08,765
+at the same time, and watch the clock.
+
+5
+00:00:08,765 --> 00:00:10,716
+Forbidden roads are already gone.
+
+6
+00:00:11,066 --> 00:00:12,833
+The first time anyone reaches
+
+7
+00:00:12,833 --> 00:00:14,417
+the airport, you have your
+
+8
+00:00:14,417 --> 00:00:16,184
+answer. Nobody can be faster.
+
+9
+00:00:16,534 --> 00:00:18,369
+Here, it is through the market and
+
+10
+00:00:18,369 --> 00:00:19,880
+the park. Forty six minutes.
+
+11
+00:00:20,230 --> 00:00:22,023
+And notice: no language model
+
+12
+00:00:22,023 --> 00:00:24,248
+chose this route. It was calculated.
+
+13
+00:00:24,248 --> 00:00:25,916
+A chatbot would only guess.

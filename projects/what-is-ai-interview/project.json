@@ -1338,7 +1338,7 @@
   },
   {
    "id": "calc",
-   "type": "weigh",
+   "type": "tally",
    "title": "Example: scoring the customer",
    "transition": "fade",
    "phrases": [
@@ -1724,7 +1724,7 @@
   },
   {
    "id": "memo",
-   "type": "fit",
+   "type": "memorise",
    "title": "Did it learn, or memorise?",
    "transition": "fade",
    "phrases": [

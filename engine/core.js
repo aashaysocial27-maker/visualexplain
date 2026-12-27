@@ -1,7 +1,18 @@
 // Shared by the browser preview, the exporter and the tests. No I/O here.
+/** Finished size of a project: wide video, or a tall short. */
+export const size = p => p.format === 'tall' ? [1080, 1920] : [1920, 1080];
 export const W = 1920, H = 1080, LEAD = 0.6, TAIL = 0.7, PAUSE = 0.35;
 
+/** Presenter moods: brow height, inner-brow lift, eye opening, smile, gaze, head tilt, blush. */
+export const MOODS = {
+  happy: { brow: 6, inner: 0, eye: .92, smile: 1, lookX: 0, lookY: 0, tilt: -.03, cheek: 1 },
+  surprised: { brow: 26, inner: 4, eye: 1.28, smile: .05, lookX: 0, lookY: 0, tilt: 0, cheek: 0 },
+  worried: { brow: 6, inner: 17, eye: .95, smile: -.8, lookX: -.25, lookY: .2, tilt: .07, cheek: 0 },
+  thinking: { brow: 12, inner: -5, eye: .85, smile: .1, lookX: .75, lookY: -.7, tilt: .08, cheek: 0 },
+  confident: { brow: 8, inner: -7, eye: .95, smile: .9, lookX: 0, lookY: 0, tilt: -.05, cheek: .6 },
+};
 export const THEMES = {
+  coffee: { bg: '#ffffff', bg2: '#f3ece4', panel: '#fbf7f2', line: '#b9a696', text: '#2b1d14', mute: '#75614f', att: '#a8602a', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', deep: '#7a52c7', dark: '#ffffff' },
   petrol: { bg: '#0c1a1f', bg2: '#12272e', panel: '#17313a', line: '#48666f', text: '#f4efe4', mute: '#9fb4b8', att: '#ffb454', ff: '#86c5ff', norm: '#d9c9a3', emb: '#7fdcbc', out: '#ff8370', dark: '#0c1a1f' },
   aubergine: { bg: '#1b1424', bg2: '#271c34', panel: '#332544', line: '#6b5a80', text: '#f6eff8', mute: '#b8a8c6', att: '#ffc857', ff: '#8fb8ff', norm: '#d8c7e6', emb: '#8fe3b0', out: '#ff7f8e', dark: '#1b1424' },
   white: { bg: '#ffffff', bg2: '#f4f2fa', panel: '#eae6f5', line: '#b3aac8', text: '#1f1637', mute: '#665d7d', att: '#6a2bd9', ff: '#1f5fd0', norm: '#8a7fa8', emb: '#0c7a4d', out: '#c81e4a', dark: '#ffffff' },
@@ -28,6 +39,17 @@ export function derive(data) {
 
 /** Probabilities at a temperature; keep = only the k best stay in the draw (top-k). */
 export function heat(logits, T, keep = logits.length) { const cut = [...logits].sort((a, b) => b - a)[Math.min(keep, logits.length) - 1]; return softmax(logits.map(x => x < cut ? -1e9 : x / T)); }
+/** Guess, measure the error, correct part of it: n guesses that close in on target. */
+export const improve = (start, target, rate, n) => { const L = [start]; while (L.length < n) L.push(L.at(-1) + rate * (target - L.at(-1))); return L; };
+/** Share of real cases found, and share of alarms that were right. */
+export const rates = (found, total, alarms) => ({ recall: found / total, precision: found / (found + alarms) });
+export const sigmoid = x => 1 / (1 + Math.exp(-x));
+/** Least-squares line through [x, y] points. */
+export function lsq(pts) { const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n, b = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0); return x => my + b * (x - mx); }
+/** Smooth curve that goes through every point exactly (learned by heart). */
+export function through(pts) { const S = [...pts].sort((a, b) => a[0] - b[0]), m = S.map((p, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); }); return x => { let i = S.findIndex(p => p[0] >= x); i = Math.max(1, i < 0 ? S.length - 1 : i); const [a, b] = [S[i - 1], S[i]], h = b[0] - a[0], u = (x - a[0]) / h; return (2 * u ** 3 - 3 * u ** 2 + 1) * a[1] + (u ** 3 - 2 * u ** 2 + u) * h * m[i - 1] + (3 * u ** 2 - 2 * u ** 3) * b[1] + (u ** 3 - u ** 2) * h * m[i]; }; }
+export const missBy = (f, pts) => pts.reduce((s, p) => s + Math.abs(f(p[0]) - p[1]), 0) / pts.length;
+
 /** Tokens the network must process to write `answer` tokens after a prompt, without and with a KV cache. */
 export const work = (prompt, answer) => ({ without: answer * prompt + answer * (answer - 1) / 2, cached: prompt + answer - 1 });
 
@@ -67,6 +89,7 @@ export function fastest(M, { tolls = false, now = false } = {}) {
 
 // ---- registry: what a storyboard is allowed to ask for ----
 export const REGISTRY = {
+  talk: { about: 'The presenter alone, talking to the viewer', cues: [], need: [] },
   title: { about: 'Opening card with attention arcs over a sentence', cues: ['arcs'], need: ['heading', 'words'] },
   diagram: { about: 'The screenshot and/or its rebuilt version with camera, highlights and flow', cues: ['morph'], need: ['mode'] },
   tokens: { about: 'Words become tokens, then vectors', cues: ['split', 'vectors', 'note'], need: [], data: ['E'] },
@@ -91,20 +114,28 @@ export const REGISTRY = {
   context: { about: 'One word drawing meaning from the words around it', cues: [], need: ['rows'] },
   temperature: { about: 'Probabilities recomputed as the temperature changes, with optional top-k cut', cues: ['cut'], need: ['words', 'logits', 'temps'] },
   cache: { about: 'Tokens processed per step without and with a KV cache', cues: ['without', 'with', 'scale'], need: ['prompt', 'answer', 'big'] },
+  pay: { about: 'A phone payment pressed twice, with the account statement beside it', cues: ['first', 'hang', 'second', 'gone', 'want'], need: ['amount', 'payee'] },
+  verdicts: { about: 'Who said what, each marked right, wrong or neutral', cues: [], need: ['rows'] },
+  throws: { about: 'Learning by throwing: each ball lands closer to the target', cues: ['first', 'wrong', 'better', 'repeat'], need: ['start', 'target', 'rate'] },
+  weigh: { about: 'Clues with weights add up to a chance, compared with a threshold', cues: ['sum', 'chance', 'threshold'], need: ['features', 'bias'] },
+  descent: { about: 'A ball rolls down the error curve in fog, step by step', cues: ['ball', 'slope', 'roll', 'bottom'], need: ['start', 'best', 'rate'] },
+  fit: { about: 'A simple line against a curve that learned the points by heart', cues: ['line', 'heart', 'fresh'], need: ['old', 'fresh'] },
+  catch: { about: 'Every case as a dot: found, missed and false alarms, with rates', cues: ['rates'], need: ['total', 'rows'] },
+  boundary: { about: 'One straight line against several lines that close in on a group', cues: ['line', 'four'], need: ['points', 'before', 'after'] },
   lanes: { about: 'Who handles what: streams of different volume into different handlers', cues: [], need: ['lanes'] },
   rules: { about: 'Hand-written code run line by line on example mails', cues: ['code'], need: ['rules', 'mails'] },
   signs: { about: 'How often each sign occurs in two groups, and the weight learned from that', cues: ['weights', 'start'], need: ['rows'], data: ['filter'] },
-  weigh: { about: 'Learned weights added up for one mail, then turned into a chance', cues: ['total', 'chance'], need: ['mail', 'rows'], data: ['filter'] },
+  tally: { about: 'Learned weights added up for one mail, then turned into a chance', cues: ['total', 'chance'], need: ['mail', 'rows'], data: ['filter'] },
   interview: { about: 'Two people from project.cast talking at a desk, with a card for the question or key points and an optional countdown', cues: [], need: ['items'] },
   scorecard: { about: 'Models compared by accuracy, share caught and cost of mistakes, all computed from counts', cues: ['caught', 'cost', 'best'], need: ['rows', 'costs'] },
   moment: { about: 'A person whose face changes with the story, and a message that is blocked or delivered', cues: ['message', 'table', 'cold', 'blocked', 'arrive', 'reply'], need: ['message', 'steps'] },
   versus: { about: 'Table with two columns, revealed row by row', cues: [], need: ['heads', 'rows'] },
-  fit: { about: 'Overfitting: a line and a curve through every known point, then new points and the computed errors of both', cues: ['dots', 'line', 'curve', 'fresh', 'verdict'], need: [], data: ['fit'] },
+  memorise: { about: 'Overfitting: a line and a curve through every known point, then new points and the computed errors of both', cues: ['dots', 'line', 'curve', 'fresh', 'verdict'], need: [], data: ['fit'] },
   grid: { about: 'Table with several columns, revealed row by row; cells marked good, mid or bad; focus frames one column', cues: [], need: ['heads', 'rows'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
-export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'mails'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'mails', 'features'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -112,6 +143,9 @@ export function validate(p) {
   const errs = [], ids = new Set(), nodes = new Set((p.graph?.nodes || []).map(n => n.id)), edges = new Set((p.graph?.edges || []).map(e => e.id)), groups = new Set((p.graph?.groups || []).map(g => g.id));
   const e = m => errs.push(m);
   if (!p.scenes?.length) e('Project has no scenes');
+  if (p.format && !['wide', 'tall'].includes(p.format)) e(`Unknown format "${p.format}"`);
+  if (p.presenter && p.presenter !== 'labs') e('The presenter must be "labs"');
+  if (p.format === 'tall') for (const s of p.scenes || []) if (!s.tall?.length && !(p.presenter && s.type === 'talk') || s.tall?.some(q => q.box?.length !== 4 || !(q.w > 0) || !(q.y >= 0))) e(`Scene ${s.id}: a tall video needs "tall" areas with box, y and w`);
   if (p.theme && !THEMES[p.theme]) e(`Unknown theme "${p.theme}"`);
   for (const x of p.graph?.edges || []) for (const k of ['from', 'to']) if (!nodes.has(x[k])) e(`Edge ${x.id}: ${k} "${x[k]}" is not a component`);
   for (const s of p.scenes || []) {
@@ -123,6 +157,9 @@ export function validate(p) {
     if (!s.phrases?.length) e(`${w}: no narration`);
     const ph = new Set((s.phrases || []).map(x => x.id));
     if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
+    if (s.side && !['left', 'right'].includes(s.side)) e(`${w}: side must be left or right`);
+    if (s.type === 'talk' && !p.presenter) e(`${w}: "talk" needs a presenter`);
+    for (const x of s.phrases || []) if (x.mood && !Object.hasOwn(MOODS, x.mood)) e(`${w}: unknown mood "${x.mood}"`);
     for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`); else if (x.speed !== undefined && !(x.speed >= .6 && x.speed <= 1.6)) e(`${w}: phrase ${x.id} speed must be 0.6 to 1.6`);
     const cue = (c, what) => { const m = cueRe.exec(c || ''); if (!m || !ph.has(m[1])) e(`${w}: ${what} points to missing phrase "${c}"`); };
     for (const k of R.need) if (s.params?.[k] === undefined) e(`${w}: missing parameter "${k}"`);
@@ -131,13 +168,14 @@ export function validate(p) {
     for (const it of timed(s.params)) { if (it.at) cue(it.at, 'item'); if (it.settle) cue(it.settle, 'item'); if (s.type === 'rings' && it.ring !== undefined && !(it.ring >= -1 && it.ring < s.params.rings?.length)) e(`${w}: ring ${it.ring} does not exist`); }
     if (s.type === 'routes' && p.data?.map) { const M = p.data.map, has = i => M.nodes?.some(n => n.id === i); if (!has(M.from) || !has(M.to) || M.roads.some(r => !has(r.a) || !has(r.b) || !(r.min > 0))) e(`${w}: the road map has a missing place or time`); else if (!fastest(M)) e(`${w}: no allowed route reaches the destination`); for (const r of s.params?.rows || []) if (!r.path || r.path.some((x, i) => i && !road(M, r.path[i - 1], x))) e(`${w}: route ${r.path} uses a road that does not exist`); }
     if (s.type === 'temperature' && s.params?.temps && (!s.params.temps.length || s.params.temps.some(x => !(x.T > 0)) || s.params.words?.length !== s.params.logits?.length)) e(`${w}: temperatures must be above 0, with one score per word`);
-    if (s.type === 'signs' || s.type === 'weigh') for (const r of s.params?.rows || []) if (r.id && !p.data?.filter?.signs?.some(g => g.id === r.id && g.spam > 0 && g.good > 0)) e(`${w}: sign "${r.id}" is missing or has a percentage of 0`);
+    if (s.type === 'signs' || s.type === 'tally') for (const r of s.params?.rows || []) if (r.id && !p.data?.filter?.signs?.some(g => g.id === r.id && g.spam > 0 && g.good > 0)) e(`${w}: sign "${r.id}" is missing or has a percentage of 0`);
     for (const x of s.phrases || []) if (x.who !== undefined && !p.cast?.[x.who]) e(`${w}: phrase ${x.id} is spoken by "${x.who}", who is not in the cast`);
     if (s.type === 'interview') { if (Object.keys(p.cast || {}).length !== 2) e(`${w}: project.cast needs two people`); if (s.params?.timer) { cue(s.params.timer.at, 'timer'); if (!(s.params.timer.secs > 0)) e(`${w}: timer needs secs`); } }
     if (s.type === 'scorecard') for (const r of s.params?.rows || []) if (!(r.tp + r.fn > 0) || [r.tp, r.fp, r.fn, r.tn].some(v => !(v >= 0))) e(`${w}: scorecard row "${r.name}" needs counts tp, fp, fn, tn`);
-    if (s.type === 'fit' && p.data?.fit) { const K = p.data.fit.known || [], F = p.data.fit.fresh || [], xs = K.map(q => q[0]); if (K.length < 4 || !F.length || new Set(xs).size !== K.length) e(`${w}: data.fit needs 4 or more known points with different x, and new points`); else if (F.some(q => q[0] < Math.min(...xs) || q[0] > Math.max(...xs))) e(`${w}: new points must lie between the known ones`); }
+    if (s.type === 'memorise' && p.data?.fit) { const K = p.data.fit.known || [], F = p.data.fit.fresh || [], xs = K.map(q => q[0]); if (K.length < 4 || !F.length || new Set(xs).size !== K.length) e(`${w}: data.fit needs 4 or more known points with different x, and new points`); else if (F.some(q => q[0] < Math.min(...xs) || q[0] > Math.max(...xs))) e(`${w}: new points must lie between the known ones`); }
     if (s.type === 'grid') { const n = (s.params?.heads?.length || 1) - 1; for (const r of s.params?.rows || []) if (r.cells?.length !== n) e(`${w}: row "${r.label}" needs ${n} cells`); for (const f of s.params?.focus || []) { cue(f.at, 'focus'); if (!(f.col >= 1 && f.col <= n)) e(`${w}: focus column ${f.col} does not exist`); } }
     if (s.type === 'moment') for (const q of s.params?.steps || []) if (!(q.mood >= -1 && q.mood <= 1)) e(`${w}: mood must be -1 (sad) to 1 (happy)`);
+    if (s.type === 'catch') for (const r of s.params?.rows || []) if (!(r.found <= s.params.total && r.found >= 0 && r.alarms >= 0)) e(`${w}: ${r.name} cannot find more than ${s.params.total}`);
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
     if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);
     if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);
@@ -173,13 +211,13 @@ export function compile(p, timings = {}) {
     const cue = c => { const m = cueRe.exec(c || ''); return m && at[m[1]] !== undefined ? at[m[1]] + (+m[2] || 0) : Infinity; };
     const o = { ...s, i, start: t0, dur, end: t0 + dur, phrases, cue }; t0 += dur; return o;
   });
-  return { p, scenes, dur: t0, estimated, d: derive(p.data) };
+  return { p, scenes, dur: t0, estimated, d: derive(p.data), mouth: timings._mouth };
 }
 export function captions(c) {
   const out = [];
   for (const s of c.scenes) for (const x of s.phrases) {
-    const words = (x.text || x.say).split(/\s+/), chunks = [], full = words.join(' ').length, goal = full / Math.ceil(full / 72); let cur = '';
-    for (const w of words) { if (cur && (cur.length + w.length / 2 > goal || cur.length + w.length > 78)) { chunks.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
+    const words = (x.text || x.say).split(/\s+/), chunks = [], full = words.join(' ').length, tall = c.p.format === 'tall', goal = full / Math.ceil(full / (tall ? 38 : 72)); let cur = '';
+    for (const w of words) { if (cur && (cur.length + w.length / 2 > goal || cur.length + w.length > (tall ? 46 : 78))) { chunks.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; }
     if (cur) chunks.push(cur);
     const n = chunks.reduce((a, b) => a + b.length, 0); let t = s.start + x.start;
     for (const k of chunks) { const d = (x.end - x.start) * k.length / n; out.push({ start: t, end: t + d, text: k }); t += d; }

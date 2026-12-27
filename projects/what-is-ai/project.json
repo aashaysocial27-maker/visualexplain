@@ -822,7 +822,7 @@
   },
   {
    "id": "phone",
-   "type": "weigh",
+   "type": "tally",
    "title": "The phone mail again",
    "transition": "fade",
    "phrases": [
@@ -872,7 +872,7 @@
   },
   {
    "id": "mum",
-   "type": "weigh",
+   "type": "tally",
    "title": "And Mum?",
    "transition": "fade",
    "phrases": [

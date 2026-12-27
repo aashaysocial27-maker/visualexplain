@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "id": "short-five-circles",
+ "format": "tall",
+ "title": "Short: Is AI the same as ChatGPT?",
+ "from": "ai-circles",
+ "theme": "aubergine",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "AI",
+  "machine learning",
+  "deep learning",
+  "generative AI",
+  "language model",
+  "language models"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "main",
+   "type": "rings",
+   "title": "Is AI the same | as ChatGPT?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Is AI the same as ChatGPT? No. It is only one small part of it. Look."
+    },
+    {
+     "id": "p2",
+     "say": "AI is the biggest circle. A computer does something we would call clever. Even a simple chess program counts."
+    },
+    {
+     "id": "p3",
+     "say": "Inside it is machine learning. The computer finds the rule itself, from examples."
+    },
+    {
+     "id": "p4",
+     "say": "Then deep learning, with many layers. Then generative AI, which makes something new."
+    },
+    {
+     "id": "p5",
+     "say": "And right in the middle, large language models. They do it with text. This is where ChatGPT and Claude live."
+    },
+    {
+     "id": "p6",
+     "say": "So every language model is AI. But most AI is not a language model."
+    }
+   ],
+   "params": {
+    "built": true,
+    "rings": [
+     "AI",
+     "Machine learning",
+     "Deep learning",
+     "Generative AI",
+     "LLM"
+    ],
+    "steps": [
+     {
+      "at": "p1",
+      "ring": -1,
+      "title": "Five circles",
+      "text": "One inside the other"
+     },
+     {
+      "at": "p2",
+      "ring": 0,
+      "title": "AI",
+      "text": "Does something we would call clever"
+     },
+     {
+      "at": "p3",
+      "ring": 1,
+      "title": "Machine learning",
+      "text": "Finds the rule itself, from examples"
+     },
+     {
+      "at": "p4",
+      "ring": 2,
+      "title": "Deep learning",
+      "text": "Many layers"
+     },
+     {
+      "at": "p4+3",
+      "ring": 3,
+      "title": "Generative AI",
+      "text": "Makes something new"
+     },
+     {
+      "at": "p5",
+      "ring": 4,
+      "title": "LLM",
+      "text": "Does it with text"
+     },
+     {
+      "at": "p6",
+      "ring": -1,
+      "title": "Every LLM is AI",
+      "text": "Most AI is not an LLM"
+     }
+    ]
+   },
+   "cues": {},
+   "tall": [
+    {
+     "box": [
+      165,
+      140,
+      770,
+      765
+     ],
+     "y": 330,
+     "w": 800
+    },
+    {
+     "box": [
+      1030,
+      250,
+      790,
+      170
+     ],
+     "y": 1145,
+     "w": 960
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+1
+00:00:00,600 --> 00:00:02,273
+What does a neuron in an AI
+
+2
+00:00:02,273 --> 00:00:03,822
+really do? Something very
+
+3
+00:00:03,822 --> 00:00:05,434
+simple. It draws one line.
+
+4
+00:00:05,784 --> 00:00:08,293
+Here, the red dots are strange payments.
+
+5
+00:00:08,293 --> 00:00:10,488
+One straight line cannot fence them
+
+6
+00:00:10,488 --> 00:00:12,684
+in. In this course example, it gets
+
+7
+00:00:12,684 --> 00:00:14,628
+sixty three of a hundred right.
+
+8
+00:00:14,978 --> 00:00:17,387
+Now take four neurons. Each one draws
+
+9
+00:00:17,387 --> 00:00:19,862
+its own line. Together, they close the
+
+10
+00:00:19,862 --> 00:00:21,880
+fence. Ninety two of a hundred.
+
+11
+00:00:22,230 --> 00:00:24,318
+Now imagine millions of them, in many
+
+12
+00:00:24,318 --> 00:00:26,011
+layers. That is deep learning.

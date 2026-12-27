@@ -1,0 +1,43 @@
+1
+00:00:00,600 --> 00:00:01,900
+Hi! Good to see you.
+
+2
+00:00:02,100 --> 00:00:03,691
+Did you know this? On its own, a
+
+3
+00:00:03,691 --> 00:00:05,430
+chatbot only guesses the next word.
+
+4
+00:00:06,680 --> 00:00:08,378
+Say it reads: the sky is. Which
+
+5
+00:00:08,378 --> 00:00:09,692
+word usually comes next?
+
+6
+00:00:09,992 --> 00:00:11,966
+Blue fits best. So it writes blue.
+
+7
+00:00:12,266 --> 00:00:13,915
+But it never looked out of the window.
+
+8
+00:00:15,065 --> 00:00:16,934
+It picks words that usually fit. So it
+
+9
+00:00:16,934 --> 00:00:18,655
+sounds sure, even when it is wrong.
+
+10
+00:00:18,955 --> 00:00:20,703
+So always check the facts. Then
+
+11
+00:00:20,703 --> 00:00:22,394
+build something great with AI.

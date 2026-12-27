@@ -1,0 +1,222 @@
+{
+ "version": 1,
+ "id": "labs-temperature",
+ "format": "tall",
+ "title": "Presenter: Why does AI answer differently each time?",
+ "theme": "coffee",
+ "presenter": "labs",
+ "voice": "xm_teen",
+ "speed": 0.92,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.04
+ },
+ "terms": [
+  "different",
+  "temperature",
+  "lottery",
+  "chance"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "hello",
+   "type": "talk",
+   "title": "Why does AI answer | differently each time?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Ask an AI the same thing twice.",
+     "mood": "surprised",
+     "pause": 0.45
+    },
+    {
+     "id": "p2",
+     "say": "And you can get two different answers.",
+     "mood": "surprised",
+     "pause": 0.7
+    },
+    {
+     "id": "p3",
+     "say": "Here is why.",
+     "mood": "happy",
+     "pause": 0.3
+    }
+   ]
+  },
+  {
+   "id": "chances",
+   "type": "temperature",
+   "title": "It draws words | like a lottery",
+   "transition": "cut",
+   "side": "left",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "It does not know one answer.",
+     "mood": "thinking",
+     "pause": 0.55
+    },
+    {
+     "id": "p2",
+     "say": "It has a chance for every possible next word.",
+     "mood": "thinking",
+     "pause": 0.55
+    },
+    {
+     "id": "p3",
+     "say": "And then it draws one, like a lottery.",
+     "mood": "happy",
+     "pause": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "A setting called temperature changes the chances.",
+     "mood": "happy",
+     "pause": 0.7
+    },
+    {
+     "id": "p5",
+     "say": "Turn it down, and the favourite nearly always wins.",
+     "mood": "confident",
+     "pause": 1.1
+    },
+    {
+     "id": "p6",
+     "say": "Turn it up, and even strange words get a chance.",
+     "mood": "surprised",
+     "pause": 1.1
+    },
+    {
+     "id": "p7",
+     "say": "Many tools also cut off the least likely words.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "id": "p8",
+     "say": "So nobody pays the invoice banana.",
+     "mood": "happy",
+     "pause": 0.5
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "words": [
+     "by",
+     "now",
+     "today",
+     "before",
+     "banana"
+    ],
+    "logits": [
+     3.2,
+     2.4,
+     2.1,
+     1.4,
+     -1.2
+    ],
+    "topK": 3,
+    "head": "Chance of being next after “Pay the invoice”",
+    "temps": [
+     {
+      "at": "p1",
+      "T": 1,
+      "title": "A weighted lottery",
+      "text": "Each word has its own chance."
+     },
+     {
+      "at": "p5",
+      "T": 0.2,
+      "title": "Low: safe",
+      "text": "The favourite nearly always wins.",
+      "c": "ff"
+     },
+     {
+      "at": "p6",
+      "T": 2,
+      "title": "High: adventurous",
+      "text": "Unlikely words get a real chance.",
+      "c": "out"
+     },
+     {
+      "at": "p7",
+      "T": 1,
+      "title": "Top-k: a safety net",
+      "text": "Only the 3 best stay in the draw.",
+      "c": "emb"
+     }
+    ]
+   },
+   "cues": {
+    "cut": "p7"
+   },
+   "tall": [
+    {
+     "box": [
+      110,
+      150,
+      1030,
+      720
+     ],
+     "y": 330,
+     "w": 740
+    },
+    {
+     "box": [
+      1220,
+      150,
+      610,
+      250
+     ],
+     "y": 930,
+     "w": 500,
+     "x": 550
+    },
+    {
+     "box": [
+      1220,
+      470,
+      610,
+      170
+     ],
+     "y": 1175,
+     "w": 500,
+     "x": 550
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "talk",
+   "title": "Different is normal. | Wrong is not.",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So different words are normal.",
+     "mood": "happy",
+     "pause": 0.7
+    },
+    {
+     "id": "p2",
+     "say": "But if the facts change too, be careful.",
+     "mood": "worried",
+     "pause": 0.7
+    },
+    {
+     "id": "p3",
+     "say": "Check them before you trust them.",
+     "mood": "confident",
+     "pause": 0.35
+    }
+   ],
+   "minDuration": 0
+  }
+ ],
+ "from": "short-temperature"
+}

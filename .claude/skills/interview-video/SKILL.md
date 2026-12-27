@@ -50,7 +50,7 @@ Read `references/script.md` for the scene order, the writing style and the box l
 
 Reuse `cast` from the pattern project unchanged, so Nina and David look and sound the same in every video.
 
-Pick scene types by the shape of the content: `grid` for tables with several columns, `versus` for two columns, `pipeline` for steps, `list` for up to five points, `scorecard` for costs from counts, `fit` for memorising versus learning, `rules`/`signs`/`weigh` for the spam filter. If none fits, add a reusable type to the engine with a test, as `CLAUDE.md` describes. If the user shares a clip they like, make a new version of the idea with a different example; do not copy it.
+Pick scene types by the shape of the content: `grid` for tables with several columns, `versus` for two columns, `pipeline` for steps, `list` for up to five points, `scorecard` for costs from counts, `memorise` for memorising versus learning, `rules`/`signs`/`tally` for the spam filter. If none fits, add a reusable type to the engine with a test, as `CLAUDE.md` describes. If the user shares a clip they like, make a new version of the idea with a different example; do not copy it.
 
 ## 4. Check
 

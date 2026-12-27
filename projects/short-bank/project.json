@@ -1,0 +1,145 @@
+{
+ "version": 1,
+ "id": "short-bank",
+ "format": "tall",
+ "title": "Short: How does AI know which bank you mean?",
+ "from": "transformer",
+ "theme": "petrol",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "attention",
+  "transformer",
+  "bank",
+  "river",
+  "loan"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "main",
+   "type": "context",
+   "title": "How does AI know | which bank you mean?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Bank. Do you mean the river, or the money? You knew it from the other words. So does an AI."
+    },
+    {
+     "id": "p2",
+     "say": "It looks from bank to every other word, and asks: which one helps me? Here, it is river. So this is the side of a river."
+    },
+    {
+     "id": "p3",
+     "say": "And here, it is loan. So this is the place with the money."
+    },
+    {
+     "id": "p4",
+     "say": "This is called attention. It is the key idea inside every transformer, and that is the T in GPT."
+    }
+   ],
+   "params": {
+    "credit": "Line strengths are illustrative",
+    "rows": [
+     {
+      "at": "p1+0.3",
+      "words": [
+       "We",
+       "sat",
+       "by",
+       "the",
+       "river",
+       "bank"
+      ],
+      "hub": 5,
+      "weights": [
+       -0.6,
+       0.9,
+       0.2,
+       -1,
+       2.9,
+       0
+      ],
+      "title": "River bank",
+      "text": "the side of a river",
+      "c": "emb"
+     },
+     {
+      "at": "p3",
+      "words": [
+       "The",
+       "bank",
+       "gave",
+       "me",
+       "a",
+       "loan"
+      ],
+      "hub": 1,
+      "weights": [
+       -1,
+       0,
+       1,
+       -0.4,
+       -1,
+       2.9
+      ],
+      "title": "Money bank",
+      "text": "the place with the money",
+      "c": "att"
+     }
+    ]
+   },
+   "cues": {},
+   "tall": [
+    {
+     "box": [
+      125,
+      190,
+      985,
+      240
+     ],
+     "y": 340,
+     "w": 1000
+    },
+    {
+     "box": [
+      1235,
+      300,
+      590,
+      160
+     ],
+     "y": 590,
+     "w": 640
+    },
+    {
+     "box": [
+      125,
+      520,
+      985,
+      240
+     ],
+     "y": 800,
+     "w": 1000
+    },
+    {
+     "box": [
+      1235,
+      630,
+      590,
+      160
+     ],
+     "y": 1050,
+     "w": 640
+    }
+   ]
+  }
+ ]
+}

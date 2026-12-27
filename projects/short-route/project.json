@@ -1,0 +1,212 @@
+{
+ "version": 1,
+ "id": "short-route",
+ "format": "tall",
+ "title": "Short: How does a map app find the fastest way?",
+ "from": "route-planner",
+ "theme": "petrol",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "fastest",
+  "calculated",
+  "clock"
+ ],
+ "data": {
+  "map": {
+   "start": "6:18",
+   "from": "H",
+   "to": "F",
+   "currency": "₹",
+   "nodes": [
+    {
+     "id": "H",
+     "label": "home",
+     "x": 0,
+     "y": 0.5
+    },
+    {
+     "id": "A",
+     "label": "bridge",
+     "x": 0.32,
+     "y": 0
+    },
+    {
+     "id": "B",
+     "label": "market",
+     "x": 0.32,
+     "y": 1
+    },
+    {
+     "id": "C",
+     "label": "ring road",
+     "x": 0.7,
+     "y": 0
+    },
+    {
+     "id": "D",
+     "label": "park",
+     "x": 0.7,
+     "y": 1
+    },
+    {
+     "id": "F",
+     "label": "airport",
+     "x": 1,
+     "y": 0.5
+    }
+   ],
+   "roads": [
+    {
+     "a": "H",
+     "b": "A",
+     "min": 10
+    },
+    {
+     "a": "A",
+     "b": "C",
+     "min": 33,
+     "now": 8
+    },
+    {
+     "a": "C",
+     "b": "F",
+     "min": 9
+    },
+    {
+     "a": "H",
+     "b": "B",
+     "min": 12
+    },
+    {
+     "a": "B",
+     "b": "D",
+     "min": 18
+    },
+    {
+     "a": "D",
+     "b": "F",
+     "min": 16
+    },
+    {
+     "a": "A",
+     "b": "D",
+     "min": 23,
+     "dx": 55,
+     "dy": 80
+    },
+    {
+     "a": "H",
+     "b": "F",
+     "min": 37,
+     "toll": 110,
+     "name": "motorway",
+     "dx": -150
+    }
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "id": "main",
+   "type": "routes",
+   "title": "How does a map app | find the fastest way?",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "How does a map app find the fastest way, out of so many roads?"
+    },
+    {
+     "id": "p2",
+     "say": "Imagine you set off along every road at the same time, and watch the clock. Forbidden roads are already gone."
+    },
+    {
+     "id": "p3",
+     "say": "The first time anyone reaches the airport, you have your answer. Nobody can be faster."
+    },
+    {
+     "id": "p4",
+     "say": "Here, it is through the market and the park. Forty six minutes."
+    },
+    {
+     "id": "p5",
+     "say": "And notice: no language model chose this route. It was calculated. A chatbot would only guess."
+    }
+   ],
+   "params": {
+    "seconds": 9,
+    "start": [
+     "remove",
+     "forecast"
+    ],
+    "credit": "Invented map; the search is real",
+    "steps": [
+     {
+      "at": "p2",
+      "title": "Every road at once",
+      "text": "The blue lines are you.",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "title": "46 minutes",
+      "text": "Market, then park",
+      "c": "emb"
+     },
+     {
+      "at": "p5",
+      "title": "Calculated",
+      "text": "Not guessed",
+      "c": "att"
+     }
+    ]
+   },
+   "cues": {
+    "explore": "p2+0.5",
+    "best": "p4"
+   },
+   "tall": [
+    {
+     "box": [
+      90,
+      130,
+      1080,
+      775
+     ],
+     "y": 330,
+     "w": 1030
+    },
+    {
+     "box": [
+      1220,
+      590,
+      430,
+      190
+     ],
+     "y": 1100,
+     "w": 430,
+     "x": 45
+    },
+    {
+     "box": [
+      1220,
+      235,
+      610,
+      185
+     ],
+     "y": 1105,
+     "w": 580,
+     "x": 480
+    }
+   ]
+  }
+ ]
+}

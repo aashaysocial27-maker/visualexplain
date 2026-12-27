@@ -1,0 +1,51 @@
+1
+00:00:00,600 --> 00:00:02,663
+An AI starts out knowing nothing.
+
+2
+00:00:02,663 --> 00:00:04,476
+Its numbers are just guesses,
+
+3
+00:00:04,476 --> 00:00:05,788
+and it is very wrong.
+
+4
+00:00:06,138 --> 00:00:08,497
+Now imagine a ball on a hill, in thick
+
+5
+00:00:08,497 --> 00:00:10,607
+fog. It cannot see the valley. But
+
+6
+00:00:10,607 --> 00:00:12,469
+it can feel which way is down.
+
+7
+00:00:12,819 --> 00:00:14,908
+So it takes one small step down.
+
+8
+00:00:14,908 --> 00:00:16,932
+Then it feels again. And again.
+
+9
+00:00:16,932 --> 00:00:19,022
+This is called gradient descent.
+
+10
+00:00:19,372 --> 00:00:21,459
+At the bottom, it makes the fewest
+
+11
+00:00:21,459 --> 00:00:23,363
+mistakes. Even the giant models
+
+12
+00:00:23,363 --> 00:00:25,451
+learn this way, only with billions
+
+13
+00:00:25,451 --> 00:00:26,618
+of numbers at once.

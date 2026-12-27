@@ -1,0 +1,55 @@
+1
+00:00:00,600 --> 00:00:02,646
+An AI writes one small piece at a
+
+2
+00:00:02,646 --> 00:00:04,692
+time. And for every new piece, it
+
+3
+00:00:04,692 --> 00:00:06,366
+needs the whole text again.
+
+4
+00:00:06,716 --> 00:00:08,671
+Without a trick, it would process
+
+5
+00:00:08,671 --> 00:00:10,567
+everything from the start, every
+
+6
+00:00:10,567 --> 00:00:12,522
+single time. Here, that is twenty
+
+7
+00:00:12,522 --> 00:00:13,707
+five pieces of work.
+
+8
+00:00:14,057 --> 00:00:16,421
+The trick is called the KV cache. It
+
+9
+00:00:16,421 --> 00:00:18,720
+saves the work it has already done.
+
+10
+00:00:18,720 --> 00:00:21,280
+Now only the newest piece is processed.
+
+11
+00:00:21,280 --> 00:00:23,250
+Seven, instead of twenty five.
+
+12
+00:00:23,600 --> 00:00:25,644
+And the longer the answer, the more
+
+13
+00:00:25,644 --> 00:00:27,688
+it saves. In a long chat, it can be
+
+14
+00:00:27,688 --> 00:00:29,324
+hundreds of times less work.

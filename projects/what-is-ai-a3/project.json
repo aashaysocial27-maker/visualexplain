@@ -1211,7 +1211,7 @@
   },
   {
    "id": "phone",
-   "type": "weigh",
+   "type": "tally",
    "title": "Calculated: the phone mail",
    "transition": "fade",
    "phrases": [
@@ -1282,7 +1282,7 @@
   },
   {
    "id": "mum",
-   "type": "weigh",
+   "type": "tally",
    "title": "Calculated: Mum",
    "transition": "fade",
    "phrases": [
