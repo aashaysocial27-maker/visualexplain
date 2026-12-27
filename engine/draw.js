@@ -327,19 +327,33 @@ const S = {
   },
 };
 
+const MAP = { x: 1556, y: 826, w: 342 };
+/** Where the lesson is on the source sheet: whole sheet, zoom to the part, then a small map in the corner that follows the narration. */
+function sheet(P, s, t, c, img, a) {
+  const G = c.p.graph, q = s.sheet, g = P.g, B = Object.fromEntries([...G.nodes, ...(G.parts || [])].map(n => [n.id, n])), box = ids => { const b = ids.map(i => B[i]), x = Math.min(...b.map(n => n.x)), y = Math.min(...b.map(n => n.y)); return { x, y, w: Math.max(...b.map(n => n.x + n.w)) - x, h: Math.max(...b.map(n => n.y + n.h)) - y }; };
+  const full = { z: Math.min(1700 / G.width, 800 / G.height) }; full.x = (W - G.width * full.z) / 2; full.y = 515 - G.height * full.z / 2; const map = { z: MAP.w / G.width, x: MAP.x, y: MAP.y }, end = q.until ? s.cue(q.until) : 0, mv = (u, v, k) => ({ z: Math.exp(mix(Math.log(u.z), Math.log(v.z), k)), x: mix(u.x, v.x, k), y: mix(u.y, v.y, k) });
+  let v = map, small = 1; if (q.until && t < end + .3) { const r = q.ids?.length ? box(q.ids) : { x: 0, y: 0, w: G.width, h: G.height }, z = Math.max(full.z, Math.min(1700 / (r.w + 30), 770 / (r.h + 30), 2.9)), pan = (mid, size, c0, lo, hi) => size * z <= hi - lo ? (lo + hi - size * z) / 2 : Math.min(lo, Math.max(hi - size * z, c0 - mid * z)), near = { z, x: pan(r.x + r.w / 2, G.width, W / 2, 70, W - 70), y: pan(r.y + r.h / 2, G.height, 515, 120, 925) }; small = io((t - end + .6) / .9); v = mv(mv(full, near, io((t - .9) / 1.1)), map, small); }
+  const F = (q.follow || []).filter(f => s.cue(f.at) <= t).at(-1), k = out((t - .25) / .5), lw = mix(6, 3.5, small) / v.z;
+  P.a(a, () => { g.save(); g.translate(v.x, v.y); g.scale(v.z, v.z); g.save(); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 26; P.box(0, 0, G.width, G.height, { r: 12, fill: '#ffffff' }); g.restore(); g.beginPath(); g.roundRect(0, 0, G.width, G.height, 12); g.save(); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, G.width, G.height);
+    if (q.ids?.length) P.a(k * mix(.58, .4, small), () => { g.beginPath(); g.rect(0, 0, G.width, G.height); for (const i of q.ids) { const n = B[i]; g.roundRect(n.x - 5, n.y - 5, n.w + 10, n.h + 10, 12); } g.fillStyle = '#0b1114'; g.fill('evenodd'); }); g.restore();
+    P.a(k, () => { for (const i of q.ids || []) { const n = B[i]; P.box(n.x - 5, n.y - 5, n.w + 10, n.h + 10, { r: 12, stroke: '#f08a00', lw }); } });
+    if (F) P.a(out((t - s.cue(F.at)) / .4), () => { const e = 4, u = 1 / v.z, n = box(F.ids), y = n.y + n.h / 2, x = n.x - e - 3 * u; P.box(n.x - e, n.y - e, n.w + 2 * e, n.h + 2 * e, { r: 8, stroke: '#d3202a', lw: 3 * u }); g.beginPath(); g.moveTo(x, y); g.lineTo(x - 20 * u, y - 12 * u); g.lineTo(x - 20 * u, y + 12 * u); g.closePath(); g.fillStyle = '#d3202a'; g.fill(); g.strokeStyle = '#ffffff'; g.lineWidth = 2 * u; g.stroke(); });
+    g.restore(); });
+}
 /** Draw time t (seconds) of a compiled project. Same call for preview and export. */
 export function drawFrame(g, c, t, img) {
   const C = THEMES[c.p.theme] || THEMES.petrol, P = new Pen(g, C); t = cl(t, 0, c.dur - 1e-4); const s = c.scenes.find(s => t < s.end) || c.scenes.at(-1), l = t - s.start;
   g.save(); g.globalAlpha = 1; g.fillStyle = s.background || C.bg; g.fillRect(0, 0, W, H);
   const next = c.scenes[s.i + 1], tr = s.transition || 'fade', ntr = next?.transition || 'fade', a = tr === 'cut' ? 1 : out(l / .5), b = next && ntr === 'cut' ? 0 : io((l - s.dur + .4) / .4), at = k => s.cue(s.cues?.[k]);
   g.save(); if (tr === 'slide') g.translate(90 * (1 - a), 0); if (tr === 'zoom') { g.translate(W / 2, H / 2); const z = .93 + .07 * a; g.scale(z, z); g.translate(-W / 2, -H / 2); }
-  P.a(a * (1 - b), () => S[s.type](P, s, l, c, img, at)); g.restore();
-  if (s.type !== 'title') { const same = c.scenes[s.i - 1]?.title === s.title; P.a(same ? 1 : a, () => { const w = P.measure(s.title, 32, 'VBodyB'); P.a(.85, () => P.box(56, 40, w + 48, 60, { r: 12, fill: s.background || C.bg })); P.text(s.title, 80, 71, { size: 32, font: 'VBodyB', color: C.text }); }); }
-  if (s.params?.credit) P.a(a * (1 - b), () => P.text(s.params.credit, W - 80, 71, { size: 25, color: C.mute, align: 'right' }));
-  const cp = c.p.captions || {}; if (cp.on !== false) { const k = (c._cap ||= captions(c)).find(k => t >= k.start && t < k.end); if (k) caption(P, k.text, cp, c.p.terms || []); }
+  const sh = s.sheet && img, open = sh && s.sheet.until ? io((l - s.cue(s.sheet.until) + .35) / .7) : 1;
+  if (sh) { g.translate(96, 14); g.scale(.9, .9); } P.a(a * (1 - b) * open, () => S[s.type](P, s, l, c, img, at)); g.restore(); if (sh) sheet(P, s, l, c, img, a * (1 - b));
+  if (s.type !== 'title') { const same = c.scenes[s.i - 1]?.title === s.title; P.a(same ? 1 : a, () => { const w = P.measure(s.title, 32, 'VBodyB'), n = s.sheet?.n, d = n ? 62 : 0; P.a(sh ? .95 : .85, () => P.box(56, 40, w + 48 + d, 60, { r: 12, fill: s.background || C.bg })); if (n) { P.dot(98, 70, 24, '#2b1f4d'); P.text(String(n), 98, 71, { size: 28, font: 'VBodyB', color: '#ffffff', align: 'center' }); } P.text(s.title, 80 + d, 71, { size: 32, font: 'VBodyB', color: C.text }); }); }
+  if (s.params?.credit) P.a(a * (1 - b) * open, () => P.text(s.params.credit, W - 80, 71, { size: 25, color: C.mute, align: 'right' }));
+  const cp = c.p.captions || {}; if (cp.on !== false) { const k = (c._cap ||= captions(c)).find(k => t >= k.start && t < k.end); if (k) caption(P, k.text, cp, c.p.terms || [], sh && open > .5 ? MAP.x - 20 : W); }
   g.fillStyle = C.line; g.fillRect(0, H - 5, W, 5); g.fillStyle = C.att; g.fillRect(0, H - 5, W * t / c.dur, 5); g.restore();
 }
-function caption(P, text, cp, terms) {
+function caption(P, text, cp, terms, wide = W) {
   const size = cp.size || 38, y = cp.position === 'top' ? 60 : 985, T = terms.map(x => x.toLowerCase()), ws = text.split(' '), low = ws.map(w => w.toLowerCase().replace(/[^\p{L}\p{N}-]/gu, '')), hot = ws.map(() => false); for (const k of T) { const q = k.split(' '); for (let i = 0; i + q.length <= ws.length; i++) if (q.every((x, j) => low[i + j] === x || low[i + j] === x + 's')) q.forEach((_, j) => hot[i + j] = true); }
-  const sp = P.measure(' ', size, 'VBody'), wd = ws.map((w, i) => P.measure(w, size, hot[i] ? 'VBodyB' : 'VBody')), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let x = (W - tot) / 2; P.a(.82, () => P.box(x - 28, y - size * .85, tot + 56, size * 1.7, { r: 12, fill: P.c.bg2 })); ws.forEach((w, i) => { P.text(w, x, y + 2, { size, font: hot[i] ? 'VBodyB' : 'VBody', color: hot[i] ? P.c.att : P.c.text }); x += wd[i] + sp; });
+  const sp = P.measure(' ', size, 'VBody'), wd = ws.map((w, i) => P.measure(w, size, hot[i] ? 'VBodyB' : 'VBody')), tot = wd.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let x = (wide - tot) / 2; P.a(wide < W ? .95 : .82, () => P.box(x - 28, y - size * .85, tot + 56, size * 1.7, { r: 12, fill: P.c.bg2 })); ws.forEach((w, i) => { P.text(w, x, y + 2, { size, font: hot[i] ? 'VBodyB' : 'VBody', color: hot[i] ? P.c.att : P.c.text }); x += wd[i] + sp; });
 }

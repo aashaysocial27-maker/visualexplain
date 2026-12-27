@@ -118,6 +118,7 @@ export function validate(p) {
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
     if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);
     if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);
+    if (s.sheet) { const at = new Set([...nodes, ...(p.graph?.parts || []).map(q => q.id)]), all = [...(s.sheet.ids || []), ...(s.sheet.follow || []).flatMap(q => q.ids || [])]; if (!p.image) e(`${w}: sheet needs an image`); if (s.sheet.until) cue(s.sheet.until, 'sheet'); for (const q of s.sheet.follow || []) cue(q.at, 'sheet follow'); for (const i of all) if (!at.has(i)) e(`${w}: sheet points to missing part "${i}"`); }
     for (const a of s.actions || []) {
       if (!ACTIONS.includes(a.do)) e(`${w}: unknown action "${a.do}"`);
       cue(a.at, `action ${a.do}`);
@@ -130,6 +131,7 @@ export function validate(p) {
 /** Components never highlighted, revealed or focused on by any scene. */
 export function uncovered(p) {
   const used = new Set();
+  for (const s of p.scenes) for (const i of s.sheet?.ids || []) used.add(i);
   for (const s of p.scenes) for (const a of s.actions || []) { (a.ids || []).forEach(i => used.add(i)); if (a.node) used.add(a.node); }
   return (p.graph?.nodes || []).filter(n => !used.has(n.id)).map(n => n.label);
 }
