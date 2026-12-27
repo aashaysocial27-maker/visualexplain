@@ -50,6 +50,17 @@ export function lsq(pts) { const n = pts.length, mx = pts.reduce((s, p) => s + p
 export function through(pts) { const S = [...pts].sort((a, b) => a[0] - b[0]), m = S.map((p, i) => { const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); }); return x => { let i = S.findIndex(p => p[0] >= x); i = Math.max(1, i < 0 ? S.length - 1 : i); const [a, b] = [S[i - 1], S[i]], h = b[0] - a[0], u = (x - a[0]) / h; return (2 * u ** 3 - 3 * u ** 2 + 1) * a[1] + (u ** 3 - 2 * u ** 2 + u) * h * m[i - 1] + (3 * u ** 2 - 2 * u ** 3) * b[1] + (u ** 3 - u ** 2) * h * m[i]; }; }
 export const missBy = (f, pts) => pts.reduce((s, p) => s + Math.abs(f(p[0]) - p[1]), 0) / pts.length;
 
+/** Least-squares weights [b0, b1, ...] for rows [x1, ..., y], solved directly (normal equations). */
+export function ols(rows) { const X = rows.map(r => [1, ...r.slice(0, -1)]), n = X[0].length, A = Array.from({ length: n }, (_, i) => [...Array.from({ length: n }, (_, j) => X.reduce((s, r) => s + r[i] * r[j], 0)), X.reduce((s, r, k) => s + r[i] * rows[k].at(-1), 0)]); for (let i = 0; i < n; i++) { let p = i; for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r; [A[i], A[p]] = [A[p], A[i]]; for (let r = 0; r < n; r++) if (r !== i) { const f = A[r][i] / A[i][i]; for (let k = i; k <= n; k++) A[r][k] -= f * A[i][k]; } } return A.map((r, i) => r[n] / r[i]); }
+/** Squared misses of a line [b0, b1] on [x, y] points. */
+export const squares = (b, pts) => pts.reduce((s, [x, y]) => s + (y - b[0] - b[1] * x) ** 2, 0);
+/** Lines a "squares" scene shows: the average, the best line, or given numbers; extra points count from the line marked extra on. */
+export const squareLines = q => q.lines.map(l => { const pts = l.extra ? [...q.points, ...q.extra] : q.points; return { ...l, pts, b: l.fit === 'mean' ? [pts.reduce((s, p) => s + p[1], 0) / pts.length, 0] : l.fit === 'best' ? ols(pts) : l.b }; });
+/** Fit on data.houses.train, then judge on houses the model has not seen. */
+export function judge(H) { const b = ols(H.train), y = H.test.map(r => r.at(-1)), pred = H.test.map(r => b[0] + r.slice(0, -1).reduce((s, x, i) => s + x * b[i + 1], 0)), m = y.reduce((s, v) => s + v, 0) / y.length, sse = y.reduce((s, v, i) => s + (v - pred[i]) ** 2, 0), sst = y.reduce((s, v) => s + (v - m) ** 2, 0); return { b, y, pred, left: sse / sst, r2: 1 - sse / sst, rmse: Math.sqrt(sse / y.length) }; }
+/** In a project with a cast and a presenter, lines without a speaker belong to the presenter. */
+export const solo = (p, s) => !!p.presenter && !(p.cast && s.phrases.some(x => x.who));
+
 /** Tokens the network must process to write `answer` tokens after a prompt, without and with a KV cache. */
 export const work = (prompt, answer) => ({ without: answer * prompt + answer * (answer - 1) / 2, cached: prompt + answer - 1 });
 
@@ -131,11 +142,14 @@ export const REGISTRY = {
   moment: { about: 'A person whose face changes with the story, and a message that is blocked or delivered', cues: ['message', 'table', 'cold', 'blocked', 'arrive', 'reply'], need: ['message', 'steps'] },
   versus: { about: 'Table with two columns, revealed row by row', cues: [], need: ['heads', 'rows'] },
   memorise: { about: 'Overfitting: a line and a curve through every known point, then new points and the computed errors of both', cues: ['dots', 'line', 'curve', 'fresh', 'verdict'], need: [], data: ['fit'] },
+  squares: { about: 'Least squares: lines tried on a few points, with the squared misses drawn as squares and added up; optional outlier', cues: ['misses', 'squares', 'extra'], need: ['points', 'lines'] },
+  addup: { about: 'A linear prediction added up part by part from the fitted weights', cues: ['total'], need: ['parts'], data: ['houses'] },
+  unseen: { about: 'Predicted against actual on unseen data, with R squared and RMSE computed', cues: ['diagonal', 'average', 'model', 'r2', 'rmse'], need: [], data: ['houses'] },
   grid: { about: 'Table with several columns, revealed row by row; cells marked good, mid or bad; focus frames one column', cues: [], need: ['heads', 'rows'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
-export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'mails', 'features'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'mails', 'features', 'lines'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -157,6 +171,10 @@ export function validate(p) {
     if (!s.phrases?.length) e(`${w}: no narration`);
     const ph = new Set((s.phrases || []).map(x => x.id));
     if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
+    if (s.theme && !THEMES[s.theme]) e(`${w}: unknown theme "${s.theme}"`);
+    if (p.presenter && p.cast && s.phrases?.some(x => x.who) && s.phrases.some(x => !x.who)) e(`${w}: the cast and the presenter cannot share a scene`);
+    if (s.type === 'talk' && p.presenter && s.phrases?.length && !solo(p, s)) e(`${w}: "talk" is for the presenter, so its phrases must not have "who"`);
+    if (s.type === 'squares') for (const l of s.params?.lines || []) if (!['mean', 'best'].includes(l.fit) && l.b?.length !== 2 || l.extra && !s.params.extra?.length) e(`${w}: line "${l.name}" needs fit or b, and extra points if it uses them`);
     if (s.side && !['left', 'right'].includes(s.side)) e(`${w}: side must be left or right`);
     if (s.type === 'talk' && !p.presenter) e(`${w}: "talk" needs a presenter`);
     for (const x of s.phrases || []) if (x.mood && !Object.hasOwn(MOODS, x.mood)) e(`${w}: unknown mood "${x.mood}"`);
