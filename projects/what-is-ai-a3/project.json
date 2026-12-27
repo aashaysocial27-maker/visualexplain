@@ -1,0 +1,2528 @@
+{
+ "version": 1,
+ "id": "what-is-ai-a3",
+ "title": "What is AI? Explained on your A3 sheet",
+ "image": "source.png",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 0.96,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.07
+ },
+ "terms": [
+  "AI",
+  "artificial intelligence",
+  "machine learning",
+  "rule",
+  "rules",
+  "examples",
+  "weight",
+  "weights",
+  "model",
+  "chance",
+  "test data"
+ ],
+ "data": {
+  "filter": {
+   "start": -2.0,
+   "signs": [
+    {
+     "id": "bang",
+     "label": "“!!!”",
+     "spam": 61,
+     "good": 4
+    },
+    {
+     "id": "won",
+     "label": "won, WON, w0n",
+     "spam": 38,
+     "good": 2
+    },
+    {
+     "id": "free",
+     "label": "free, fr3e",
+     "spam": 44,
+     "good": 9
+    },
+    {
+     "id": "known",
+     "label": "You know the sender",
+     "spam": 1,
+     "good": 72
+    }
+   ]
+  }
+ },
+ "graph": {
+  "width": 1285,
+  "height": 860,
+  "nodes": [
+   {
+    "id": "q",
+    "label": "The question",
+    "x": 21,
+    "y": 2,
+    "w": 740,
+    "h": 42,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "start",
+    "label": "Start here",
+    "x": 21,
+    "y": 59,
+    "w": 198,
+    "h": 424,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "code",
+    "label": "Hand-written rules",
+    "x": 237,
+    "y": 100,
+    "w": 497,
+    "h": 170,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "weights",
+    "label": "Learned weights",
+    "x": 742,
+    "y": 100,
+    "w": 497,
+    "h": 170,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "calc",
+    "label": "Calculated",
+    "x": 237,
+    "y": 277,
+    "w": 1002,
+    "h": 21,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "table",
+    "label": "Comparison",
+    "x": 570,
+    "y": 361,
+    "w": 340,
+    "h": 116,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "steps",
+    "label": "Step by step",
+    "x": 21,
+    "y": 491,
+    "w": 1228,
+    "h": 119,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "why",
+    "label": "Keep asking why",
+    "x": 21,
+    "y": 617,
+    "w": 379,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "wrong",
+    "label": "When it goes wrong",
+    "x": 407,
+    "y": 617,
+    "w": 276,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "suits",
+    "label": "What suits what",
+    "x": 690,
+    "y": 617,
+    "w": 276,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "not",
+    "label": "When not to use AI",
+    "x": 973,
+    "y": 617,
+    "w": 276,
+    "h": 152,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "say",
+    "label": "Say it in 30 seconds",
+    "x": 21,
+    "y": 777,
+    "w": 488,
+    "h": 83,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "follow",
+    "label": "Likely follow-up",
+    "x": 517,
+    "y": 777,
+    "w": 387,
+    "h": 83,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "mistake",
+    "label": "Mistake to avoid",
+    "x": 911,
+    "y": 777,
+    "w": 338,
+    "h": 83,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "rules",
+    "label": "Rules",
+    "x": 237,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   },
+   {
+    "id": "mail",
+    "label": "Mail",
+    "x": 366,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "prog",
+    "label": "Program",
+    "x": 494,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "ans",
+    "label": "Answer",
+    "x": 623,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "mails",
+    "label": "10,000 mails",
+    "x": 742,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "labels",
+    "label": "Answers",
+    "x": 871,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "learn",
+    "label": "Learning",
+    "x": 999,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "learned",
+    "label": "Rules as numbers",
+    "x": 1128,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   }
+  ],
+  "edges": [
+   {
+    "id": "rules-prog",
+    "from": "rules",
+    "to": "prog",
+    "via": [
+     [
+      292,
+      317
+     ],
+     [
+      292,
+      292
+     ],
+     [
+      549,
+      292
+     ],
+     [
+      549,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "mail-prog",
+    "from": "mail",
+    "to": "prog"
+   },
+   {
+    "id": "prog-ans",
+    "from": "prog",
+    "to": "ans"
+   },
+   {
+    "id": "mails-learn",
+    "from": "mails",
+    "to": "learn",
+    "via": [
+     [
+      797,
+      317
+     ],
+     [
+      797,
+      292
+     ],
+     [
+      1054,
+      292
+     ],
+     [
+      1054,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "labels-learn",
+    "from": "labels",
+    "to": "learn"
+   },
+   {
+    "id": "learn-learned",
+    "from": "learn",
+    "to": "learned"
+   }
+  ],
+  "groups": [
+   {
+    "id": "before",
+    "label": "Before",
+    "x": 230,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   },
+   {
+    "id": "now",
+    "label": "Now",
+    "x": 740,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   }
+  ],
+  "parts": [
+   {
+    "id": "s1a",
+    "x": 30,
+    "y": 82,
+    "w": 180,
+    "h": 60
+   },
+   {
+    "id": "s1b",
+    "x": 30,
+    "y": 147,
+    "w": 180,
+    "h": 49
+   },
+   {
+    "id": "s1c",
+    "x": 30,
+    "y": 199,
+    "w": 180,
+    "h": 36
+   },
+   {
+    "id": "s1d",
+    "x": 30,
+    "y": 239,
+    "w": 180,
+    "h": 49
+   },
+   {
+    "id": "flow",
+    "x": 232,
+    "y": 302,
+    "w": 1010,
+    "h": 53
+   },
+   {
+    "id": "flowA",
+    "x": 232,
+    "y": 302,
+    "w": 505,
+    "h": 53
+   },
+   {
+    "id": "flowB",
+    "x": 739,
+    "y": 302,
+    "w": 505,
+    "h": 53
+   },
+   {
+    "id": "mailA",
+    "x": 328,
+    "y": 232,
+    "w": 320,
+    "h": 18
+   },
+   {
+    "id": "mailB",
+    "x": 328,
+    "y": 252,
+    "w": 320,
+    "h": 18
+   },
+   {
+    "id": "codebox",
+    "x": 237,
+    "y": 119,
+    "w": 497,
+    "h": 86
+   },
+   {
+    "id": "step1",
+    "x": 30,
+    "y": 516,
+    "w": 197,
+    "h": 88
+   },
+   {
+    "id": "step2",
+    "x": 233,
+    "y": 516,
+    "w": 197,
+    "h": 88
+   },
+   {
+    "id": "step3",
+    "x": 435,
+    "y": 516,
+    "w": 197,
+    "h": 88
+   },
+   {
+    "id": "step4",
+    "x": 638,
+    "y": 516,
+    "w": 197,
+    "h": 88
+   },
+   {
+    "id": "step5",
+    "x": 840,
+    "y": 516,
+    "w": 197,
+    "h": 88
+   },
+   {
+    "id": "step6",
+    "x": 1042,
+    "y": 516,
+    "w": 197,
+    "h": 88
+   },
+   {
+    "id": "why1",
+    "x": 28,
+    "y": 642,
+    "w": 366,
+    "h": 36
+   },
+   {
+    "id": "why2",
+    "x": 28,
+    "y": 683,
+    "w": 366,
+    "h": 37
+   },
+   {
+    "id": "why3",
+    "x": 28,
+    "y": 725,
+    "w": 366,
+    "h": 37
+   },
+   {
+    "id": "wr1",
+    "x": 416,
+    "y": 660,
+    "w": 259,
+    "h": 28
+   },
+   {
+    "id": "wr2",
+    "x": 416,
+    "y": 689,
+    "w": 259,
+    "h": 27
+   },
+   {
+    "id": "wr3",
+    "x": 416,
+    "y": 717,
+    "w": 259,
+    "h": 27
+   },
+   {
+    "id": "su1",
+    "x": 699,
+    "y": 660,
+    "w": 258,
+    "h": 15
+   },
+   {
+    "id": "su2",
+    "x": 699,
+    "y": 678,
+    "w": 258,
+    "h": 15
+   },
+   {
+    "id": "su3",
+    "x": 699,
+    "y": 695,
+    "w": 258,
+    "h": 15
+   },
+   {
+    "id": "su4",
+    "x": 699,
+    "y": 713,
+    "w": 258,
+    "h": 15
+   },
+   {
+    "id": "su5",
+    "x": 699,
+    "y": 730,
+    "w": 258,
+    "h": 15
+   },
+   {
+    "id": "no1",
+    "x": 980,
+    "y": 643,
+    "w": 262,
+    "h": 11
+   },
+   {
+    "id": "no2",
+    "x": 980,
+    "y": 655,
+    "w": 262,
+    "h": 11
+   },
+   {
+    "id": "no3",
+    "x": 980,
+    "y": 668,
+    "w": 262,
+    "h": 11
+   },
+   {
+    "id": "no4",
+    "x": 980,
+    "y": 680,
+    "w": 262,
+    "h": 11
+   },
+   {
+    "id": "no5",
+    "x": 980,
+    "y": 696,
+    "w": 262,
+    "h": 26
+   },
+   {
+    "id": "row1",
+    "x": 574,
+    "y": 380,
+    "w": 334,
+    "h": 16
+   },
+   {
+    "id": "row2",
+    "x": 574,
+    "y": 400,
+    "w": 334,
+    "h": 16
+   },
+   {
+    "id": "row3",
+    "x": 574,
+    "y": 419,
+    "w": 334,
+    "h": 16
+   },
+   {
+    "id": "row4",
+    "x": 574,
+    "y": 439,
+    "w": 334,
+    "h": 16
+   },
+   {
+    "id": "row5",
+    "x": 574,
+    "y": 458,
+    "w": 334,
+    "h": 16
+   },
+   {
+    "id": "sg1",
+    "x": 845,
+    "y": 174,
+    "w": 296,
+    "h": 17
+   },
+   {
+    "id": "sg2",
+    "x": 845,
+    "y": 194,
+    "w": 296,
+    "h": 17
+   },
+   {
+    "id": "sg3",
+    "x": 845,
+    "y": 213,
+    "w": 296,
+    "h": 17
+   },
+   {
+    "id": "sg4",
+    "x": 845,
+    "y": 232,
+    "w": 296,
+    "h": 17
+   },
+   {
+    "id": "sg5",
+    "x": 845,
+    "y": 252,
+    "w": 296,
+    "h": 17
+   },
+   {
+    "id": "calcA",
+    "x": 240,
+    "y": 280,
+    "w": 294,
+    "h": 17
+   },
+   {
+    "id": "calcB",
+    "x": 538,
+    "y": 280,
+    "w": 184,
+    "h": 17
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "lost",
+   "type": "moment",
+   "title": "A message from Mum",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Mum writes you a message. Are you free on Sunday?",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "say": "She cooks your favourite meal. She sets the table, for two.",
+     "pause": 0.7,
+     "speed": 0.92
+    },
+    {
+     "id": "p3",
+     "say": "The food goes cold. And still, she waits.",
+     "pause": 1.3,
+     "speed": 0.86
+    },
+    {
+     "id": "p4",
+     "say": "You never saw her message. Your spam filter threw it away.",
+     "pause": 1.0,
+     "speed": 0.9
+    }
+   ],
+   "params": {
+    "name": "Mum",
+    "message": "Are you free on Sunday?",
+    "from": "From Mum",
+    "steps": [
+     {
+      "at": "p1",
+      "mood": 0.9
+     },
+     {
+      "at": "p2",
+      "mood": 1
+     },
+     {
+      "at": "p3",
+      "mood": -0.35
+     },
+     {
+      "at": "p4+1.5",
+      "mood": -1
+     }
+    ],
+    "credit": "An invented story"
+   },
+   "cues": {
+    "message": "p1+1",
+    "table": "p2",
+    "cold": "p3",
+    "blocked": "p4+2"
+   }
+  },
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Nobody wanted to hurt her. Somebody just wrote a rule.",
+     "pause": 0.7,
+     "speed": 0.92
+    },
+    {
+     "id": "p2",
+     "say": "Let us find out what went wrong. And how a computer that learns from examples could bring her message back."
+    }
+   ],
+   "params": {
+    "kicker": "The story of one lost message",
+    "heading": "What is AI, and\nhow is it different?",
+    "words": [
+     "Examples",
+     "in",
+     "rules",
+     "out"
+    ],
+    "hub": 2,
+    "weights": [
+     2,
+     0,
+     1,
+     1
+    ],
+    "gap": 44
+   },
+   "cues": {
+    "arcs": "p2+3"
+   }
+  },
+  {
+   "id": "tour",
+   "type": "diagram",
+   "title": "Your A3 sheet",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This is your A3 sheet. It has ten numbered boxes, and we will go through every one of them."
+    },
+    {
+     "id": "p2",
+     "say": "Keep it next to you. Before each part, I will show you which box to look at.",
+     "pause": 0.4
+    },
+    {
+     "id": "p3",
+     "say": "Then a small copy of the sheet stays in the corner. The orange frame shows the box we are in."
+    },
+    {
+     "id": "p4",
+     "say": "Ready? Let us begin.",
+     "pause": 0.5
+    }
+   ],
+   "params": {
+    "mode": "source"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "q"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1+2",
+     "ids": [
+      "start",
+      "code",
+      "weights",
+      "calc",
+      "table",
+      "steps",
+      "why",
+      "wrong",
+      "suits",
+      "not",
+      "say",
+      "follow",
+      "mistake"
+     ]
+    },
+    {
+     "do": "clear",
+     "at": "p2",
+     "ids": []
+    }
+   ]
+  },
+  {
+   "id": "idea",
+   "type": "list",
+   "title": "Start here",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Please look at box one: start here.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Some things you cannot explain. You can only show them. How do you recognise your mother's voice? One hello, and you know. But you could not write it down as rules.",
+     "pause": 0.6,
+     "speed": 0.94
+    },
+    {
+     "id": "p2",
+     "say": "An everyday picture: with a recipe, you follow the lines. Anyone can do it."
+    },
+    {
+     "id": "p3",
+     "say": "But a good cook learned by tasting, a thousand times.",
+     "pause": 0.5,
+     "speed": 0.93
+    },
+    {
+     "id": "p4",
+     "say": "So here is the upside down part. Before, people gave the computer rules. Now, we give it answers, and it finds the rules."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1+3",
+      "big": "A voice",
+      "text": "Easy to recognise, almost impossible to describe"
+     },
+     {
+      "at": "p2",
+      "big": "A recipe",
+      "text": "Follow the lines that somebody wrote"
+     },
+     {
+      "at": "p3",
+      "big": "Tasting",
+      "text": "Learn from a thousand examples"
+     },
+     {
+      "at": "p4",
+      "big": "Upside down",
+      "text": "Before: rules go in. Now: answers go in, and rules come out."
+     }
+    ]
+   },
+   "sheet": {
+    "n": 1,
+    "ids": [
+     "start"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "s1a"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "s1b"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "s1c"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "big",
+   "type": "rings",
+   "title": "AI is the big word",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Stay in box one, and look at the last paragraph.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "AI is the big word: software that does tasks we would call intelligent. Learning from examples is only one part of it."
+    },
+    {
+     "id": "p2",
+     "say": "An old chess program?"
+    },
+    {
+     "id": "p3",
+     "say": "People wrote its rules by hand. It is AI, but it does not learn."
+    },
+    {
+     "id": "p4",
+     "say": "And a spam filter that studies examples?"
+    },
+    {
+     "id": "p5",
+     "say": "That one learns. Today, this is mostly what people mean when they say AI."
+    }
+   ],
+   "params": {
+    "rings": [
+     "AI",
+     "Learns from examples"
+    ],
+    "built": true,
+    "drops": [
+     {
+      "at": "p2",
+      "settle": "p3",
+      "label": "Old chess program",
+      "ring": 0
+     },
+     {
+      "at": "p4",
+      "settle": "p5",
+      "label": "Learning spam filter",
+      "ring": 1
+     }
+    ]
+   },
+   "sheet": {
+    "n": 1,
+    "ids": [
+     "start"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "s0",
+      "ids": [
+       "s1d"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "code",
+   "type": "rules",
+   "title": "The whole picture: a person writes rules",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Now box two, on the left side: normal programming.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "This filter was written by hand. A developer sat down, and tried to think of every trick."
+    },
+    {
+     "id": "p2",
+     "say": "Here is real spam: you have won a free phone! But won is in capital letters, and free has a three in it. So it walks right in.",
+     "pause": 0.5
+    },
+    {
+     "id": "p3",
+     "say": "Then comes Mum. She used one little word: free.",
+     "pause": 0.7,
+     "speed": 0.92
+    },
+    {
+     "id": "p4",
+     "say": "The door closes.",
+     "pause": 1.0,
+     "speed": 0.85
+    }
+   ],
+   "params": {
+    "credit": "Simplified example code",
+    "rules": [
+     {
+      "text": "if \"free\" in mail: return True",
+      "all": [
+       "free"
+      ]
+     },
+     {
+      "text": "if \"won\" in mail and \"!!!\" in mail: return True",
+      "all": [
+       "won",
+       "!!!"
+      ]
+     },
+     {
+      "text": "if \"lottery\" in mail: return True",
+      "all": [
+       "lottery"
+      ]
+     },
+     {
+      "text": "# ... 200 more lines ..."
+     }
+    ],
+    "mails": [
+     {
+      "at": "p2",
+      "from": "From a stranger",
+      "text": "You have WON a fr3e phone!!!",
+      "spam": true,
+      "result": "spam got through"
+     },
+     {
+      "at": "p3",
+      "from": "From Mum",
+      "text": "Are you free on Sunday? Mum",
+      "spam": false,
+      "result": "Mum is blocked"
+     }
+    ]
+   },
+   "cues": {
+    "code": "p1"
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "code"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "codebox"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "mailA"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "mailB"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "signs",
+   "type": "signs",
+   "title": "The whole picture: the computer learns",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Still box two, now the right side: the computer finds the weights.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Here, nobody writes a rule. We show the computer ten thousand mails, each marked as spam or good."
+    },
+    {
+     "id": "p2",
+     "say": "It counts, very patiently. Three exclamation marks? In sixty one percent of the spam, but only four percent of the good mails."
+    },
+    {
+     "id": "p3",
+     "say": "Won, and free, in any spelling? Mostly spam, too."
+    },
+    {
+     "id": "p4",
+     "say": "But a message from somebody you know? Almost always good.",
+     "pause": 0.6,
+     "speed": 0.93
+    },
+    {
+     "id": "p5",
+     "say": "So every sign gets a weight. Plus points to spam. Minus points to a good mail."
+    },
+    {
+     "id": "p6",
+     "say": "And look which one is the strongest. Knowing somebody.",
+     "pause": 0.9,
+     "speed": 0.9
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "startText": "No signs at all? Probably a good mail.",
+    "rows": [
+     {
+      "at": "p2",
+      "id": "bang"
+     },
+     {
+      "at": "p3",
+      "id": "won"
+     },
+     {
+      "at": "p3+0.8",
+      "id": "free"
+     },
+     {
+      "at": "p4",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "weights": "p5",
+    "start": "p5+2.5"
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "weights"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "sg1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "sg2",
+       "sg3"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "sg4"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "sg1",
+       "sg2",
+       "sg3",
+       "sg4",
+       "sg5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "phone",
+   "type": "tally",
+   "title": "Calculated: the phone mail",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "In the middle of box two is a yellow line: calculated. First, the phone mail.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Back to the phone mail. We begin at minus two."
+    },
+    {
+     "id": "p2",
+     "say": "Three exclamation marks. Won. And free. Each sign pushes it towards spam."
+    },
+    {
+     "id": "p3",
+     "say": "That makes plus five point two."
+    },
+    {
+     "id": "p4",
+     "say": "Ninety nine percent spam. This time, it stays out.",
+     "pause": 0.5
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "You have WON a fr3e phone!!!",
+    "from": "From a stranger",
+    "rows": [
+     {
+      "at": "p1+1.5"
+     },
+     {
+      "at": "p2",
+      "id": "bang"
+     },
+     {
+      "at": "p2+1.7",
+      "id": "won"
+     },
+     {
+      "at": "p2+2.5",
+      "id": "free"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p3",
+    "chance": "p4"
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "calc"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "s0",
+      "ids": [
+       "calcA"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mum",
+   "type": "tally",
+   "title": "Calculated: Mum",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "The same yellow line, second half.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "And now, Mum. Please, let her in.",
+     "pause": 0.6,
+     "speed": 0.92
+    },
+    {
+     "id": "p2",
+     "say": "We begin at minus two again. The word free counts against her, a little."
+    },
+    {
+     "id": "p3",
+     "say": "But you know her. And that changes everything.",
+     "pause": 0.8,
+     "speed": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "Minus four point seven. Only a one percent chance of spam.",
+     "pause": 0.8,
+     "speed": 0.92
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "Are you free on Sunday? Mum",
+    "from": "From somebody you know",
+    "rows": [
+     {
+      "at": "p2"
+     },
+     {
+      "at": "p2+2.2",
+      "id": "free"
+     },
+     {
+      "at": "p3",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p4",
+    "chance": "p4+1.8"
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "calc"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "s0",
+      "ids": [
+       "calcB"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "found",
+   "type": "moment",
+   "title": "The same message, a second chance",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Your phone lights up. Are you free on Sunday?",
+     "pause": 0.7,
+     "speed": 0.94
+    },
+    {
+     "id": "p2",
+     "say": "Yes, Mum. I will be there.",
+     "pause": 1.4,
+     "speed": 0.9
+    }
+   ],
+   "params": {
+    "name": "Mum",
+    "message": "Are you free on Sunday?",
+    "reply": "Yes, Mum. I will be there.",
+    "from": "From Mum",
+    "steps": [
+     {
+      "at": "p1",
+      "mood": -0.3
+     },
+     {
+      "at": "p1+1.5",
+      "mood": 0.4
+     },
+     {
+      "at": "p2+0.6",
+      "mood": 1
+     }
+    ],
+    "credit": "An invented story"
+   },
+   "cues": {
+    "message": "p1",
+    "arrive": "p1+1.5",
+    "reply": "p2",
+    "table": "p2+1"
+   }
+  },
+  {
+   "id": "flip",
+   "type": "diagram",
+   "title": "Before and now",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Look at the row of coloured boxes in box two: before, and now.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Before: a person writes the rules. The program applies them to a mail, and out comes an answer."
+    },
+    {
+     "id": "p2",
+     "say": "Now: ten thousand mails go in, together with the right answers, spam or good."
+    },
+    {
+     "id": "p3",
+     "say": "The computer learns, and out come the rules, stored as numbers. We call that a model."
+    },
+    {
+     "id": "p4",
+     "say": "Rules in, answers out. Or answers in, rules out. If you remember one thing today, remember this.",
+     "pause": 0.6,
+     "speed": 0.93
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "before"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "before",
+      "rules",
+      "mail",
+      "prog",
+      "ans"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p1",
+     "ids": [
+      "rules-prog",
+      "mail-prog",
+      "prog-ans"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p2",
+     "ids": [
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "now",
+      "mails",
+      "labels",
+      "learn"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "mails-learn",
+      "labels-learn"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "now",
+      "learn",
+      "learned"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "learn-learned"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p4",
+     "ids": [
+      "before",
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "before",
+      "now",
+      "rules",
+      "ans",
+      "labels",
+      "learned"
+     ]
+    }
+   ],
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "rules",
+     "mail",
+     "prog",
+     "ans",
+     "mails",
+     "labels",
+     "learn",
+     "learned"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "flowA"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "flowB"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "flow"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "versus",
+   "type": "versus",
+   "title": "Side by side",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "The last part of box two is the small table at the bottom.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Who writes the rules? A person, or the computer, from examples."
+    },
+    {
+     "id": "p2",
+     "say": "The same input again? A normal program always answers the same. AI mostly does."
+    },
+    {
+     "id": "p3",
+     "say": "A case that nobody thought of? Written rules fail. AI is often still right."
+    },
+    {
+     "id": "p4",
+     "say": "Why this answer? Code, you can read. Learned numbers are hard to explain."
+    },
+    {
+     "id": "p5",
+     "say": "And to improve it? You change the code, or you find better examples."
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Normal program",
+     "AI that has learned"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "label": "Who writes the rules?",
+      "a": "a person",
+      "b": "the computer, from examples"
+     },
+     {
+      "at": "p2",
+      "label": "Same input again",
+      "a": "always the same",
+      "b": "mostly the same"
+     },
+     {
+      "at": "p3",
+      "label": "A case nobody thought of",
+      "a": "fails",
+      "b": "often still right"
+     },
+     {
+      "at": "p4",
+      "label": "Why this answer?",
+      "a": "you can read it",
+      "b": "hard to say"
+     },
+     {
+      "at": "p5",
+      "label": "How to improve it",
+      "a": "change the code",
+      "b": "better examples"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "table"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "row1"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "row2"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "row3"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "row4"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "row5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "steps",
+   "type": "pipeline",
+   "title": "Step by step, with the reason",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box three: six steps, from left to right.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Name the task. What goes in, and what comes out? Without that, neither way works."
+    },
+    {
+     "id": "p2",
+     "say": "Collect examples, with the right answers. They take the place of the rules."
+    },
+    {
+     "id": "p3",
+     "say": "Let it learn. It tries, compares, and adjusts. Just like you did, when you learned to ride a bike."
+    },
+    {
+     "id": "p4",
+     "say": "Test it on new ones. Anyone can recite. We want to know if it understood the pattern."
+    },
+    {
+     "id": "p5",
+     "say": "Use it. It never says, this is spam. It says, this very probably is. You decide when to act."
+    },
+    {
+     "id": "p6",
+     "say": "And keep learning. The world changes, and spammers find new tricks."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers",
+    "stages": [
+     {
+      "at": "p1",
+      "who": "Task",
+      "does": "name it",
+      "c": "ff",
+      "title": "1. Name the task",
+      "why": "Without a clear input and output, neither way works.",
+      "out": [
+       "in:  an e-mail",
+       "out: spam or good?"
+      ]
+     },
+     {
+      "at": "p2",
+      "who": "Examples",
+      "does": "collect them",
+      "c": "emb",
+      "title": "2. Collect examples",
+      "why": "They take the place of the rules.",
+      "out": [
+       "10,000 mails",
+       "each marked spam or good"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "Learn",
+      "does": "try and adjust",
+      "c": "att",
+      "title": "3. Let it learn",
+      "why": "It finds out by itself how much each sign counts.",
+      "out": [
+       "try",
+       "compare",
+       "adjust, and repeat"
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Test",
+      "does": "on new mails",
+      "c": "out",
+      "title": "4. Test on new ones",
+      "why": "Learning by heart is not the same as understanding the pattern.",
+      "out": [
+       "never seen before",
+       "97 of 100 right"
+      ]
+     },
+     {
+      "at": "p5",
+      "who": "Use",
+      "does": "act on a chance",
+      "c": "ff",
+      "title": "5. Use it",
+      "why": "Not “it is spam”, but “it very probably is”. You choose the limit.",
+      "out": [
+       "chance 0.94",
+       "treat it as spam"
+      ]
+     },
+     {
+      "at": "p6",
+      "who": "Repeat",
+      "does": "new examples",
+      "c": "emb",
+      "title": "6. Keep learning",
+      "why": "The world changes. Rules are rewritten by hand; here you add examples.",
+      "out": [
+       "new tricks",
+       "new examples"
+      ]
+     }
+    ]
+   },
+   "sheet": {
+    "n": 3,
+    "ids": [
+     "steps"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "step1"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "step2"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "step3"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "step4"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "step5"
+      ]
+     },
+     {
+      "at": "p6",
+      "ids": [
+       "step6"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "list",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "More rules?",
+      "text": "Spammers invent new spellings, and the rules get tangled"
+     },
+     {
+      "at": "p2",
+      "big": "Mistakes?",
+      "text": "It knows what is usual, so the unusual can fool it"
+     },
+     {
+      "at": "p3",
+      "big": "Only calculating?",
+      "text": "Inside there are numbers. It does not understand."
+     }
+    ]
+   },
+   "id": "why",
+   "title": "Keep asking why",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box four: keep asking why.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Why not simply write more rules? Because spammers always find a new spelling. After five hundred rules, nobody knows which one is blocking Grandma's mail."
+    },
+    {
+     "id": "p2",
+     "say": "Why does it make mistakes? It learned what is usual. So something unusual can look like something else. That happens to people, too."
+    },
+    {
+     "id": "p3",
+     "say": "And why is it still only calculating? Because inside, there are just numbers. It does not know what a prize is. And it does not know what a mother is.",
+     "pause": 0.8,
+     "speed": 0.92
+    }
+   ],
+   "sheet": {
+    "n": 4,
+    "ids": [
+     "why"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "why1"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "why2"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "why3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wrong",
+   "type": "versus",
+   "title": "When it goes wrong",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box five: when it goes wrong.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "It only works on old mails? The world has changed. Give it new examples."
+    },
+    {
+     "id": "p2",
+     "say": "It is unfair to a group of people? Then the examples were unfair. This one really hurts people, so check the results for every group.",
+     "pause": 0.6,
+     "speed": 0.94
+    },
+    {
+     "id": "p3",
+     "say": "Nobody can say why? There are millions of numbers inside. Use a simpler model, or add explanations."
+    }
+   ],
+   "params": {
+    "heads": [
+     "What you see",
+     "Why it happens",
+     "What helps"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "label": "Works only on old mails",
+      "a": "the world changed",
+      "b": "new examples"
+     },
+     {
+      "at": "p2",
+      "label": "Unfair to a group",
+      "a": "the examples were unfair",
+      "b": "check each group"
+     },
+     {
+      "at": "p3",
+      "label": "Nobody can say why",
+      "a": "millions of numbers",
+      "b": "a simpler model, explanations"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 5,
+    "ids": [
+     "wrong"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "wr1"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "wr2"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "wr3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "suits",
+   "type": "versus",
+   "title": "What suits what?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box six: what suits what?",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Working out sales tax, or V A T? The rule is known. Normal code.",
+     "text": "Working out sales tax, or VAT? The rule is known. Normal code."
+    },
+    {
+     "id": "p2",
+     "say": "Is the PIN right? It must be exact. Normal code."
+    },
+    {
+     "id": "p3",
+     "say": "Is this a cat? A child can tell you, but nobody can write it down. AI."
+    },
+    {
+     "id": "p4",
+     "say": "What will be sold tomorrow? AI, from past sales."
+    },
+    {
+     "id": "p5",
+     "say": "And writing a summary? AI."
+    }
+   ],
+   "params": {
+    "heads": [
+     "The task",
+     "Normal code",
+     "AI"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "label": "Work out sales tax (VAT)",
+      "a": "the rule is known",
+      "b": ""
+     },
+     {
+      "at": "p2",
+      "label": "Is the PIN right?",
+      "a": "it must be exact",
+      "b": ""
+     },
+     {
+      "at": "p3",
+      "label": "Is this a cat?",
+      "a": "",
+      "b": "too fuzzy to write down"
+     },
+     {
+      "at": "p4",
+      "label": "What will be sold tomorrow?",
+      "a": "",
+      "b": "patterns in past sales"
+     },
+     {
+      "at": "p5",
+      "label": "Write a summary",
+      "a": "",
+      "b": "language is messy"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 6,
+    "ids": [
+     "suits"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "su1"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "su2"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "su3"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "su4"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "su5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "fraud",
+   "type": "extract",
+   "title": "Extra example: card fraud",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Imagine your card is stolen. A hand-written rule might say: more than fifty thousand, in another country? Fraud."
+    },
+    {
+     "id": "p2",
+     "say": "But why fifty thousand? Because somebody picked that number. A model finds the limit in past payments."
+    },
+    {
+     "id": "p3",
+     "say": "And why only the country? Because somebody thought of it. A model can weigh many signs together."
+    },
+    {
+     "id": "p4",
+     "say": "The rule says yes or no. A model gives a chance, so the bank can block the worst cases, and call you about the doubtful ones."
+    }
+   ],
+   "params": {
+    "sentence": "if amount > 50000 and country != home: flag as fraud",
+    "heads": [
+     "In the rule",
+     "Written by hand",
+     "Learned from examples"
+    ],
+    "credit": "Extra example, not on the sheet; invented rule",
+    "fields": [
+     {
+      "at": "p2",
+      "span": "amount > 50000",
+      "key": "The limit",
+      "value": "a developer picked 50,000",
+      "tag": "found in past payments",
+      "c": "att"
+     },
+     {
+      "at": "p3",
+      "span": "country != home",
+      "key": "The signs",
+      "value": "the ones somebody thought of",
+      "tag": "many, weighed together",
+      "c": "ff"
+     },
+     {
+      "at": "p4",
+      "span": "flag as fraud",
+      "key": "The answer",
+      "value": "yes or no",
+      "tag": "a chance, such as 0.94",
+      "c": "out"
+     }
+    ]
+   }
+  },
+  {
+   "id": "not",
+   "type": "list",
+   "title": "When do you not use AI?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box seven: when do you not use AI?",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "When the rule is known and clear: tax, dates, prices."
+    },
+    {
+     "id": "p2",
+     "say": "When it must be right, one hundred percent of the time."
+    },
+    {
+     "id": "p3",
+     "say": "When there are no examples."
+    },
+    {
+     "id": "p4",
+     "say": "And when a mistake is costly, and nobody checks."
+    },
+    {
+     "id": "p5",
+     "say": "Here is a lovely test. Could you explain it to a new colleague in five sentences? Then write code."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "Clear rule",
+      "text": "Tax, dates, prices"
+     },
+     {
+      "at": "p2",
+      "big": "Always right",
+      "text": "It must be correct 100% of the time"
+     },
+     {
+      "at": "p3",
+      "big": "No examples",
+      "text": "There is nothing to learn from"
+     },
+     {
+      "at": "p4",
+      "big": "Costly mistakes",
+      "text": "And nobody checks the result"
+     },
+     {
+      "at": "p5",
+      "big": "Quick test",
+      "text": "Can you explain it in five sentences? Write code."
+     }
+    ]
+   },
+   "sheet": {
+    "n": 7,
+    "ids": [
+     "not"
+    ],
+    "until": "p1",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "no1"
+      ]
+     },
+     {
+      "at": "p2",
+      "ids": [
+       "no2"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "no3"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "no4"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "no5"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "list",
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "AI",
+      "text": "Software for tasks we would call intelligent"
+     },
+     {
+      "at": "p2",
+      "big": "Traditional",
+      "text": "A person writes the rules"
+     },
+     {
+      "at": "p3",
+      "big": "Modern AI",
+      "text": "Mostly learns the rules from examples and data"
+     },
+     {
+      "at": "p4",
+      "big": "Your turn",
+      "text": "Say it out loud, once"
+     }
+    ]
+   },
+   "id": "say30",
+   "title": "Say it in 30 seconds",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box eight. This is your answer, if somebody asks you in an interview.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "AI is software that does tasks we would call intelligent, such as recognising, predicting, deciding or writing."
+    },
+    {
+     "id": "p2",
+     "say": "In traditional programming, a person writes the rules."
+    },
+    {
+     "id": "p3",
+     "say": "In most modern AI, the system learns the rules, from examples and data.",
+     "pause": 0.6
+    },
+    {
+     "id": "p4",
+     "say": "Say it out loud, once. You will be surprised how well it sticks."
+    }
+   ],
+   "sheet": {
+    "n": 8,
+    "ids": [
+     "say"
+    ],
+    "until": "p1",
+    "follow": []
+   }
+  },
+  {
+   "type": "versus",
+   "params": {
+    "heads": [
+     "",
+     "Normal code",
+     "AI"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "The rules are",
+      "a": "clear and stable",
+      "b": "too many, or too fuzzy"
+     },
+     {
+      "at": "p2+2",
+      "label": "Examples",
+      "a": "tax, access, billing",
+      "b": "voices, photos, language"
+     },
+     {
+      "at": "p2+5",
+      "label": "Good to know",
+      "a": "cheap, fast, easy to test",
+      "b": "test it on new examples"
+     }
+    ]
+   },
+   "id": "follow",
+   "title": "Likely follow-up",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "Box nine: the question that often comes next.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "When would you not use AI, and write normal code instead?"
+    },
+    {
+     "id": "p2",
+     "say": "When the rules are clear and stable, and it must be exact. Tax, access control, or billing. Normal code is cheaper, faster, and easy to test."
+    },
+    {
+     "id": "p3",
+     "say": "And use AI where the rules are too many, or too fuzzy, to write down."
+    }
+   ],
+   "sheet": {
+    "n": 9,
+    "ids": [
+     "follow"
+    ],
+    "until": "p1",
+    "follow": []
+   }
+  },
+  {
+   "id": "mistake",
+   "type": "versus",
+   "title": "Mistake to avoid",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "s0",
+     "say": "And box ten: the mistake to avoid.",
+     "pause": 0.7
+    },
+    {
+     "id": "p1",
+     "say": "Never say, AI thinks like a human. It does not think. It calculates what fits best.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "say": "And never say, AI has no rules. It has rules, millions of them. But they are learned numbers, not written sentences."
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "People say",
+     "Better"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "label": "How it works",
+      "a": "“It thinks like a human”",
+      "b": "It calculates what fits best"
+     },
+     {
+      "at": "p2",
+      "label": "What is inside",
+      "a": "“It has no rules”",
+      "b": "Its rules are learned numbers"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 10,
+    "ids": [
+     "mistake"
+    ],
+    "until": "p1",
+    "follow": []
+   }
+  },
+  {
+   "id": "end",
+   "type": "diagram",
+   "title": "Your sheet, one last time",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Look at your sheet once more. You now know every box on it."
+    },
+    {
+     "id": "p2",
+     "say": "Box one: some things you can only show. Box two: the same task, solved twice."
+    },
+    {
+     "id": "p3",
+     "say": "Box three: the six steps. Boxes four to seven: the reasons, and the limits."
+    },
+    {
+     "id": "p4",
+     "say": "And at the bottom, the words to say it yourself."
+    },
+    {
+     "id": "p5",
+     "say": "AI can sort our messages. But behind every message, there is a person, hoping for an answer.",
+     "pause": 1.0,
+     "speed": 0.9
+    },
+    {
+     "id": "p6",
+     "say": "So. Who could you write to today?",
+     "pause": 3,
+     "speed": 0.88
+    }
+   ],
+   "params": {
+    "mode": "source"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "start"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+3.2",
+     "ids": [
+      "code",
+      "weights",
+      "calc",
+      "table",
+      "rules",
+      "mail",
+      "prog",
+      "ans",
+      "mails",
+      "labels",
+      "learn",
+      "learned"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "steps"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3+1.8",
+     "ids": [
+      "why",
+      "wrong",
+      "suits",
+      "not"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "say",
+      "follow",
+      "mistake"
+     ]
+    },
+    {
+     "do": "clear",
+     "at": "p5",
+     "ids": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+1
+00:00:00,600 --> 00:00:03,388
+Mum writes you a message. Are you free on Sunday?
+
+2
+00:00:03,888 --> 00:00:07,210
+She cooks your favourite meal. She sets the table, for two.
+
+3
+00:00:07,909 --> 00:00:10,706
+The food goes cold. And still, she waits.
+
+4
+00:00:12,006 --> 00:00:15,479
+You never saw her message. Your spam filter threw it away.
+
+5
+00:00:17,429 --> 00:00:20,512
+Nobody wanted to hurt her. Somebody just wrote a rule.
+
+6
+00:00:21,212 --> 00:00:24,306
+Let us find out what went wrong. And how a computer that
+
+7
+00:00:24,306 --> 00:00:27,068
+learns from examples could bring her message back.
+
+8
+00:00:28,368 --> 00:00:31,083
+This filter was written by hand. A developer
+
+9
+00:00:31,083 --> 00:00:33,797
+sat down, and tried to think of every trick.
+
+10
+00:00:34,147 --> 00:00:36,824
+Here is real spam: you have won a free phone!
+
+11
+00:00:36,824 --> 00:00:39,561
+But the spelling is odd, so it walks right in.
+
+12
+00:00:40,061 --> 00:00:43,285
+Then comes Mum. And she used one little word: free.
+
+13
+00:00:43,985 --> 00:00:45,191
+The door closes.
+
+14
+00:00:47,141 --> 00:00:49,556
+How could we do better? Think of your mother's
+
+15
+00:00:49,556 --> 00:00:51,866
+voice on the phone. One hello, and you know.
+
+16
+00:00:52,366 --> 00:00:54,599
+Nobody ever gave you a rule for that.
+
+17
+00:00:54,949 --> 00:00:57,682
+You learned it, by hearing her, thousands of times.
+
+18
+00:00:58,282 --> 00:01:00,569
+That is the heart of machine learning.
+
+19
+00:01:00,569 --> 00:01:02,795
+Do not write the rule. Show examples.
+
+20
+00:01:04,095 --> 00:01:06,918
+So, in traditional programming, a person writes
+
+21
+00:01:06,918 --> 00:01:09,321
+the rules, and the program follows them.
+
+22
+00:01:09,671 --> 00:01:11,994
+In machine learning, we show ten thousand
+
+23
+00:01:11,994 --> 00:01:14,033
+mails, and say which ones were spam.
+
+24
+00:01:14,383 --> 00:01:18,423
+And the computer finds the rules by itself, and keeps them as numbers.
+
+25
+00:01:19,723 --> 00:01:24,111
+It counts, very patiently. Three exclamation marks? Mostly spam.
+
+26
+00:01:24,461 --> 00:01:26,701
+Won, and free? Mostly spam, too.
+
+27
+00:01:27,051 --> 00:01:30,395
+But a message from somebody you know? Almost always good.
+
+28
+00:01:30,995 --> 00:01:32,606
+So every sign gets a weight.
+
+29
+00:01:32,956 --> 00:01:36,083
+And look which one is the strongest. Knowing somebody.
+
+30
+00:01:37,933 --> 00:01:41,470
+Now the phone mail comes back. Every sign counts against it.
+
+31
+00:01:41,820 --> 00:01:45,072
+Ninety nine percent spam. This time, it stays out.
+
+32
+00:01:46,522 --> 00:01:48,636
+And then, Mum. Please, let her in.
+
+33
+00:01:49,236 --> 00:01:51,368
+The word free counts against her, a little.
+
+34
+00:01:51,718 --> 00:01:54,241
+But you know her. And that changes everything.
+
+35
+00:01:55,041 --> 00:01:57,062
+Only a one percent chance of spam.
+
+36
+00:01:58,812 --> 00:02:01,451
+Your phone lights up. Are you free on Sunday?
+
+37
+00:02:02,151 --> 00:02:03,970
+Yes, Mum. I will be there.
+
+38
+00:02:06,320 --> 00:02:08,845
+But let us be honest. AI does not love
+
+39
+00:02:08,845 --> 00:02:11,103
+your Mum. It only adds up numbers.
+
+40
+00:02:11,703 --> 00:02:14,065
+Rules written by hand are clear. You can
+
+41
+00:02:14,065 --> 00:02:16,367
+read them, and they always do the same.
+
+42
+00:02:16,717 --> 00:02:19,575
+Learned rules cope with surprises. But they are
+
+43
+00:02:19,575 --> 00:02:22,189
+sometimes wrong, and it is hard to say why.
+
+44
+00:02:22,539 --> 00:02:25,610
+So, for a tax or a PIN, write the rule. For
+
+45
+00:02:25,610 --> 00:02:28,395
+voices, faces and words, show examples.
+
+46
+00:02:29,695 --> 00:02:33,608
+So, remember. In traditional programming, people write the rules.
+
+47
+00:02:33,958 --> 00:02:36,672
+Most modern AI learns them, from examples.
+
+48
+00:02:37,022 --> 00:02:40,709
+Not all of it. Some AI still runs on rules that people wrote.
+
+49
+00:02:41,059 --> 00:02:45,081
+And behind every message, there is a person, hoping for an answer.
+
+50
+00:02:46,181 --> 00:02:47,956
+So. Who could you write to today?

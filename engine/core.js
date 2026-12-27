@@ -15,6 +15,7 @@ export const THEMES = {
   coffee: { bg: '#ffffff', bg2: '#f3ece4', panel: '#fbf7f2', line: '#b9a696', text: '#2b1d14', mute: '#75614f', att: '#a8602a', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', deep: '#7a52c7', dark: '#ffffff' },
   petrol: { bg: '#0c1a1f', bg2: '#12272e', panel: '#17313a', line: '#48666f', text: '#f4efe4', mute: '#9fb4b8', att: '#ffb454', ff: '#86c5ff', norm: '#d9c9a3', emb: '#7fdcbc', out: '#ff8370', dark: '#0c1a1f' },
   aubergine: { bg: '#1b1424', bg2: '#271c34', panel: '#332544', line: '#6b5a80', text: '#f6eff8', mute: '#b8a8c6', att: '#ffc857', ff: '#8fb8ff', norm: '#d8c7e6', emb: '#8fe3b0', out: '#ff7f8e', dark: '#1b1424' },
+  white: { bg: '#ffffff', bg2: '#f4f2fa', panel: '#eae6f5', line: '#b3aac8', text: '#1f1637', mute: '#665d7d', att: '#6a2bd9', ff: '#1f5fd0', norm: '#8a7fa8', emb: '#0c7a4d', out: '#c81e4a', dark: '#ffffff' },
   paper: { bg: '#f5f1e6', bg2: '#ebe5d4', panel: '#ffffff', line: '#a89f8a', text: '#22282c', mute: '#5f6668', att: '#c06a00', ff: '#1d63a8', norm: '#7c6a3c', emb: '#12805c', out: '#c23b2a', dark: '#ffffff' },
 };
 export const TRANSITIONS = ['fade', 'slide', 'zoom', 'cut'];
@@ -51,6 +52,28 @@ export const missBy = (f, pts) => pts.reduce((s, p) => s + Math.abs(f(p[0]) - p[
 
 /** Tokens the network must process to write `answer` tokens after a prompt, without and with a KV cache. */
 export const work = (prompt, answer) => ({ without: answer * prompt + answer * (answer - 1) / 2, cached: prompt + answer - 1 });
+
+// ---- spam filter: hand-written rules against learned weights. project.data.filter = {start, signs:[{id,label,spam,good}]} (percent of mails) ----
+/** Index of the first rule whose words all occur in the text, or -1. Case-sensitive, like the code on screen. */
+export const ruleHit = (rules, text) => rules.findIndex(r => r.all?.length && r.all.every(w => text.includes(w)));
+/** Weight of a sign: log of how much more often it occurs in spam than in good mail, to one decimal. */
+export const weight = g => Math.round(Math.log(g.spam / g.good) * 10) / 10;
+/** Running total from the start value through the given signs, and the chance it stands for. */
+export function weigh(F, ids) { const parts = [F.start, ...ids.map(i => weight(F.signs.find(g => g.id === i)))], run = []; let total = 0; for (const x of parts) run.push(total = Math.round((total + x) * 10) / 10); return { parts, run, total, chance: 1 / (1 + Math.exp(-total)) }; }
+
+/** Quality of a yes/no model from its counts (tp = spam caught, fp = good mail lost, fn = spam missed, tn = good mail kept) and what its mistakes cost. */
+export const quality = (r, cost = { fp: 0, fn: 0 }) => ({ accuracy: (r.tp + r.tn) / (r.tp + r.fp + r.fn + r.tn), caught: r.tp / (r.tp + r.fn), lost: r.fp, cost: r.fp * cost.fp + r.fn * cost.fn });
+
+/** Two models fitted to d.known [[x, y]]: a least-squares line, and a natural cubic spline that touches every point. Errors are mean absolute errors on d.known and on d.fresh, which neither model has seen. */
+export function fitTwo(d) {
+  const P = [...d.known].sort((a, b) => a[0] - b[0]), n = P.length, X = P.map(p => p[0]), Y = P.map(p => p[1]), mx = X.reduce((a, b) => a + b) / n, my = Y.reduce((a, b) => a + b) / n, k = P.reduce((a, [x, y]) => a + (x - mx) * (y - my), 0) / X.reduce((a, x) => a + (x - mx) ** 2, 0), line = x => my + k * (x - mx);
+  const M = Array(n).fill(0), c = Array(n).fill(0), r = Array(n).fill(0);
+  for (let i = 1; i < n - 1; i++) { const h0 = X[i] - X[i - 1], h1 = X[i + 1] - X[i], q = 2 * (h0 + h1) - h0 * c[i - 1]; c[i] = h1 / q; r[i] = (6 * ((Y[i + 1] - Y[i]) / h1 - (Y[i] - Y[i - 1]) / h0) - h0 * r[i - 1]) / q; }
+  for (let i = n - 2; i > 0; i--) M[i] = r[i] - c[i] * M[i + 1];
+  const curve = x => { let i = 0; while (i < n - 2 && x > X[i + 1]) i++; const h = X[i + 1] - X[i], a = (X[i + 1] - x) / h, b = (x - X[i]) / h; return a * Y[i] + b * Y[i + 1] + ((a ** 3 - a) * M[i] + (b ** 3 - b) * M[i + 1]) * h * h / 6; };
+  const err = (f, D) => D.reduce((s, [x, y]) => s + Math.abs(f(x) - y), 0) / D.length;
+  return { line, curve, known: [err(line, P), err(curve, P)], fresh: [err(line, d.fresh), err(curve, d.fresh)] };
+}
 
 // ---- route maps: project.data.map = {start:'6:18', from, to, nodes:[{id,label,x,y}], roads:[{a,b,min,now?,toll?}]} ----
 export const clock = (start, m) => { const [h, q] = start.split(':').map(Number), t = h * 60 + q + Math.round(m); return `${Math.floor(t / 60) % 24}:${String(t % 60).padStart(2, '0')}`; };
@@ -100,10 +123,19 @@ export const REGISTRY = {
   catch: { about: 'Every case as a dot: found, missed and false alarms, with rates', cues: ['rates'], need: ['total', 'rows'] },
   boundary: { about: 'One straight line against several lines that close in on a group', cues: ['line', 'four'], need: ['points', 'before', 'after'] },
   lanes: { about: 'Who handles what: streams of different volume into different handlers', cues: [], need: ['lanes'] },
+  rules: { about: 'Hand-written code run line by line on example mails', cues: ['code'], need: ['rules', 'mails'] },
+  signs: { about: 'How often each sign occurs in two groups, and the weight learned from that', cues: ['weights', 'start'], need: ['rows'], data: ['filter'] },
+  tally: { about: 'Learned weights added up for one mail, then turned into a chance', cues: ['total', 'chance'], need: ['mail', 'rows'], data: ['filter'] },
+  interview: { about: 'Two people from project.cast talking at a desk, with a card for the question or key points and an optional countdown', cues: [], need: ['items'] },
+  scorecard: { about: 'Models compared by accuracy, share caught and cost of mistakes, all computed from counts', cues: ['caught', 'cost', 'best'], need: ['rows', 'costs'] },
+  moment: { about: 'A person whose face changes with the story, and a message that is blocked or delivered', cues: ['message', 'table', 'cold', 'blocked', 'arrive', 'reply'], need: ['message', 'steps'] },
+  versus: { about: 'Table with two columns, revealed row by row', cues: [], need: ['heads', 'rows'] },
+  memorise: { about: 'Overfitting: a line and a curve through every known point, then new points and the computed errors of both', cues: ['dots', 'line', 'curve', 'fresh', 'verdict'], need: [], data: ['fit'] },
+  grid: { about: 'Table with several columns, revealed row by row; cells marked good, mid or bad; focus frames one column', cues: [], need: ['heads', 'rows'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
-export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'features'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
+export const timed = (q = {}) => [...['items', 'steps', 'drops', 'rows', 'counts', 'lanes', 'stages', 'fields', 'links', 'temps', 'mails', 'features'].flatMap(k => q[k] || []), ...(q.parts || []).flatMap(x => [x, ...(x.frac || []).flat()])];
 const ACTIONS = ['camera', 'highlight', 'clear', 'reveal', 'flow', 'note'];
 
 const cueRe = /^([\w-]+?)(?:\+(\d+(?:\.\d+)?))?$/;
@@ -128,7 +160,7 @@ export function validate(p) {
     if (s.side && !['left', 'right'].includes(s.side)) e(`${w}: side must be left or right`);
     if (s.type === 'talk' && !p.presenter) e(`${w}: "talk" needs a presenter`);
     for (const x of s.phrases || []) if (x.mood && !Object.hasOwn(MOODS, x.mood)) e(`${w}: unknown mood "${x.mood}"`);
-    for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`);
+    for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`); else if (x.speed !== undefined && !(x.speed >= .6 && x.speed <= 1.6)) e(`${w}: phrase ${x.id} speed must be 0.6 to 1.6`);
     const cue = (c, what) => { const m = cueRe.exec(c || ''); if (!m || !ph.has(m[1])) e(`${w}: ${what} points to missing phrase "${c}"`); };
     for (const k of R.need) if (s.params?.[k] === undefined) e(`${w}: missing parameter "${k}"`);
     for (const k of R.data || []) if (!p.data?.[k]) e(`${w}: project.data.${k} is required`);
@@ -136,10 +168,18 @@ export function validate(p) {
     for (const it of timed(s.params)) { if (it.at) cue(it.at, 'item'); if (it.settle) cue(it.settle, 'item'); if (s.type === 'rings' && it.ring !== undefined && !(it.ring >= -1 && it.ring < s.params.rings?.length)) e(`${w}: ring ${it.ring} does not exist`); }
     if (s.type === 'routes' && p.data?.map) { const M = p.data.map, has = i => M.nodes?.some(n => n.id === i); if (!has(M.from) || !has(M.to) || M.roads.some(r => !has(r.a) || !has(r.b) || !(r.min > 0))) e(`${w}: the road map has a missing place or time`); else if (!fastest(M)) e(`${w}: no allowed route reaches the destination`); for (const r of s.params?.rows || []) if (!r.path || r.path.some((x, i) => i && !road(M, r.path[i - 1], x))) e(`${w}: route ${r.path} uses a road that does not exist`); }
     if (s.type === 'temperature' && s.params?.temps && (!s.params.temps.length || s.params.temps.some(x => !(x.T > 0)) || s.params.words?.length !== s.params.logits?.length)) e(`${w}: temperatures must be above 0, with one score per word`);
+    if (s.type === 'signs' || s.type === 'tally') for (const r of s.params?.rows || []) if (r.id && !p.data?.filter?.signs?.some(g => g.id === r.id && g.spam > 0 && g.good > 0)) e(`${w}: sign "${r.id}" is missing or has a percentage of 0`);
+    for (const x of s.phrases || []) if (x.who !== undefined && !p.cast?.[x.who]) e(`${w}: phrase ${x.id} is spoken by "${x.who}", who is not in the cast`);
+    if (s.type === 'interview') { if (Object.keys(p.cast || {}).length !== 2) e(`${w}: project.cast needs two people`); if (s.params?.timer) { cue(s.params.timer.at, 'timer'); if (!(s.params.timer.secs > 0)) e(`${w}: timer needs secs`); } }
+    if (s.type === 'scorecard') for (const r of s.params?.rows || []) if (!(r.tp + r.fn > 0) || [r.tp, r.fp, r.fn, r.tn].some(v => !(v >= 0))) e(`${w}: scorecard row "${r.name}" needs counts tp, fp, fn, tn`);
+    if (s.type === 'memorise' && p.data?.fit) { const K = p.data.fit.known || [], F = p.data.fit.fresh || [], xs = K.map(q => q[0]); if (K.length < 4 || !F.length || new Set(xs).size !== K.length) e(`${w}: data.fit needs 4 or more known points with different x, and new points`); else if (F.some(q => q[0] < Math.min(...xs) || q[0] > Math.max(...xs))) e(`${w}: new points must lie between the known ones`); }
+    if (s.type === 'grid') { const n = (s.params?.heads?.length || 1) - 1; for (const r of s.params?.rows || []) if (r.cells?.length !== n) e(`${w}: row "${r.label}" needs ${n} cells`); for (const f of s.params?.focus || []) { cue(f.at, 'focus'); if (!(f.col >= 1 && f.col <= n)) e(`${w}: focus column ${f.col} does not exist`); } }
+    if (s.type === 'moment') for (const q of s.params?.steps || []) if (!(q.mood >= -1 && q.mood <= 1)) e(`${w}: mood must be -1 (sad) to 1 (happy)`);
     if (s.type === 'catch') for (const r of s.params?.rows || []) if (!(r.found <= s.params.total && r.found >= 0 && r.alarms >= 0)) e(`${w}: ${r.name} cannot find more than ${s.params.total}`);
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
     if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);
     if (s.type === 'extract') for (const f of s.params?.fields || []) if (f.span && !s.params.sentence.includes(f.span)) e(`${w}: "${f.span}" is not in the sentence`);
+    if (s.sheet) { const at = new Set([...nodes, ...(p.graph?.parts || []).map(q => q.id)]), all = [...(s.sheet.ids || []), ...(s.sheet.follow || []).flatMap(q => q.ids || [])]; if (!p.image) e(`${w}: sheet needs an image`); if (s.sheet.until) cue(s.sheet.until, 'sheet'); for (const q of s.sheet.follow || []) cue(q.at, 'sheet follow'); for (const i of all) if (!at.has(i)) e(`${w}: sheet points to missing part "${i}"`); }
     for (const a of s.actions || []) {
       if (!ACTIONS.includes(a.do)) e(`${w}: unknown action "${a.do}"`);
       cue(a.at, `action ${a.do}`);
@@ -152,6 +192,7 @@ export function validate(p) {
 /** Components never highlighted, revealed or focused on by any scene. */
 export function uncovered(p) {
   const used = new Set();
+  for (const s of p.scenes) for (const i of s.sheet?.ids || []) used.add(i);
   for (const s of p.scenes) for (const a of s.actions || []) { (a.ids || []).forEach(i => used.add(i)); if (a.node) used.add(a.node); }
   return (p.graph?.nodes || []).filter(n => !used.has(n.id)).map(n => n.label);
 }

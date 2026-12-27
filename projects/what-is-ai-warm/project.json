@@ -1,0 +1,873 @@
+{
+ "version": 1,
+ "id": "what-is-ai-warm",
+ "title": "What is AI? Mum's message",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 0.96,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.07
+ },
+ "terms": [
+  "AI",
+  "artificial intelligence",
+  "machine learning",
+  "rule",
+  "rules",
+  "examples",
+  "weight",
+  "weights",
+  "model",
+  "chance",
+  "test data"
+ ],
+ "data": {
+  "filter": {
+   "start": -2.0,
+   "signs": [
+    {
+     "id": "bang",
+     "label": "“!!!”",
+     "spam": 61,
+     "good": 4
+    },
+    {
+     "id": "won",
+     "label": "won, WON, w0n",
+     "spam": 38,
+     "good": 2
+    },
+    {
+     "id": "free",
+     "label": "free, fr3e",
+     "spam": 44,
+     "good": 9
+    },
+    {
+     "id": "known",
+     "label": "You know the sender",
+     "spam": 1,
+     "good": 72
+    }
+   ]
+  }
+ },
+ "graph": {
+  "width": 1285,
+  "height": 860,
+  "nodes": [
+   {
+    "id": "rules",
+    "label": "Rules",
+    "x": 237,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   },
+   {
+    "id": "mail",
+    "label": "Mail",
+    "x": 366,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "prog",
+    "label": "Program",
+    "x": 494,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "ans",
+    "label": "Answer",
+    "x": 623,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "mails",
+    "label": "10,000 mails",
+    "x": 742,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "labels",
+    "label": "Answers",
+    "x": 871,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "learn",
+    "label": "Learning",
+    "x": 999,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "learned",
+    "label": "Rules as numbers",
+    "x": 1128,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   }
+  ],
+  "edges": [
+   {
+    "id": "rules-prog",
+    "from": "rules",
+    "to": "prog",
+    "via": [
+     [
+      292,
+      317
+     ],
+     [
+      292,
+      292
+     ],
+     [
+      549,
+      292
+     ],
+     [
+      549,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "mail-prog",
+    "from": "mail",
+    "to": "prog"
+   },
+   {
+    "id": "prog-ans",
+    "from": "prog",
+    "to": "ans"
+   },
+   {
+    "id": "mails-learn",
+    "from": "mails",
+    "to": "learn",
+    "via": [
+     [
+      797,
+      317
+     ],
+     [
+      797,
+      292
+     ],
+     [
+      1054,
+      292
+     ],
+     [
+      1054,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "labels-learn",
+    "from": "labels",
+    "to": "learn"
+   },
+   {
+    "id": "learn-learned",
+    "from": "learn",
+    "to": "learned"
+   }
+  ],
+  "groups": [
+   {
+    "id": "before",
+    "label": "Before",
+    "x": 230,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   },
+   {
+    "id": "now",
+    "label": "Now",
+    "x": 740,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "lost",
+   "type": "moment",
+   "title": "A message from Mum",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Mum writes you a message. Are you free on Sunday?",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "say": "She cooks your favourite meal. She sets the table, for two.",
+     "pause": 0.7,
+     "speed": 0.92
+    },
+    {
+     "id": "p3",
+     "say": "The food goes cold. And still, she waits.",
+     "pause": 1.3,
+     "speed": 0.86
+    },
+    {
+     "id": "p4",
+     "say": "You never saw her message. Your spam filter threw it away.",
+     "pause": 1.0,
+     "speed": 0.9
+    }
+   ],
+   "params": {
+    "name": "Mum",
+    "message": "Are you free on Sunday?",
+    "from": "From Mum",
+    "steps": [
+     {
+      "at": "p1",
+      "mood": 0.9
+     },
+     {
+      "at": "p2",
+      "mood": 1
+     },
+     {
+      "at": "p3",
+      "mood": -0.35
+     },
+     {
+      "at": "p4+1.5",
+      "mood": -1
+     }
+    ],
+    "credit": "An invented story"
+   },
+   "cues": {
+    "message": "p1+1",
+    "table": "p2",
+    "cold": "p3",
+    "blocked": "p4+2"
+   }
+  },
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Nobody wanted to hurt her. Somebody just wrote a rule.",
+     "pause": 0.7,
+     "speed": 0.92
+    },
+    {
+     "id": "p2",
+     "say": "Let us find out what went wrong. And how a computer that learns from examples could bring her message back."
+    }
+   ],
+   "params": {
+    "kicker": "The story of one lost message",
+    "heading": "What is AI, and\nhow is it different?",
+    "words": [
+     "Examples",
+     "in",
+     "rules",
+     "out"
+    ],
+    "hub": 2,
+    "weights": [
+     2,
+     0,
+     1,
+     1
+    ],
+    "gap": 44
+   },
+   "cues": {
+    "arcs": "p2+3"
+   }
+  },
+  {
+   "id": "code",
+   "type": "rules",
+   "title": "The normal way: a person writes the rules",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "This filter was written by hand. A developer sat down, and tried to think of every trick."
+    },
+    {
+     "id": "p2",
+     "say": "Here is real spam: you have won a free phone! But the spelling is odd, so it walks right in.",
+     "pause": 0.5
+    },
+    {
+     "id": "p3",
+     "say": "Then comes Mum. And she used one little word: free.",
+     "pause": 0.7,
+     "speed": 0.92
+    },
+    {
+     "id": "p4",
+     "say": "The door closes.",
+     "pause": 1.0,
+     "speed": 0.85
+    }
+   ],
+   "params": {
+    "credit": "Simplified example code",
+    "rules": [
+     {
+      "text": "if \"free\" in mail: return True",
+      "all": [
+       "free"
+      ]
+     },
+     {
+      "text": "if \"won\" in mail and \"!!!\" in mail: return True",
+      "all": [
+       "won",
+       "!!!"
+      ]
+     },
+     {
+      "text": "if \"lottery\" in mail: return True",
+      "all": [
+       "lottery"
+      ]
+     },
+     {
+      "text": "# ... 200 more lines ..."
+     }
+    ],
+    "mails": [
+     {
+      "at": "p2",
+      "from": "From a stranger",
+      "text": "You have WON a fr3e phone!!!",
+      "spam": true,
+      "result": "spam got through"
+     },
+     {
+      "at": "p3",
+      "from": "From Mum",
+      "text": "Are you free on Sunday? Mum",
+      "spam": false,
+      "result": "Mum is blocked"
+     }
+    ]
+   },
+   "cues": {
+    "code": "p1"
+   }
+  },
+  {
+   "id": "idea",
+   "type": "list",
+   "title": "How do you know her voice?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "How could we do better? Think of your mother's voice on the phone. One hello, and you know.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "say": "Nobody ever gave you a rule for that."
+    },
+    {
+     "id": "p3",
+     "say": "You learned it, by hearing her, thousands of times.",
+     "pause": 0.6,
+     "speed": 0.92
+    },
+    {
+     "id": "p4",
+     "say": "That is the heart of machine learning. Do not write the rule. Show examples."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1+2.5",
+      "big": "Her voice",
+      "text": "One hello, and you know"
+     },
+     {
+      "at": "p2",
+      "big": "No rulebook",
+      "text": "Nobody could write it down for you"
+     },
+     {
+      "at": "p3",
+      "big": "Experience",
+      "text": "You heard her thousands of times"
+     },
+     {
+      "at": "p4",
+      "big": "Machine learning",
+      "text": "Show examples, and let the computer find the rule"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flip",
+   "type": "diagram",
+   "title": "The key difference",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So, in traditional programming, a person writes the rules, and the program follows them."
+    },
+    {
+     "id": "p2",
+     "say": "In machine learning, we show ten thousand mails, and say which ones were spam."
+    },
+    {
+     "id": "p3",
+     "say": "And the computer finds the rules by itself, and keeps them as numbers."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "before"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "before",
+      "rules",
+      "mail",
+      "prog",
+      "ans"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p1",
+     "ids": [
+      "rules-prog",
+      "mail-prog",
+      "prog-ans"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p2",
+     "ids": [
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "now",
+      "mails",
+      "labels",
+      "learn"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "mails-learn",
+      "labels-learn"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "now",
+      "learn",
+      "learned"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "learn-learned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "signs",
+   "type": "signs",
+   "title": "What the computer notices",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "It counts, very patiently. Three exclamation marks? Mostly spam."
+    },
+    {
+     "id": "p2",
+     "say": "Won, and free? Mostly spam, too."
+    },
+    {
+     "id": "p3",
+     "say": "But a message from somebody you know? Almost always good.",
+     "pause": 0.6,
+     "speed": 0.93
+    },
+    {
+     "id": "p4",
+     "say": "So every sign gets a weight."
+    },
+    {
+     "id": "p5",
+     "say": "And look which one is the strongest. Knowing somebody.",
+     "pause": 0.9,
+     "speed": 0.9
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "startText": "No signs at all? Probably a good mail.",
+    "rows": [
+     {
+      "at": "p1+1.8",
+      "id": "bang"
+     },
+     {
+      "at": "p2",
+      "id": "won"
+     },
+     {
+      "at": "p2+0.8",
+      "id": "free"
+     },
+     {
+      "at": "p3",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "weights": "p4",
+    "start": "p4+1.2"
+   }
+  },
+  {
+   "id": "phone",
+   "type": "tally",
+   "title": "The phone mail again",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the phone mail comes back. Every sign counts against it."
+    },
+    {
+     "id": "p2",
+     "say": "Ninety nine percent spam. This time, it stays out.",
+     "pause": 0.5
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "You have WON a fr3e phone!!!",
+    "from": "From a stranger",
+    "rows": [
+     {
+      "at": "p1"
+     },
+     {
+      "at": "p1+1.2",
+      "id": "bang"
+     },
+     {
+      "at": "p1+2",
+      "id": "won"
+     },
+     {
+      "at": "p1+2.8",
+      "id": "free"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p1+3.6",
+    "chance": "p2"
+   }
+  },
+  {
+   "id": "mum",
+   "type": "tally",
+   "title": "And Mum?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "And then, Mum. Please, let her in.",
+     "pause": 0.6,
+     "speed": 0.92
+    },
+    {
+     "id": "p2",
+     "say": "The word free counts against her, a little."
+    },
+    {
+     "id": "p3",
+     "say": "But you know her. And that changes everything.",
+     "pause": 0.8,
+     "speed": 0.9
+    },
+    {
+     "id": "p4",
+     "say": "Only a one percent chance of spam.",
+     "pause": 0.8,
+     "speed": 0.92
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "Are you free on Sunday? Mum",
+    "from": "From somebody you know",
+    "rows": [
+     {
+      "at": "p1+1"
+     },
+     {
+      "at": "p2",
+      "id": "free"
+     },
+     {
+      "at": "p3",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p3+2",
+    "chance": "p4"
+   }
+  },
+  {
+   "id": "found",
+   "type": "moment",
+   "title": "The same message, a second chance",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Your phone lights up. Are you free on Sunday?",
+     "pause": 0.7,
+     "speed": 0.94
+    },
+    {
+     "id": "p2",
+     "say": "Yes, Mum. I will be there.",
+     "pause": 1.4,
+     "speed": 0.9
+    }
+   ],
+   "params": {
+    "name": "Mum",
+    "message": "Are you free on Sunday?",
+    "reply": "Yes, Mum. I will be there.",
+    "from": "From Mum",
+    "steps": [
+     {
+      "at": "p1",
+      "mood": -0.3
+     },
+     {
+      "at": "p1+1.5",
+      "mood": 0.4
+     },
+     {
+      "at": "p2+0.6",
+      "mood": 1
+     }
+    ],
+    "credit": "An invented story"
+   },
+   "cues": {
+    "message": "p1",
+    "arrive": "p1+1.5",
+    "reply": "p2",
+    "table": "p2+1"
+   }
+  },
+  {
+   "id": "versus",
+   "type": "versus",
+   "title": "To be honest",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "But let us be honest. AI does not love your Mum. It only adds up numbers.",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Rules written by hand are clear. You can read them, and they always do the same."
+    },
+    {
+     "id": "p3",
+     "say": "Learned rules cope with surprises. But they are sometimes wrong, and it is hard to say why."
+    },
+    {
+     "id": "p4",
+     "say": "So, for a tax or a PIN, write the rule. For voices, faces and words, show examples."
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Rules by hand",
+     "Learned rules"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Why this answer?",
+      "a": "you can read it",
+      "b": "hard to say"
+     },
+     {
+      "at": "p3",
+      "label": "A surprise",
+      "a": "often fails",
+      "b": "often still right"
+     },
+     {
+      "at": "p3+2.5",
+      "label": "Mistakes",
+      "a": "when a rule is missing",
+      "b": "always possible, so test it"
+     },
+     {
+      "at": "p4",
+      "label": "Good for",
+      "a": "tax, a PIN",
+      "b": "voices, faces, words"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "list",
+   "title": "What to remember",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So, remember. In traditional programming, people write the rules."
+    },
+    {
+     "id": "p2",
+     "say": "Most modern AI learns them, from examples."
+    },
+    {
+     "id": "p3",
+     "say": "Not all of it. Some AI still runs on rules that people wrote."
+    },
+    {
+     "id": "p4",
+     "say": "And behind every message, there is a person, hoping for an answer.",
+     "pause": 1.1,
+     "speed": 0.9
+    },
+    {
+     "id": "p5",
+     "say": "So. Who could you write to today?",
+     "pause": 3,
+     "speed": 0.88
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "Traditional",
+      "text": "People write the rules"
+     },
+     {
+      "at": "p2",
+      "big": "Modern AI",
+      "text": "Mostly learns them from examples"
+     },
+     {
+      "at": "p3",
+      "big": "Not all AI",
+      "text": "Some still runs on hand-written rules"
+     },
+     {
+      "at": "p4",
+      "big": "People",
+      "text": "Behind every message, somebody hopes for an answer"
+     },
+     {
+      "at": "p5",
+      "big": "And you?",
+      "text": "Who could you write to today?"
+     }
+    ]
+   }
+  }
+ ]
+}

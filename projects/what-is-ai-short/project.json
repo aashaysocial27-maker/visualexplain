@@ -1,0 +1,830 @@
+{
+ "version": 1,
+ "id": "what-is-ai-short",
+ "title": "What is AI? The 3-minute version",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 1,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.05
+ },
+ "terms": [
+  "AI",
+  "artificial intelligence",
+  "machine learning",
+  "rule",
+  "rules",
+  "examples",
+  "weight",
+  "weights",
+  "model",
+  "chance",
+  "test data"
+ ],
+ "data": {
+  "filter": {
+   "start": -2.0,
+   "signs": [
+    {
+     "id": "bang",
+     "label": "“!!!”",
+     "spam": 61,
+     "good": 4
+    },
+    {
+     "id": "won",
+     "label": "won, WON, w0n",
+     "spam": 38,
+     "good": 2
+    },
+    {
+     "id": "free",
+     "label": "free, fr3e",
+     "spam": 44,
+     "good": 9
+    },
+    {
+     "id": "known",
+     "label": "You know the sender",
+     "spam": 1,
+     "good": 72
+    }
+   ]
+  }
+ },
+ "graph": {
+  "width": 1285,
+  "height": 860,
+  "nodes": [
+   {
+    "id": "rules",
+    "label": "Rules",
+    "x": 237,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   },
+   {
+    "id": "mail",
+    "label": "Mail",
+    "x": 366,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "prog",
+    "label": "Program",
+    "x": 494,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "ans",
+    "label": "Answer",
+    "x": 623,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "mails",
+    "label": "10,000 mails",
+    "x": 742,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "data",
+    "size": 15
+   },
+   {
+    "id": "labels",
+    "label": "Answers",
+    "x": 871,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "output",
+    "size": 15
+   },
+   {
+    "id": "learn",
+    "label": "Learning",
+    "x": 999,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "model",
+    "size": 15
+   },
+   {
+    "id": "learned",
+    "label": "Rules as numbers",
+    "x": 1128,
+    "y": 317,
+    "w": 111,
+    "h": 35,
+    "kind": "service",
+    "size": 15
+   }
+  ],
+  "edges": [
+   {
+    "id": "rules-prog",
+    "from": "rules",
+    "to": "prog",
+    "via": [
+     [
+      292,
+      317
+     ],
+     [
+      292,
+      292
+     ],
+     [
+      549,
+      292
+     ],
+     [
+      549,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "mail-prog",
+    "from": "mail",
+    "to": "prog"
+   },
+   {
+    "id": "prog-ans",
+    "from": "prog",
+    "to": "ans"
+   },
+   {
+    "id": "mails-learn",
+    "from": "mails",
+    "to": "learn",
+    "via": [
+     [
+      797,
+      317
+     ],
+     [
+      797,
+      292
+     ],
+     [
+      1054,
+      292
+     ],
+     [
+      1054,
+      312
+     ]
+    ]
+   },
+   {
+    "id": "labels-learn",
+    "from": "labels",
+    "to": "learn"
+   },
+   {
+    "id": "learn-learned",
+    "from": "learn",
+    "to": "learned"
+   }
+  ],
+  "groups": [
+   {
+    "id": "before",
+    "label": "Before",
+    "x": 230,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   },
+   {
+    "id": "now",
+    "label": "Now",
+    "x": 740,
+    "y": 253,
+    "w": 506,
+    "h": 108
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "type": "title",
+   "title": "Introduction",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "What is artificial intelligence, and how is it different from normal programming?"
+    },
+    {
+     "id": "p2",
+     "say": "In short: normally, a person writes the rules. With most modern AI, the computer finds the rules itself, from examples."
+    }
+   ],
+   "params": {
+    "kicker": "AI foundations",
+    "heading": "What is AI, and\nhow is it different?",
+    "words": [
+     "Examples",
+     "in",
+     "rules",
+     "out"
+    ],
+    "hub": 2,
+    "weights": [
+     2,
+     0,
+     1,
+     1
+    ],
+    "gap": 44
+   },
+   "cues": {
+    "arcs": "p2"
+   }
+  },
+  {
+   "id": "idea",
+   "type": "list",
+   "title": "Some things you can only show",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Why learn from examples? Because some things you can only show. You know your mother's voice at once, but you could not write down the rules."
+    },
+    {
+     "id": "p2",
+     "say": "A recipe is like a program: steps that anyone can follow."
+    },
+    {
+     "id": "p3",
+     "say": "But a good cook has learned by tasting, a thousand times. That is machine learning."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1+3",
+      "big": "A voice",
+      "text": "Easy to recognise, almost impossible to describe"
+     },
+     {
+      "at": "p2",
+      "big": "A recipe",
+      "text": "Normal programming: steps that somebody wrote down"
+     },
+     {
+      "at": "p3",
+      "big": "Tasting",
+      "text": "Machine learning: experience from many examples"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flip",
+   "type": "diagram",
+   "title": "Turned upside down",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "In traditional programming, a developer writes the rules."
+    },
+    {
+     "id": "p2",
+     "say": "The program applies them to a mail, and out comes an answer."
+    },
+    {
+     "id": "p3",
+     "say": "In machine learning, examples go in, together with the right answers."
+    },
+    {
+     "id": "p4",
+     "say": "And out come the rules, stored as numbers."
+    },
+    {
+     "id": "p5",
+     "say": "Upside down: answers go in, and rules come out."
+    }
+   ],
+   "params": {
+    "mode": "rebuilt"
+   },
+   "actions": [
+    {
+     "do": "camera",
+     "at": "p1",
+     "ids": [
+      "before"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "before",
+      "rules",
+      "mail",
+      "prog",
+      "ans"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "before",
+      "rules",
+      "mail",
+      "prog",
+      "ans"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p2",
+     "ids": [
+      "rules-prog",
+      "mail-prog",
+      "prog-ans"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p3",
+     "ids": [
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "now",
+      "mails",
+      "labels",
+      "learn"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p3",
+     "ids": [
+      "mails-learn",
+      "labels-learn"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "now",
+      "learn",
+      "learned"
+     ]
+    },
+    {
+     "do": "flow",
+     "at": "p4",
+     "ids": [
+      "learn-learned"
+     ]
+    },
+    {
+     "do": "camera",
+     "at": "p5",
+     "ids": [
+      "before",
+      "now"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p5",
+     "ids": [
+      "before",
+      "now",
+      "rules",
+      "ans",
+      "labels",
+      "learned"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "code",
+   "type": "rules",
+   "title": "The normal way: a person writes the rules",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Let us catch some spam. First, with rules written by hand."
+    },
+    {
+     "id": "p2",
+     "say": "You have won a free phone! The spammer uses capital letters, and a three in free. So the rules miss it."
+    },
+    {
+     "id": "p3",
+     "say": "They only match exact spellings."
+    },
+    {
+     "id": "p4",
+     "say": "But Mum writes, are you free on Sunday? She is blocked."
+    }
+   ],
+   "params": {
+    "credit": "Simplified example code",
+    "rules": [
+     {
+      "text": "if \"free\" in mail: return True",
+      "all": [
+       "free"
+      ]
+     },
+     {
+      "text": "if \"won\" in mail and \"!!!\" in mail: return True",
+      "all": [
+       "won",
+       "!!!"
+      ]
+     },
+     {
+      "text": "if \"lottery\" in mail: return True",
+      "all": [
+       "lottery"
+      ]
+     },
+     {
+      "text": "# ... 200 more lines ..."
+     }
+    ],
+    "mails": [
+     {
+      "at": "p2",
+      "from": "From a stranger",
+      "text": "You have WON a fr3e phone!!!",
+      "spam": true,
+      "result": "spam got through"
+     },
+     {
+      "at": "p4",
+      "from": "From Mum",
+      "text": "Are you free on Sunday? Mum",
+      "spam": false,
+      "result": "Mum is blocked"
+     }
+    ]
+   },
+   "cues": {
+    "code": "p1"
+   }
+  },
+  {
+   "id": "signs",
+   "type": "signs",
+   "title": "The AI way: learn from 10,000 mails",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now the AI way. We take ten thousand mails, marked as spam or good, and the computer counts."
+    },
+    {
+     "id": "p2",
+     "say": "Three exclamation marks are common in spam, and rare in good mail."
+    },
+    {
+     "id": "p3",
+     "say": "So are won and free, in any spelling."
+    },
+    {
+     "id": "p4",
+     "say": "But mail from people you know is almost always good."
+    },
+    {
+     "id": "p5",
+     "say": "So each sign gets a weight. Plus points to spam, and minus points to good mail."
+    },
+    {
+     "id": "p6",
+     "say": "The start is below zero, because most mails without these signs are fine."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "startText": "No signs at all? Probably a good mail.",
+    "rows": [
+     {
+      "at": "p2",
+      "id": "bang"
+     },
+     {
+      "at": "p3",
+      "id": "won"
+     },
+     {
+      "at": "p3+2",
+      "id": "free"
+     },
+     {
+      "at": "p4",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "weights": "p5",
+    "start": "p6"
+   }
+  },
+  {
+   "id": "phone",
+   "type": "tally",
+   "title": "The phone mail again",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "The phone mail starts at minus two."
+    },
+    {
+     "id": "p2",
+     "say": "Three exclamation marks, won, and free, all push it towards spam."
+    },
+    {
+     "id": "p3",
+     "say": "The total is plus five point two."
+    },
+    {
+     "id": "p4",
+     "say": "That is a ninety nine percent chance of spam. Caught."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "You have WON a fr3e phone!!!",
+    "from": "From a stranger",
+    "rows": [
+     {
+      "at": "p1+1"
+     },
+     {
+      "at": "p2",
+      "id": "bang"
+     },
+     {
+      "at": "p2+1.6",
+      "id": "won"
+     },
+     {
+      "at": "p2+2.4",
+      "id": "free"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p3",
+    "chance": "p4"
+   }
+  },
+  {
+   "id": "mum",
+   "type": "tally",
+   "title": "And Mum?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Now Mum. Again, minus two."
+    },
+    {
+     "id": "p2",
+     "say": "Free pushes it up a little."
+    },
+    {
+     "id": "p3",
+     "say": "But you know the sender, and that pulls it far down."
+    },
+    {
+     "id": "p4",
+     "say": "Minus four point seven. A one percent chance of spam. Mum gets through."
+    }
+   ],
+   "params": {
+    "credit": "Invented example numbers; the arithmetic is real",
+    "mail": "Are you free on Sunday? Mum",
+    "from": "From somebody you know",
+    "rows": [
+     {
+      "at": "p1+1"
+     },
+     {
+      "at": "p2",
+      "id": "free"
+     },
+     {
+      "at": "p3",
+      "id": "known"
+     }
+    ]
+   },
+   "cues": {
+    "total": "p4",
+    "chance": "p4+1.8"
+   }
+  },
+  {
+   "id": "versus",
+   "type": "versus",
+   "title": "Side by side",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So, side by side. Who writes the rules? A person, or the computer."
+    },
+    {
+     "id": "p2",
+     "say": "The same input again? Code always gives the same answer. AI mostly does."
+    },
+    {
+     "id": "p3",
+     "say": "A case nobody thought of? Written rules fail. AI is often still right."
+    },
+    {
+     "id": "p4",
+     "say": "But why this answer? Code, you can read. A learned model is hard to explain, and sometimes wrong."
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Normal program",
+     "AI that has learned"
+    ],
+    "rows": [
+     {
+      "at": "p1",
+      "label": "Who writes the rules?",
+      "a": "a person",
+      "b": "the computer, from examples"
+     },
+     {
+      "at": "p2",
+      "label": "Same input again",
+      "a": "always the same",
+      "b": "mostly the same"
+     },
+     {
+      "at": "p3",
+      "label": "A case nobody thought of",
+      "a": "fails",
+      "b": "often still right"
+     },
+     {
+      "at": "p4",
+      "label": "Why this answer?",
+      "a": "you can read it",
+      "b": "hard to say"
+     }
+    ]
+   }
+  },
+  {
+   "id": "not",
+   "type": "list",
+   "title": "When not to use AI",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "So when should you not use AI? When the rule is clear, like tax."
+    },
+    {
+     "id": "p2",
+     "say": "When it must be right every time."
+    },
+    {
+     "id": "p3",
+     "say": "When you have no examples."
+    },
+    {
+     "id": "p4",
+     "say": "Or when mistakes are costly, and nobody checks."
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "Clear rule",
+      "text": "Tax, dates, prices"
+     },
+     {
+      "at": "p2",
+      "big": "Always right",
+      "text": "It must be correct 100% of the time"
+     },
+     {
+      "at": "p3",
+      "big": "No examples",
+      "text": "There is nothing to learn from"
+     },
+     {
+      "at": "p4",
+      "big": "Costly mistakes",
+      "text": "And nobody checks the result"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sum",
+   "type": "list",
+   "title": "Summary",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "To sum up. AI is software for tasks we would call intelligent."
+    },
+    {
+     "id": "p2",
+     "say": "In traditional programming, a person writes the rules."
+    },
+    {
+     "id": "p3",
+     "say": "Most modern AI learns them from examples."
+    },
+    {
+     "id": "p4",
+     "say": "It handles messy cases, but it can be wrong, so test it on new data."
+    },
+    {
+     "id": "p5",
+     "say": "And not all AI learns. Old chess programs with hand-written rules are AI, too.",
+     "pause": 2
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "big": "AI",
+      "text": "Software for tasks we would call intelligent"
+     },
+     {
+      "at": "p2",
+      "big": "Traditional",
+      "text": "A person writes the rules"
+     },
+     {
+      "at": "p3",
+      "big": "Modern AI",
+      "text": "It learns the rules from examples"
+     },
+     {
+      "at": "p4",
+      "big": "The price",
+      "text": "Good with messy cases, but sometimes wrong. Measure it."
+     },
+     {
+      "at": "p5",
+      "big": "Remember",
+      "text": "Not all AI learns"
+     }
+    ]
+   }
+  }
+ ]
+}
