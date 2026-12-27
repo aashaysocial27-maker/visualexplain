@@ -88,6 +88,7 @@ export const REGISTRY = {
   scorecard: { about: 'Models compared by accuracy, share caught and cost of mistakes, all computed from counts', cues: ['caught', 'cost', 'best'], need: ['rows', 'costs'] },
   moment: { about: 'A person whose face changes with the story, and a message that is blocked or delivered', cues: ['message', 'table', 'cold', 'blocked', 'arrive', 'reply'], need: ['message', 'steps'] },
   versus: { about: 'Table with two columns, revealed row by row', cues: [], need: ['heads', 'rows'] },
+  grid: { about: 'Table with several columns, revealed row by row; cells marked good, mid or bad; focus frames one column', cues: [], need: ['heads', 'rows'] },
   list: { about: 'Up to five points revealed one at a time', cues: [], need: ['items'] },
 };
 /** Everything inside params that starts on a narration phrase. */
@@ -122,6 +123,7 @@ export function validate(p) {
     for (const x of s.phrases || []) if (x.who !== undefined && !p.cast?.[x.who]) e(`${w}: phrase ${x.id} is spoken by "${x.who}", who is not in the cast`);
     if (s.type === 'interview') { if (Object.keys(p.cast || {}).length !== 2) e(`${w}: project.cast needs two people`); if (s.params?.timer) { cue(s.params.timer.at, 'timer'); if (!(s.params.timer.secs > 0)) e(`${w}: timer needs secs`); } }
     if (s.type === 'scorecard') for (const r of s.params?.rows || []) if (!(r.tp + r.fn > 0) || [r.tp, r.fp, r.fn, r.tn].some(v => !(v >= 0))) e(`${w}: scorecard row "${r.name}" needs counts tp, fp, fn, tn`);
+    if (s.type === 'grid') { const n = (s.params?.heads?.length || 1) - 1; for (const r of s.params?.rows || []) if (r.cells?.length !== n) e(`${w}: row "${r.label}" needs ${n} cells`); for (const f of s.params?.focus || []) { cue(f.at, 'focus'); if (!(f.col >= 1 && f.col <= n)) e(`${w}: focus column ${f.col} does not exist`); } }
     if (s.type === 'moment') for (const q of s.params?.steps || []) if (!(q.mood >= -1 && q.mood <= 1)) e(`${w}: mood must be -1 (sad) to 1 (happy)`);
     if (s.type === 'space') for (const i of [s.params?.hub, ...(s.params?.links || []).map(l => l.to)]) if (!s.params?.points?.some(q => q.t === i)) e(`${w}: "${i}" is not on the map`);
     if (s.type === 'lookup') for (const x of p.data?.text || []) if (!p.data.vocab?.some(v => v.t === x)) e(`${w}: token "${x}" is not in the vocabulary`);

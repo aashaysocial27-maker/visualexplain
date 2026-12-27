@@ -1,0 +1,1841 @@
+{
+ "version": 1,
+ "id": "ai-types-interview",
+ "title": "Narrow, General and Super AI: the senior interview answer",
+ "image": "source.png",
+ "theme": "paper",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "captions": {
+  "on": true,
+  "size": 38,
+  "position": "bottom"
+ },
+ "music": {
+  "on": true,
+  "volume": 0.07
+ },
+ "terms": [
+  "Narrow AI",
+  "General AI",
+  "Super AI",
+  "AI",
+  "AGI",
+  "chat model",
+  "training",
+  "scope",
+  "limits"
+ ],
+ "cast": {
+  "I": {
+   "name": "Nina",
+   "role": "Interviewer, Head of AI",
+   "voice": "bf_emma",
+   "speed": 1.0,
+   "look": {
+    "skin": "#e8b48f",
+    "shade": "#cf9672",
+    "hair": "#4a2c22",
+    "suit": "#6b3f63",
+    "style": "bob",
+    "glasses": true
+   }
+  },
+  "C": {
+   "name": "David",
+   "role": "Senior AI Lead",
+   "voice": "am_michael",
+   "speed": 1.02,
+   "look": {
+    "skin": "#b57c55",
+    "shade": "#955f3d",
+    "hair": "#1f1a1c",
+    "suit": "#24425c",
+    "style": "short",
+    "tie": "#c26a00"
+   }
+  }
+ },
+ "data": {},
+ "graph": {
+  "width": 2614,
+  "height": 1848,
+  "groups": [],
+  "nodes": [
+   {
+    "id": "q",
+    "label": "The question",
+    "x": 42,
+    "y": 28,
+    "w": 1640,
+    "h": 112,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "start",
+    "label": "Start here",
+    "x": 42,
+    "y": 172,
+    "w": 478,
+    "h": 630,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "levels",
+    "label": "Three levels",
+    "x": 560,
+    "y": 260,
+    "w": 1990,
+    "h": 230,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "test",
+    "label": "The test",
+    "x": 560,
+    "y": 500,
+    "w": 1012,
+    "h": 286,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "notes",
+    "label": "Why still narrow",
+    "x": 1634,
+    "y": 504,
+    "w": 916,
+    "h": 282,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "steps",
+    "label": "Step by step",
+    "x": 42,
+    "y": 818,
+    "w": 2530,
+    "h": 336,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "why",
+    "label": "Keep asking why",
+    "x": 42,
+    "y": 1170,
+    "w": 736,
+    "h": 364,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "wrong",
+    "label": "When it goes wrong",
+    "x": 794,
+    "y": 1170,
+    "w": 624,
+    "h": 364,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "side",
+    "label": "Side by side",
+    "x": 1434,
+    "y": 1170,
+    "w": 562,
+    "h": 364,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "judge",
+    "label": "How to judge a big claim",
+    "x": 2010,
+    "y": 1170,
+    "w": 562,
+    "h": 364,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "say",
+    "label": "Say it in 30 seconds",
+    "x": 42,
+    "y": 1548,
+    "w": 1006,
+    "h": 236,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "follow",
+    "label": "Likely follow-up",
+    "x": 1064,
+    "y": 1548,
+    "w": 798,
+    "h": 236,
+    "kind": "data",
+    "sourceOnly": true
+   },
+   {
+    "id": "mistake",
+    "label": "Mistake to avoid",
+    "x": 1880,
+    "y": 1548,
+    "w": 692,
+    "h": 236,
+    "kind": "data",
+    "sourceOnly": true
+   }
+  ],
+  "edges": [],
+  "parts": [
+   {
+    "id": "l1",
+    "x": 560,
+    "y": 260,
+    "w": 618,
+    "h": 230
+   },
+   {
+    "id": "l2",
+    "x": 1242,
+    "y": 260,
+    "w": 618,
+    "h": 230
+   },
+   {
+    "id": "l3",
+    "x": 1932,
+    "y": 260,
+    "w": 618,
+    "h": 230
+   },
+   {
+    "id": "chat",
+    "x": 1022,
+    "y": 554,
+    "w": 164,
+    "h": 230
+   },
+   {
+    "id": "n1",
+    "x": 1634,
+    "y": 504,
+    "w": 916,
+    "h": 108
+   },
+   {
+    "id": "n2",
+    "x": 1634,
+    "y": 676,
+    "w": 916,
+    "h": 108
+   },
+   {
+    "id": "names",
+    "x": 60,
+    "y": 634,
+    "w": 444,
+    "h": 116
+   },
+   {
+    "id": "t1",
+    "x": 624,
+    "y": 598,
+    "w": 932,
+    "h": 40
+   },
+   {
+    "id": "t2",
+    "x": 624,
+    "y": 646,
+    "w": 932,
+    "h": 40
+   },
+   {
+    "id": "t3",
+    "x": 624,
+    "y": 692,
+    "w": 932,
+    "h": 40
+   },
+   {
+    "id": "t4",
+    "x": 624,
+    "y": 740,
+    "w": 932,
+    "h": 40
+   },
+   {
+    "id": "st1",
+    "x": 66,
+    "y": 878,
+    "w": 486,
+    "h": 260
+   },
+   {
+    "id": "st2",
+    "x": 564,
+    "y": 878,
+    "w": 486,
+    "h": 260
+   },
+   {
+    "id": "st3",
+    "x": 1064,
+    "y": 878,
+    "w": 486,
+    "h": 260
+   },
+   {
+    "id": "st4",
+    "x": 1562,
+    "y": 878,
+    "w": 486,
+    "h": 260
+   },
+   {
+    "id": "st5",
+    "x": 2064,
+    "y": 878,
+    "w": 486,
+    "h": 260
+   },
+   {
+    "id": "y1",
+    "x": 60,
+    "y": 1230,
+    "w": 700,
+    "h": 86
+   },
+   {
+    "id": "y2",
+    "x": 60,
+    "y": 1330,
+    "w": 700,
+    "h": 86
+   },
+   {
+    "id": "y3",
+    "x": 60,
+    "y": 1430,
+    "w": 700,
+    "h": 86
+   },
+   {
+    "id": "w1",
+    "x": 816,
+    "y": 1272,
+    "w": 580,
+    "h": 60
+   },
+   {
+    "id": "w2",
+    "x": 816,
+    "y": 1338,
+    "w": 580,
+    "h": 62
+   },
+   {
+    "id": "w3",
+    "x": 816,
+    "y": 1404,
+    "w": 580,
+    "h": 86
+   },
+   {
+    "id": "sd1",
+    "x": 1456,
+    "y": 1276,
+    "w": 518,
+    "h": 30
+   },
+   {
+    "id": "sd2",
+    "x": 1456,
+    "y": 1312,
+    "w": 518,
+    "h": 62
+   },
+   {
+    "id": "sd3",
+    "x": 1456,
+    "y": 1380,
+    "w": 518,
+    "h": 60
+   },
+   {
+    "id": "sd4",
+    "x": 1456,
+    "y": 1446,
+    "w": 518,
+    "h": 62
+   },
+   {
+    "id": "j1",
+    "x": 2030,
+    "y": 1300,
+    "w": 520,
+    "h": 26
+   },
+   {
+    "id": "j2",
+    "x": 2030,
+    "y": 1330,
+    "w": 520,
+    "h": 26
+   },
+   {
+    "id": "j3",
+    "x": 2030,
+    "y": 1360,
+    "w": 520,
+    "h": 26
+   },
+   {
+    "id": "j4",
+    "x": 2030,
+    "y": 1390,
+    "w": 520,
+    "h": 26
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "type": "interview",
+   "title": "The interview",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Welcome back, David. Today's question is one where many people start talking about films."
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "What are the different types of artificial intelligence: Narrow AI, General AI, and Super AI?",
+     "pause": 0.6
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "I will name the three levels, show you a simple test, and then tell you what it means for a real product.",
+     "pause": 0.6
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1+2.5",
+      "tag": "Question 002",
+      "text": "Where many people start talking about films"
+     },
+     {
+      "at": "p2",
+      "tag": "Question 002",
+      "text": "What are the types of AI: Narrow, General and Super AI?"
+     },
+     {
+      "at": "p3",
+      "tag": "How a senior answers",
+      "text": "Three levels. One test. Real products."
+     }
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "type": "diagram",
+   "title": "How to use your A3",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "If you are practising at home, keep your A three sheet next to you.",
+     "pause": 0.3,
+     "text": "If you are practising at home, keep your A3 sheet next to you."
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "Box eight is what you say first. Box two is your proof, and box three is your method."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "Boxes four to seven, and box nine, are for when I ask more. Box one is the background."
+    },
+    {
+     "id": "p4",
+     "who": "I",
+     "say": "And box ten is the mistake to avoid.",
+     "pause": 0.6
+    }
+   ],
+   "params": {
+    "mode": "source"
+   },
+   "actions": [
+    {
+     "do": "highlight",
+     "at": "p1",
+     "ids": [
+      "q"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2",
+     "ids": [
+      "say"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+2.2",
+     "ids": [
+      "levels",
+      "test",
+      "notes"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p2+3.8",
+     "ids": [
+      "steps"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3",
+     "ids": [
+      "why",
+      "wrong",
+      "side",
+      "judge",
+      "follow"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p3+4.2",
+     "ids": [
+      "start"
+     ]
+    },
+    {
+     "do": "highlight",
+     "at": "p4",
+     "ids": [
+      "mistake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "short",
+   "type": "list",
+   "title": "The short answer",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "There are three levels, sorted by scope. That means, by how much the system can do."
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Narrow AI does set tasks. It is the only kind that exists today."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "General AI would handle any task a person can. Super AI would go beyond people. Both are ideas, not products."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Even a chat model is narrow. So I judge a system by the tasks it was tested on, not by how clever it sounds.",
+     "pause": 0.6
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Narrow AI",
+      "text": "Does set tasks. The only kind that exists"
+     },
+     {
+      "at": "p3",
+      "big": "General AI",
+      "text": "Any task a person can do. An idea"
+     },
+     {
+      "at": "p3+3",
+      "big": "Super AI",
+      "text": "Beyond people. Hypothetical"
+     },
+     {
+      "at": "p4",
+      "big": "My rule",
+      "text": "Judge by tested tasks, not by how clever it sounds"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 8,
+    "ids": [
+     "say"
+    ],
+    "until": "p2",
+    "follow": [],
+    "tag": "Say it",
+    "tone": "emb"
+   }
+  },
+  {
+   "id": "levels",
+   "type": "pipeline",
+   "title": "Three levels, one of them real",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "The question behind the names is: how far does the skill reach?",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Narrow AI is good at the tasks it was trained for. Spam filters, face unlock, chess engines, and chat models, too."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "General AI is wider. It would learn any job a person can, and use what it learned in one job for the next. It does not exist."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Super AI is higher. It would beat the best people at everything, even science and planning. That is only a hypothesis.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "stages": [
+     {
+      "at": "p2",
+      "who": "Narrow AI",
+      "does": "exists",
+      "c": "emb",
+      "title": "Narrow AI (ANI): exists",
+      "why": "Good at the tasks it was trained for.",
+      "out": [
+       "spam filter",
+       "face unlock",
+       "chess engine",
+       "chat model"
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "General AI",
+      "does": "does not exist",
+      "c": "att",
+      "title": "General AI (AGI): does not exist",
+      "why": "Would learn any task a person can, and use it in a new job.",
+      "out": [
+       "learn one job",
+       "use it in the next job"
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Super AI",
+      "does": "hypothetical",
+      "c": "out",
+      "title": "Super AI (ASI): hypothetical",
+      "why": "Would beat the best people at everything.",
+      "out": [
+       "science",
+       "planning",
+       "everything else"
+      ]
+     }
+    ]
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "levels"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "l1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "l2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "l3"
+      ]
+     }
+    ],
+    "tag": "Your proof",
+    "tone": "att"
+   }
+  },
+  {
+   "id": "test",
+   "type": "grid",
+   "title": "The test: give it a new job",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "How do you tell them apart? Give the system a job it was not built for.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Chess. The engine is the best in the world. A chat model is weak to fair."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Now, write an email. The world champion cannot do it at all."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Learn to fix a tap. The chat model can explain it. A person learns by doing it."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "And notice that you are wrong. The engine cannot. The chat model, sometimes. A person, often."
+    },
+    {
+     "id": "p6",
+     "who": "C",
+     "say": "Look at the chat model's column. Many topics, but one skill: predicting text. That is why it is still narrow.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "heads": [
+     "A new job",
+     "Chess engine",
+     "Chat model",
+     "A person",
+     "AGI (idea)"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Play chess",
+      "cells": [
+       {
+        "t": "best in the world",
+        "c": "good"
+       },
+       {
+        "t": "weak to fair",
+        "c": "mid"
+       },
+       {
+        "t": "fair",
+        "c": "mid"
+       },
+       {
+        "t": "strong",
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "at": "p3",
+      "label": "Write an email",
+      "cells": [
+       {
+        "t": "can't",
+        "c": "bad"
+       },
+       {
+        "t": "good",
+        "c": "good"
+       },
+       {
+        "t": "good",
+        "c": "good"
+       },
+       {
+        "t": "good",
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "at": "p4",
+      "label": "Learn to fix a tap",
+      "cells": [
+       {
+        "t": "can't",
+        "c": "bad"
+       },
+       {
+        "t": "explains only",
+        "c": "mid"
+       },
+       {
+        "t": "learns by doing",
+        "c": "good"
+       },
+       {
+        "t": "learns by doing",
+        "c": "good"
+       }
+      ]
+     },
+     {
+      "at": "p5",
+      "label": "Notice it is wrong",
+      "cells": [
+       {
+        "t": "can't",
+        "c": "bad"
+       },
+       {
+        "t": "sometimes",
+        "c": "mid"
+       },
+       {
+        "t": "often",
+        "c": "good"
+       },
+       {
+        "t": "often",
+        "c": "good"
+       }
+      ]
+     }
+    ],
+    "focus": [
+     {
+      "at": "p6",
+      "col": 2
+     }
+    ]
+   },
+   "sheet": {
+    "n": 2,
+    "ids": [
+     "test"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "t1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "t2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "t3"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "t4"
+      ]
+     },
+     {
+      "at": "p6",
+      "ids": [
+       "chat"
+      ]
+     }
+    ],
+    "tag": "Your proof",
+    "tone": "att"
+   }
+  },
+  {
+   "id": "steps",
+   "type": "pipeline",
+   "title": "My method: five checks",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Say I show you a system you have never seen. How do you label it?",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "First, I name the task. A photo goes in, the word cat comes out. One clear input and output? That is narrow."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Second, I change the task. Not, is it a cat, but, is the cat ill? General skill shows when the task changes, not when the score is high."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Third, how did it learn? A person learns a new game from one explanation. This needed millions of examples."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "Fourth, who sets the goal? If people do, it is a tool, and the risk comes from how we use it."
+    },
+    {
+     "id": "p6",
+     "who": "C",
+     "say": "Then I label it. Today, the answer is always narrow. And that label stops us from trusting it with work we never tested.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "stages": [
+     {
+      "at": "p2",
+      "who": "Task",
+      "does": "name it",
+      "c": "ff",
+      "title": "1. Name the task",
+      "why": "One clear input and output? Then it is narrow.",
+      "out": [
+       "in:  a photo",
+       "out: \"cat\""
+      ]
+     },
+     {
+      "at": "p3",
+      "who": "Change",
+      "does": "ask something new",
+      "c": "att",
+      "title": "2. Change the task",
+      "why": "General skill shows when the task changes, not when the score is high.",
+      "out": [
+       "trained: is it a cat?",
+       "new:     is it ill?"
+      ]
+     },
+     {
+      "at": "p4",
+      "who": "Learning",
+      "does": "trained or worked out?",
+      "c": "emb",
+      "title": "3. Ask how it learned",
+      "why": "People learn a new game from one explanation.",
+      "out": [
+       "millions of examples",
+       "for one skill"
+      ]
+     },
+     {
+      "at": "p5",
+      "who": "Goal",
+      "does": "who sets it?",
+      "c": "norm",
+      "title": "4. Check who sets the goal",
+      "why": "Without its own goals, it is a tool. The risk is in how people use it.",
+      "out": [
+       "goal set by people"
+      ]
+     },
+     {
+      "at": "p6",
+      "who": "Label",
+      "does": "narrow or not",
+      "c": "out",
+      "title": "5. Then label it",
+      "why": "A plain label stops you from trusting it with untested work.",
+      "out": [
+       "today: always narrow"
+      ]
+     }
+    ]
+   },
+   "sheet": {
+    "n": 3,
+    "ids": [
+     "steps"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "st1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "st2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "st3"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "st4"
+      ]
+     },
+     {
+      "at": "p6",
+      "ids": [
+       "st5"
+      ]
+     }
+    ],
+    "tag": "Your method",
+    "tone": "att"
+   }
+  },
+  {
+   "id": "side",
+   "type": "grid",
+   "title": "Side by side",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "And why should the business care about these names?",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Because budgets, laws and safety plans depend on what a system can do today. Only one of these can be bought."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Narrow AI learns a new job when we train it. So every new job is a new cost in the plan."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "And the worries differ. For Narrow AI, it is misuse and errors. That is where I spend my safety budget, not on science fiction.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Narrow AI",
+     "General AI",
+     "Super AI"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Does it exist?",
+      "cells": [
+       {
+        "t": "yes",
+        "c": "good"
+       },
+       {
+        "t": "no",
+        "c": "bad"
+       },
+       {
+        "t": "no",
+        "c": "bad"
+       }
+      ]
+     },
+     {
+      "at": "p2+2.5",
+      "label": "Scope",
+      "cells": [
+       {
+        "t": "set tasks"
+       },
+       {
+        "t": "any human task"
+       },
+       {
+        "t": "beyond people"
+       }
+      ]
+     },
+     {
+      "at": "p3",
+      "label": "Learns new jobs",
+      "cells": [
+       {
+        "t": "by training"
+       },
+       {
+        "t": "by itself"
+       },
+       {
+        "t": "by itself"
+       }
+      ]
+     },
+     {
+      "at": "p4",
+      "label": "Main worry",
+      "cells": [
+       {
+        "t": "misuse, errors"
+       },
+       {
+        "t": "jobs, control"
+       },
+       {
+        "t": "control"
+       }
+      ]
+     }
+    ],
+    "focus": [
+     {
+      "at": "p4+4",
+      "col": 1
+     }
+    ]
+   },
+   "sheet": {
+    "n": 6,
+    "ids": [
+     "side"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "sd1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "sd3"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "sd4"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   }
+  },
+  {
+   "id": "ask1",
+   "type": "interview",
+   "title": "Follow-up question 1",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Let me push you. Is a large language model, like ChatGPT or Claude, narrow or general AI?",
+     "pause": 5.2
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 1",
+      "text": "Is a model like ChatGPT or Claude narrow or general AI?"
+     }
+    ],
+    "timer": {
+     "at": "p1+6.3",
+     "secs": 4
+    }
+   }
+  },
+  {
+   "id": "llm",
+   "type": "versus",
+   "title": "Narrow, but broad",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "I would call it narrow, but broad. Most people in the field do.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "It feels general, because language touches every subject. So one text skill looks like many."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "But it does not keep learning from its own day, after training."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "And it can be wrong, and sound completely sure. So it needs tools and checks before I rely on it."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "Some people disagree with me. That is fine. In an interview, say where you stand, and say why.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Why it feels general",
+     "Why it is still narrow"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "Topics",
+      "a": "covers every subject",
+      "b": "one skill: predicting text"
+     },
+     {
+      "at": "p3",
+      "label": "Learning",
+      "a": "answers new questions",
+      "b": "no lasting learning after training"
+     },
+     {
+      "at": "p4",
+      "label": "Reliability",
+      "a": "sounds completely sure",
+      "b": "makes confident mistakes"
+     },
+     {
+      "at": "p5",
+      "label": "My position",
+      "a": "broad",
+      "b": "still narrow"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 9,
+    "ids": [
+     "follow"
+    ],
+    "until": "p2",
+    "follow": [],
+    "tag": "If asked",
+    "tone": "ff"
+   }
+  },
+  {
+   "id": "ask2",
+   "type": "interview",
+   "title": "Follow-up question 2",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "A vendor tells you, our AI is as smart as a human. What do you ask them?",
+     "pause": 5.2
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 2",
+      "text": "A vendor says: “Our AI is as smart as a human.” What do you ask?"
+     }
+    ],
+    "timer": {
+     "at": "p1+5.0",
+     "secs": 4
+    }
+   }
+  },
+  {
+   "id": "judge",
+   "type": "list",
+   "title": "Four questions for a big claim",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "I stay polite, and I ask four questions. A headline reports the best case. I need the usual case.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "One. Which exact tasks did you measure?"
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Two. Were those tasks in its training? Then it may only remember the answers."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Three. How often is it wrong? And what does each mistake cost us?"
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "Four. What happens on a task it has never seen? That answer decides if I sign.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "Which tasks?",
+      "text": "Not “smart”, but a list of exact tasks"
+     },
+     {
+      "at": "p3",
+      "big": "In training?",
+      "text": "Then it may only remember the answers"
+     },
+     {
+      "at": "p4",
+      "big": "How often wrong?",
+      "text": "And what does each mistake cost?"
+     },
+     {
+      "at": "p5",
+      "big": "Never seen?",
+      "text": "What it does on a new task decides the deal"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 7,
+    "ids": [
+     "judge"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "j1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "j2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "j3"
+      ]
+     },
+     {
+      "at": "p5",
+      "ids": [
+       "j4"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   }
+  },
+  {
+   "id": "ask3",
+   "type": "interview",
+   "title": "Follow-up question 3",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "We buy it anyway, for customer support. The demo was perfect. What is your biggest worry?",
+     "pause": 5.2
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Follow-up 3",
+      "text": "The demo was perfect. We launch it in customer support. Your biggest worry?"
+     }
+    ],
+    "timer": {
+     "at": "p1+5.9",
+     "secs": 4
+    }
+   }
+  },
+  {
+   "id": "score",
+   "type": "scorecard",
+   "title": "When it answers outside its skill",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "That it answers questions outside its skill. Nothing tells it to stop.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Suppose ten thousand customers write to us, and two thousand ask about something it was never tested on."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "If it answers everything, those two thousand get a wrong answer. With limits, it hands them over to a person."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "How many do we catch? With simple limits, half. With limits we tested on our own cases, ninety percent."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "Now the money. Say, a wrong answer costs twenty dollars, and a needless handover costs four."
+    },
+    {
+     "id": "p6",
+     "who": "C",
+     "say": "The model is the same in every row. Only the limits changed, and the cost falls by more than eighty percent."
+    },
+    {
+     "id": "p7",
+     "who": "C",
+     "say": "So the senior answer is not a smarter model. It is knowing where your narrow model ends.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "credit": "Invented example: 10,000 questions, 2,000 of them outside its skill",
+    "heads": [
+     "Handled right",
+     "Stopped in time",
+     "Needless stops",
+     "Cost of mistakes"
+    ],
+    "costs": {
+     "fp": 4,
+     "fn": 20
+    },
+    "foot": "Cost = wrong answers × $20 + needless handovers × $4",
+    "rows": [
+     {
+      "at": "p3",
+      "name": "Answers everything",
+      "note": "no limits",
+      "tp": 0,
+      "fp": 0,
+      "fn": 2000,
+      "tn": 8000
+     },
+     {
+      "at": "p3+3.5",
+      "name": "Simple limits",
+      "note": "hands over to a person",
+      "tp": 1000,
+      "fp": 400,
+      "fn": 1000,
+      "tn": 7600
+     },
+     {
+      "at": "p3+4.5",
+      "name": "Tested limits",
+      "note": "tested on our own cases",
+      "tp": 1800,
+      "fp": 800,
+      "fn": 200,
+      "tn": 7200
+     }
+    ]
+   },
+   "cues": {
+    "caught": "p4",
+    "cost": "p5",
+    "best": "p6+3"
+   },
+   "sheet": {
+    "n": 5,
+    "ids": [
+     "wrong"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p1",
+      "ids": [
+       "w3"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   }
+  },
+  {
+   "id": "agi",
+   "type": "list",
+   "title": "Why is there no General AI yet?",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "One quick one. Why do we not have General AI yet?",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "Because we can measure one task, and train for it. Nobody can write down, be good at anything, as a score to train on."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "And adding narrow systems together does not help. A chess engine plus a translator gives you two skills, not a third."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "Super AI? A serious research topic. But no reason to delay the safety work we need today.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p2",
+      "big": "No score",
+      "text": "“Be good at anything” cannot be measured yet"
+     },
+     {
+      "at": "p3",
+      "big": "No adding up",
+      "text": "Chess plus translation is two skills, not a third"
+     },
+     {
+      "at": "p4",
+      "big": "Super AI",
+      "text": "A research topic, not a reason to delay today’s safety"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 4,
+    "ids": [
+     "why"
+    ],
+    "until": "p2",
+    "follow": [
+     {
+      "at": "p2",
+      "ids": [
+       "y1"
+      ]
+     },
+     {
+      "at": "p3",
+      "ids": [
+       "n2"
+      ]
+     },
+     {
+      "at": "p4",
+      "ids": [
+       "y3"
+      ]
+     }
+    ],
+    "tag": "If asked",
+    "tone": "ff"
+   }
+  },
+  {
+   "id": "avoid",
+   "type": "versus",
+   "title": "What not to say",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "You avoided the mistake that I hear every week.",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "People talk about General AI or Super AI as if it already exists."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "Or they spend the whole answer on science fiction. I want to hear about systems you could ship. Fiction shows interest. Limits show judgement.",
+     "pause": 0.7
+    }
+   ],
+   "params": {
+    "heads": [
+     "",
+     "Weak answer",
+     "Strong answer"
+    ],
+    "rows": [
+     {
+      "at": "p2",
+      "label": "What exists",
+      "a": "“AGI is already here”",
+      "b": "Everything in use today is narrow"
+     },
+     {
+      "at": "p3",
+      "label": "What you talk about",
+      "a": "films and robots",
+      "b": "systems you could ship"
+     },
+     {
+      "at": "p3+6",
+      "label": "What it shows",
+      "a": "interest",
+      "b": "judgement"
+     }
+    ]
+   },
+   "sheet": {
+    "n": 10,
+    "ids": [
+     "mistake"
+    ],
+    "until": "p2",
+    "follow": [],
+    "tag": "Avoid",
+    "tone": "out"
+   }
+  },
+  {
+   "id": "full",
+   "type": "interview",
+   "title": "The full answer in 40 seconds",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "Now, put it all together for me.",
+     "pause": 0.4
+    },
+    {
+     "id": "p2",
+     "who": "C",
+     "say": "There are three levels of AI, sorted by how much the system can do."
+    },
+    {
+     "id": "p3",
+     "who": "C",
+     "say": "Narrow AI does set tasks, and it is the only kind that exists. General AI would do any human task. Super AI would go beyond us."
+    },
+    {
+     "id": "p4",
+     "who": "C",
+     "say": "The test is a new job. A chess engine cannot write an email. A chat model covers many topics, but through one skill, predicting text."
+    },
+    {
+     "id": "p5",
+     "who": "C",
+     "say": "For the business, that means we buy tested tasks, not intelligence. Every new job needs data, testing and budget."
+    },
+    {
+     "id": "p6",
+     "who": "C",
+     "say": "And I plan for the edge. When a question is outside its skill, the system stops, and a person takes over.",
+     "pause": 0.9
+    }
+   ],
+   "params": {
+    "stack": true,
+    "items": [
+     {
+      "at": "p2",
+      "tag": "Definition",
+      "text": "Three levels, sorted by scope"
+     },
+     {
+      "at": "p3",
+      "tag": "Difference",
+      "text": "Set tasks, any task, beyond people"
+     },
+     {
+      "at": "p4",
+      "tag": "Example",
+      "text": "The chess engine and the email"
+     },
+     {
+      "at": "p5",
+      "tag": "Business",
+      "text": "Buy tested tasks, not intelligence"
+     },
+     {
+      "at": "p6",
+      "tag": "Limits",
+      "text": "Stop at the edge, and hand over"
+     }
+    ]
+   }
+  },
+  {
+   "id": "turn",
+   "type": "interview",
+   "title": "Your turn",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "I",
+     "say": "That is a senior answer. Now it is your turn. Remember the same five steps, not every word."
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "What are the types of AI: Narrow, General and Super? Pause the video, and say it out loud.",
+     "pause": 7
+    }
+   ],
+   "params": {
+    "items": [
+     {
+      "at": "p1",
+      "tag": "Your turn",
+      "text": "Definition. Difference. Example. Business. Limits."
+     },
+     {
+      "at": "p2",
+      "tag": "Your turn",
+      "text": "What are the types of AI: Narrow, General and Super AI?"
+     }
+    ],
+    "timer": {
+     "at": "p2+6.0",
+     "secs": 6
+    }
+   }
+  },
+  {
+   "id": "end",
+   "type": "title",
+   "title": "AI Builder Labs",
+   "transition": "fade",
+   "phrases": [
+    {
+     "id": "p1",
+     "who": "C",
+     "say": "General AI is an idea. Narrow AI is a job you can finish today.",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "who": "I",
+     "say": "So don't wait for the future. Build it."
+    },
+    {
+     "id": "p3",
+     "who": "I",
+     "say": "Check out AI Builder Labs for more.",
+     "pause": 2.8
+    }
+   ],
+   "params": {
+    "kicker": "For more, check out",
+    "heading": "AI Builder\nLabs",
+    "words": [
+     "Don't",
+     "wait",
+     "for",
+     "the",
+     "future.",
+     "Build",
+     "it."
+    ],
+    "hub": 5,
+    "weights": [
+     0.5,
+     1,
+     0.5,
+     0.5,
+     2,
+     0,
+     2
+    ],
+    "gap": 30
+   },
+   "cues": {
+    "arcs": "p2+1.4"
+   }
+  }
+ ]
+}
