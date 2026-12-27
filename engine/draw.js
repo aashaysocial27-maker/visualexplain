@@ -123,6 +123,32 @@ function person(P, X, Y, z, L, talk, t) {
 }
 const talking = (s, who, t) => { const x = s.phrases.find(x => x.who === who && t > x.start - .1 && t < x.end + .1); return x ? Math.min(1, (t - x.start + .1) * 6, (x.end + .1 - t) * 6) : 0; };
 const S = {
+  /** Drawn in x 100-1180, y 150-710, so one area fits a tall video. Cues: go, then, last. */
+  study(P, s, l, c, img, at) {
+    const C = P.c, q = s.params, go = at('go'), th = at('then'), la = at('last'), k = (a, d = .7) => io((l - a) / d), seen = io((l - .3) / .8);
+    const page = (x, y, w, h) => { P.box(x, y, w, h, { r: 16, fill: C.panel, stroke: C.line, lw: 4 }); }, tick = (x, y, col) => P.line([[x - 18, y], [x - 4, y + 15], [x + 22, y - 18]], 1, { color: col, lw: 8 });
+    if (q.kind === 'wait') {
+      const X = 360, Y = 430, R = 205, f = cl((l - go) / Math.max(1, th - go)), g = P.g; P.a(seen, () => { P.dot(X, Y, R + 14, C.bg2); P.dot(X, Y, R - 22, C.bg); if (f > 0) { g.beginPath(); g.moveTo(X, Y); g.arc(X, Y, R - 40, -Math.PI / 2, -Math.PI / 2 + f * 6.2831); g.closePath(); g.save(); g.globalAlpha *= .3; g.fillStyle = C.att; g.fill(); g.restore(); } P.line([[X, Y], [X + Math.sin(f * 6.2831) * 130, Y - Math.cos(f * 6.2831) * 130]], 1, { color: C.text, lw: 10 }); P.dot(X, Y, 15, C.text); if (q.time) P.text(q.time, X, 688, { size: 42, font: 'VBodyB', align: 'center' }); });
+      P.a(seen, () => { page(690, 200, 400, 470); P.a(1 - k(th), () => P.text(q.label, 890, 435, { size: 54, font: 'VHead', color: C.att, align: 'center', max: 350 })); });
+      let tip = [830, 610]; for (let i = 0; i < 5; i++) { const w = [290, 250, 300, 220, 260][i], z = cl((l - th - .5 - i * .55) / .55), y = 280 + i * 78; P.line([[740, y], [740 + w, y]], z, { color: C.emb, lw: 13 }); if (z > 0) tip = [740 + w * z, y]; }
+      const m = k(th); P.a(seen, () => { g.save(); g.translate(mix(1010, tip[0], m), mix(640, tip[1], m)); g.rotate(mix(1.35, .55, m)); P.box(-13, -150, 26, 122, { r: 5, fill: C.att }); g.beginPath(); g.moveTo(-13, -30); g.lineTo(0, 0); g.lineTo(13, -30); g.closePath(); g.fillStyle = C.text; g.fill(); g.restore(); });
+    }
+    if (q.kind === 'recall') {
+      const open = 1 - k(go) + k(la), g = P.g, w = 175; P.a(seen, () => { g.save(); g.translate(325, 430); for (const e of [-1, 1]) { g.save(); g.scale(e * Math.max(.02, open), 1); P.box(0, -165, w, 330, { r: 10, fill: C.panel, stroke: C.line, lw: 4 }); for (let i = 0; i < 6; i++) P.box(26, -120 + i * 44, i % 2 ? 100 : 124, 10, { r: 5, fill: C.line }); g.restore(); } P.a(1 - open, () => { P.box(-w / 2 - 12, -172, w + 24, 344, { r: 14, fill: C.att }); P.box(-w / 2 + 12, -110, w - 24, 70, { r: 8, fill: C.bg }); }); g.restore(); page(610, 180, 500, 500); });
+      const n = q.lines.length, rh = 440 / n; q.lines.forEach((x, i) => { const y = 212 + rh * (i + .5), t0 = x.gap ? la + .5 + i * .15 : th + .2 + i * .6; P.a(x.gap ? k(th + .2 + i * .6) * (1 - k(t0)) : 0, () => { P.box(650, y - 30, 300, 60, { r: 10, stroke: C.line, dash: [12, 10] }); P.text('?', 800, y + 2, { size: 42, font: 'VHead', color: C.mute, align: 'center' }); }); P.a(k(t0), () => P.text(x.t, 655, y, { size: 44, font: 'VBodyB', color: x.gap ? C.out : C.text, max: 420 })); });
+    }
+    if (q.kind === 'ask') {
+      const row = (y, h, label, text, a, col, fill) => P.a(a, () => { P.box(110, y, 1060, h, { r: 18, fill, stroke: col, lw: 4 }); P.text(label, 145, y + h / 2 + 2, { size: 34, font: 'VBodyB', color: col }); P.text(text, 380, y + h / 2 + 2, { size: 48, font: 'VBodyB', max: 690 }); });
+      P.a(seen, () => { P.box(110, 175, 1060, 130, { r: 18, fill: C.bg2 }); const m = k(go, .9); P.a(1 - 2 * m, () => P.text(q.heading, 640, 242, { size: 60, font: 'VHead', align: 'center', max: 960 })); P.a(2 * m - 1, () => P.text(q.question, 640, 242, { size: 60, font: 'VHead', color: C.att, align: 'center', max: 980 })); });
+      row(345, 140, 'Your guess', q.guess, k(th), C.ff, C.panel); row(525, 140, 'The book', q.answer, k(la), C.emb, C.panel); P.a(k(la + .6), () => tick(1115, 595, C.emb));
+    }
+    if (q.kind === 'link') {
+      const n = q.known.length, X = 640, Y = 285, pts = q.known.map((_, i) => [640 + (i - (n - 1) / 2) * 365, 595]); pts.forEach(([x, y], i) => { P.line([[X, Y + 70], [x, y - 58]], k(th + i * .35, .8), { color: C.att, lw: 7 }); });
+      const pill = (x, y, t, size, col, fill, max) => { const w = Math.min(max, P.measure(t, size, 'VBodyB') + 70); P.box(x - w / 2, y - 58, w, 116, { r: 30, fill, stroke: col, lw: 5 }); P.text(t, x, y + 2, { size, font: 'VBodyB', align: 'center', max: w - 40 }); };
+      P.a(seen, () => { pill(X, Y, q.idea, 58, C.out, C.bg, 900); P.text(q.label || 'New idea', X, Y - 95, { size: 34, color: C.mute, align: 'center' }); }); pts.forEach(([x, y], i) => P.a(k(th + i * .35 + .3), () => pill(x, y, q.known[i], 40, C.ff, C.panel, 345)));
+    }
+    if (q.kind === 'sort') { const R = q.rows, h = 560 / R.length, cs = [C.att, C.out, C.deep || C.ff, C.ff, C.emb]; R.forEach((r, i) => { const y = 150 + h * (i + .5), on = k(s.cue(r.at)), a = out((l - .3 - i * .12) / .5); P.a(a, () => { P.box(110, y - h / 2 + 8, 92, h - 16, { r: 16, fill: cs[i % 5] }); P.text(r.name[0], 156, y + 3, { size: 58, font: 'VHead', color: C.bg, align: 'center' }); P.a(.45 + .55 * on, () => P.text(r.name, 235, y + 2, { size: 46, font: 'VBodyB', max: 370 })); }); P.line([[640, y], [716, y]], on, { color: cs[i % 5], lw: 7, arrow: true }); P.a(on, () => P.text(r.how, 750, y + 2, { size: 44, color: C.text, max: 420 })); }); }
+  },
   talk(P, s) { P.text(s.title.replace(/\s*\|\s*/, ' '), W / 2, 125, { size: 84, font: 'VHead', align: 'center', max: 1720 }); }, // wide only; a tall video draws its own title
   diagram,
   title(P, s, t, c) {

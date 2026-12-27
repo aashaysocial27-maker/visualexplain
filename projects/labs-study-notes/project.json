@@ -1,0 +1,375 @@
+{
+ "version": 1,
+ "title": "Presenter: Five ways to remember what you study",
+ "terms": [
+  "own words",
+  "remember",
+  "question",
+  "guess",
+  "why",
+  "flashcards",
+  "today"
+ ],
+ "data": {},
+ "scenes": [
+  {
+   "id": "hello",
+   "type": "talk",
+   "title": "Stop copying | your notes",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Do you copy your notes, and forget them the next day?",
+     "mood": "surprised",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Try one of these five habits instead.",
+     "mood": "happy",
+     "pause": 0.4
+    }
+   ]
+  },
+  {
+   "id": "wait",
+   "type": "study",
+   "title": "1. Listen first, | write later",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "One. Do not write yet.",
+     "mood": "thinking",
+     "pause": 0.5
+    },
+    {
+     "id": "p2",
+     "say": "Just listen, or read, for ten to fifteen minutes.",
+     "pause": 0.9
+    },
+    {
+     "id": "p3",
+     "say": "Then pause, and write it in your own words.",
+     "mood": "happy",
+     "pause": 1.5
+    }
+   ],
+   "params": {
+    "kind": "wait",
+    "label": "Not yet!",
+    "credit": "Habit taught by Dr. Justin Sung",
+    "time": "10–15 min"
+   },
+   "cues": {
+    "go": "p1+0.8",
+    "then": "p3"
+   },
+   "tall": [
+    {
+     "box": [
+      100,
+      150,
+      1080,
+      560
+     ],
+     "y": 330,
+     "w": 1000
+    }
+   ]
+  },
+  {
+   "id": "recall",
+   "type": "study",
+   "title": "2. Start with | a blank page",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Two. Close the book.",
+     "mood": "confident",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Write down everything you remember.",
+     "mood": "thinking",
+     "pause": 1.6
+    },
+    {
+     "id": "p3",
+     "say": "Then open it again, and fill only the gaps.",
+     "mood": "happy",
+     "pause": 2
+    }
+   ],
+   "params": {
+    "kind": "recall",
+    "credit": "Example: how a plant makes food",
+    "lines": [
+     {
+      "t": "Needs sunlight"
+     },
+     {
+      "t": "Takes in water"
+     },
+     {
+      "t": "Takes in CO₂",
+      "gap": true
+     },
+     {
+      "t": "Makes sugar"
+     },
+     {
+      "t": "Gives off oxygen",
+      "gap": true
+     }
+    ]
+   },
+   "cues": {
+    "go": "p1+0.6",
+    "then": "p2",
+    "last": "p3"
+   },
+   "tall": [
+    {
+     "box": [
+      100,
+      150,
+      1080,
+      560
+     ],
+     "y": 330,
+     "w": 1000
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "type": "study",
+   "title": "3. Write questions, | not answers",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Three. Turn each heading into a question.",
+     "mood": "happy",
+     "pause": 0.8
+    },
+    {
+     "id": "p2",
+     "say": "Guess the answer, before you look.",
+     "mood": "thinking",
+     "pause": 0.9
+    },
+    {
+     "id": "p3",
+     "say": "Then check it.",
+     "mood": "surprised",
+     "pause": 0.8
+    },
+    {
+     "id": "p4",
+     "say": "Even a wrong guess can help you remember.",
+     "mood": "happy",
+     "pause": 0.6
+    }
+   ],
+   "params": {
+    "kind": "ask",
+    "heading": "Why leaves are green",
+    "question": "Why are leaves green?",
+    "guess": "They like green light?",
+    "answer": "They reflect green light"
+   },
+   "cues": {
+    "go": "p1+1",
+    "then": "p2",
+    "last": "p3"
+   },
+   "tall": [
+    {
+     "box": [
+      100,
+      150,
+      1080,
+      560
+     ],
+     "y": 330,
+     "w": 1000
+    }
+   ]
+  },
+  {
+   "id": "link",
+   "type": "study",
+   "title": "4. Explain it | to yourself",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Four. Explain why it works.",
+     "mood": "confident",
+     "pause": 0.7
+    },
+    {
+     "id": "p2",
+     "say": "And link it to something you already know.",
+     "mood": "thinking",
+     "pause": 1
+    },
+    {
+     "id": "p3",
+     "say": "A vaccine is like a fire drill for your body.",
+     "mood": "happy",
+     "pause": 0.9
+    }
+   ],
+   "params": {
+    "kind": "link",
+    "idea": "A vaccine",
+    "known": [
+     "A fire drill",
+     "Practice",
+     "Faster response"
+    ]
+   },
+   "cues": {
+    "then": "p2"
+   },
+   "tall": [
+    {
+     "box": [
+      100,
+      150,
+      1080,
+      560
+     ],
+     "y": 330,
+     "w": 1000
+    }
+   ]
+  },
+  {
+   "id": "sort",
+   "type": "study",
+   "title": "5. Sort it | with PACER",
+   "transition": "cut",
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Five. Do not study every fact in the same way.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Steps? Practise them.",
+     "mood": "happy",
+     "pause": 0.5
+    },
+    {
+     "id": "p3",
+     "say": "Comparisons? Ask where they stop being true.",
+     "pause": 0.5
+    },
+    {
+     "id": "p4",
+     "say": "Causes and effects? Link them.",
+     "pause": 0.5
+    },
+    {
+     "id": "p5",
+     "say": "Evidence? Put it on flashcards.",
+     "pause": 0.5
+    },
+    {
+     "id": "p6",
+     "say": "And small details? Save them, and look them up.",
+     "mood": "confident",
+     "pause": 0.8
+    }
+   ],
+   "params": {
+    "kind": "sort",
+    "credit": "PACER is a method by Dr. Justin Sung",
+    "rows": [
+     {
+      "at": "p2",
+      "name": "Procedural",
+      "how": "Practise the steps"
+     },
+     {
+      "at": "p3",
+      "name": "Analogous",
+      "how": "Test the comparison"
+     },
+     {
+      "at": "p4",
+      "name": "Conceptual",
+      "how": "Link cause and effect"
+     },
+     {
+      "at": "p5",
+      "name": "Evidence",
+      "how": "Make flashcards"
+     },
+     {
+      "at": "p6",
+      "name": "Reference",
+      "how": "Save it, look it up"
+     }
+    ]
+   },
+   "tall": [
+    {
+     "box": [
+      100,
+      150,
+      1080,
+      560
+     ],
+     "y": 330,
+     "w": 1000
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "talk",
+   "title": "Pick one. | Use it today.",
+   "transition": "cut",
+   "params": {
+    "credit": "Sources: Make It Stick; Fiorella & Mayer; Dr. Justin Sung"
+   },
+   "phrases": [
+    {
+     "id": "p1",
+     "say": "Do not try all five at once.",
+     "mood": "confident",
+     "pause": 0.6
+    },
+    {
+     "id": "p2",
+     "say": "Pick one, and use it today.",
+     "mood": "happy",
+     "pause": 0.4
+    }
+   ]
+  }
+ ],
+ "format": "tall",
+ "id": "labs-study-notes",
+ "theme": "coffee",
+ "presenter": "labs",
+ "voice": "xm_teen",
+ "speed": 0.92,
+ "captions": {
+  "on": true
+ },
+ "music": {
+  "on": true,
+  "volume": 0.04
+ }
+}

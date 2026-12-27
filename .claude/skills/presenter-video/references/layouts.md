@@ -12,6 +12,7 @@ With `"side": "left"`, the presenter moves over and x 550 to 1050, y 900 to 1385
 |---|---|---|
 | `temperature` | `[110,150,1030,720]` y 330 w 740 | `[1220,150,610,250]` y 930 w 500 x 550, `[1220,470,610,170]` y 1175 w 500 x 550 |
 | `temperature`, no slider | `[60,150,1080,720]` y 330 w 800 | none, presenter in the middle |
+| `study` (habits: wait, recall, ask, link, sort) | `[100,150,1080,560]` y 330 w 1000 | none, presenter in the middle |
 | `fit` | `[115,150,1080,755]` y 330 w 740 | `[1255,195,560,290]` y 900 w 460 x 570, `[1255,515,560,290]` y 1148 w 460 x 570 |
 
 For other types, find the boxes in the matching `projects/short-*` project, then make them smaller to fit the space above and check a still. Charts with a lot of small text, such as `list` and `lanes`, suit wide lessons better.

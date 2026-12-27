@@ -7,11 +7,11 @@ description: Make narrated explainer videos with the AI Builder Labs cartoon pre
 
 Turn a topic, a text or a screenshot into a finished MP4 in which the presenter explains it. Everything runs locally and free in the VisualExplain repository; run all commands from its root (the folder with `cli.mjs`). `CLAUDE.md` there describes the engine; this skill adds the presenter's style.
 
-If `cli.mjs` is not here, the session needs the user's `visualexplain` repository first. If `.venv` or `voice/models` is missing, run `./setup.sh`. Where Chromium is already installed and the browser download is refused, run only the Python and voice-model lines of that script.
+If `cli.mjs` is not here, the session needs the user's `visualexplain` repository first. If `.venv` or `voice/models` is missing, run `bash .claude/skills/interview-video/scripts/setup.sh`, which also works on a cloud machine with its own browser.
 
 ## Choose the format
 
-- **Short** (`tall`, 1080x1920): the default for a new topic. One question, 30 to 50 seconds.
+- **Short** (`tall`, 1080x1920): the default for a new topic. One question, 30 to 50 seconds; a list of tips may take up to 80.
 - **Wide lesson** (`wide`, 1920x1080): when the user wants detail, gives long material, or names an existing long video.
 
 Pick from the request and say which you picked. Ask only if the material itself is unclear. Make one video unless the user asks for more.
@@ -25,7 +25,7 @@ Pick from the request and say which you picked. Ask only if the material itself 
 
    `--from` makes a restyled copy. The original stays as it is, because the user may still be using it.
 
-2. **Write the scenes** in `projects/labs-<topic>/project.json`. Scene types and their parameters are in `REGISTRY` in `engine/core.js`; `references/layouts.md` has layouts known to work. Good examples: `projects/labs-temperature` (short), `projects/labs-ai-circles` (wide).
+2. **Write the scenes** in `projects/labs-<topic>/project.json`. Scene types and their parameters are in `REGISTRY` in `engine/core.js`; `references/layouts.md` has layouts known to work. Good examples: `projects/labs-temperature` (short), `projects/labs-study-notes` (short with several tips), `projects/labs-ai-circles` (wide).
    - Open with a `talk` scene that asks the question, explain with one or two chart scenes, and close with a `talk` scene that gives one useful takeaway.
    - Check facts before writing them. If numbers are invented for the example, say so in `params.credit`.
 

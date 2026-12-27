@@ -88,7 +88,9 @@ export function fastest(M, { tolls = false, now = false } = {}) {
 }
 
 // ---- registry: what a storyboard is allowed to ask for ----
+const STUDY = { wait: ['label'], recall: ['lines'], ask: ['heading', 'question', 'guess', 'answer'], link: ['idea', 'known'], sort: ['rows'] };
 export const REGISTRY = {
+  study: { about: 'One study habit as a small drawing: wait, recall, ask, link or sort', cues: ['go', 'then', 'last'], need: ['kind'] },
   talk: { about: 'The presenter alone, talking to the viewer', cues: [], need: [] },
   title: { about: 'Opening card with attention arcs over a sentence', cues: ['arcs'], need: ['heading', 'words'] },
   diagram: { about: 'The screenshot and/or its rebuilt version with camera, highlights and flow', cues: ['morph'], need: ['mode'] },
@@ -158,6 +160,7 @@ export function validate(p) {
     const ph = new Set((s.phrases || []).map(x => x.id));
     if (ph.size !== (s.phrases || []).length) e(`${w}: duplicate phrase id`);
     if (s.side && !['left', 'right'].includes(s.side)) e(`${w}: side must be left or right`);
+    if (s.type === 'study') { const q = s.params || {}, need = Object.hasOwn(STUDY, q.kind || '') ? STUDY[q.kind] : null; if (!need) e(`${w}: unknown study drawing "${q.kind}"`); else for (const k of need) if (!q[k]?.length) e(`${w}: a "${q.kind}" drawing needs "${k}"`); }
     if (s.type === 'talk' && !p.presenter) e(`${w}: "talk" needs a presenter`);
     for (const x of s.phrases || []) if (x.mood && !Object.hasOwn(MOODS, x.mood)) e(`${w}: unknown mood "${x.mood}"`);
     for (const x of s.phrases || []) if (!x.say?.trim()) e(`${w}: phrase ${x.id} is empty`); else if (x.speed !== undefined && !(x.speed >= .6 && x.speed <= 1.6)) e(`${w}: phrase ${x.id} speed must be 0.6 to 1.6`);
